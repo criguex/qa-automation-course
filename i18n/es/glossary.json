@@ -186,5 +186,49 @@
  {
   "term": "Fail-safe",
   "def": "Ante la duda o la falla de una herramienta, hacer lo conservador: correr todo o marcar unknown."
+ },
+ {
+  "term": "Agente de IA",
+  "def": "Sistema que usa un modelo para decidir pasos y llamar herramientas hasta cumplir una meta. CT-AI v2.0 lo llama IA agéntica."
+ },
+ {
+  "term": "Traza",
+  "def": "Registro de una conversación del agente: pedido, cada llamada a herramienta con argumentos y resultado crudo, respuesta y modelo real."
+ },
+ {
+  "term": "Trayectoria",
+  "def": "El orden de los pasos y herramientas que siguió el agente. Se prueba aparte de la respuesta final."
+ },
+ {
+  "term": "Modo de falla",
+  "def": "Una forma concreta en que el sistema falla, con definición y ejemplos. Cada modo tiene su propio evaluador."
+ },
+ {
+  "term": "Falla sembrada",
+  "def": "Defecto que se mete a propósito para comprobar que el evaluador lo encuentra. Se registra aparte para leer a ciegas."
+ },
+ {
+  "term": "Oráculo proxy",
+  "def": "Otro sistema o modelo que opina sobre la salida cuando no hay resultado esperado directo, como un juez. Término de CT-AI v2.0."
+ },
+ {
+  "term": "Compuerta (gate)",
+  "def": "Chequeo al final de una etapa que la deja en passed o revise. Si falla, se vuelve a correr esa misma etapa."
+ },
+ {
+  "term": "Definition of Done (DoD)",
+  "def": "Lista verificable de lo que debe estar listo para decir «terminado» en una etapa, un evaluador o un hito."
+ },
+ {
+  "term": "Mutante equivalente",
+  "def": "Mutante que no cambia el comportamiento observable. Se marca EQUIVALENT con una justificación escrita y no cuenta como sobreviviente."
+ },
+ {
+  "term": "run.json",
+  "def": "Ficha de una corrida: commit, comando, semillas, umbrales, SHA-256 de entradas y salidas y estado de la compuerta. Nunca claves."
+ },
+ {
+  "term": "CT-AI / CT-GenAI",
+  "def": "Dos certificaciones de ISTQB: CT-AI v2.0 es probar sistemas basados en IA; CT-GenAI es usar IA generativa para probar."
  }
 ]

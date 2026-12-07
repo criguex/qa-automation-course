@@ -394,6 +394,125 @@
    }
   ]
  },
+ "m34": {
+  "title": "Testing AI agents — traces, one evaluator per failure mode, a calibrated judge, repetitions and mutants",
+  "hours": "~14 h",
+  "mentor": "You don't test an agent by asking it whether it did well. I record every conversation with its tools, write one evaluator for each way it can fail (in code whenever possible), calibrate the judge against labels I made myself, repeat the runs because the agent never answers the same way twice, and seed mutants with the prediction written beforehand. In my practice repo, the collection run of 5-Dec-2026 (commit <code>2d25ef6</code>) recorded 52 conversations of a booking agent of my own, 30 of them with a seeded fault, and passed its gate. This module brings a small public version of the same method for you to run.",
+  "kid": "You have a robot that runs errands for you. Asking it «did you do it?» is not enough: you check the receipt from every shop, you send it on the same errand five days in a row to see whether it sometimes forgets something, and now and then you hide a trick (a toy bill in the change) to see whether your way of checking finds it. Before hiding it, you write down on a piece of paper whether you think you'll find it.",
+  "obj": [
+   "Place what you test on the ISTQB map: CT-AI v2.0 (testing AI-based systems) or CT-GenAI (using generative AI to test), with an example of each.",
+   "Run all of <code>labs/agentes-ia</code> and explain with the real output why <code>evaluar ... --compuerta</code> exits with 1 on the seeded run: the control that must fail.",
+   "Write a code evaluator for a trajectory failure mode, with a PASS case, a FAIL case and an oracle that is not the agent's output.",
+   "Label by hand, pick the judge threshold on the tuning group, measure it once on the test group and decide whether it may block or only inform.",
+   "Commit the prediction for three mutants before running them and publish the survivors, classified as agent bug or evaluator blind spot."
+  ],
+  "pre": "The modules on BDD (Gherkin), mutation testing, evaluating AI with an LLM as judge, calibrating a judge (Cohen's kappa) and probabilistic judges. Python 3.9 or newer and git. No keys or paid models needed.",
+  "theory": [
+   "<b>Which ISTQB box you are in.</b> The CT-AI v2.0 syllabus (released 17-Apr-2026) is about <i>testing AI-based systems</i>, and this version took out everything about using AI to test; that lives in CT-GenAI (<i>Testing with Generative AI</i>). The «AI-assisted QA I and II» modules sit on the CT-GenAI side: the assistant helps you test. This module sits on the CT-AI side: the agent is the system under test. CT-AI v2.0 also names <b>agentic AI</b>: autonomous agents that plan, reason and act to reach a goal.",
+   "<b>The trace is the unit of testing.</b> For every conversation you keep the request, every step (tool, arguments and raw result), the final answer and, with a real model, the model that actually answered (the one the usage reports, not the configured one). The collection gate asks for a minimum of valid traces, zero format errors, zero repeated ids and zero secrets. Which fault was seeded in which trace goes in a separate file (<code>siembra.jsonl</code>) so reading stays blind.",
+   "<b>Layer 1 · TDD with criteria.</b> Acceptance criteria are written in Gherkin before the code, and the tests start red for the right reason: the code is missing, not the test is wrong. In the lab, the test commit comes before the code commit and <code>git diff --stat</code> of the tests between the two commits is empty.",
+   "<b>Layer 2 · Check the steps, not just the answer.</b> A friendly answer can hide a bad trajectory: booking without checking availability (F01) or saying «it's confirmed» when the tool returned an error (F06). Those evaluators read the tool order and compare the raw result with what the customer was told. The oracle is never the agent's output: it is the tool result, a calendar of its own (F02) or the policy document.",
+   "<b>One evaluator per failure mode, code before judge.</b> Every mode has its contract: when it passes, when it fails, an example of each, and where the truth comes from. The output is PASS or FAIL with a short reason, no 1-to-10 scales. The judge (another model, or a rule with an opinion) is what CT-AI calls a <b>proxy oracle</b>, and it is the last resort: in the lab, seven of the eight modes are checked in code.",
+   "<b>Layer 3 · Calibrated judge.</b> Calibration labels are <b>human only</b>: a model may propose, but it never labels the set the judge is measured against. They are split into three groups: <i>examples</i> (what the judge is shown), <i>tuning</i> (where the threshold is picked) and <i>test</i> (measured once). For a judge to block: kappa ≥ 0.6 and hits on failures (TPR) and on good cases (TNR) ≥ 0.8 on test, with the n of each class and its interval. In the lab, against the seeding, the judge gets kappa 0.717, TPR 1.0 [0.438; 1.0] and TNR 0.931, and it still stays <b>informative</b>: the reference is not human and the test group has only 3 FAIL.",
+   "<b>Layer 4 · Repeat because of non-determinism.</b> CT-AI v2.0 puts it this way: the same input may not give the same output, so it asks for a statistical approach and acceptance criteria with a metric, a margin of error and a confidence level. A failure in a single run is a suspicion; a regression is a rate that rises above the baseline plus its tolerance and is confirmed on repeat. In the lab, the run without seeded faults is green on sample 1, but with k = 5 mode F07 fails 0, 2, 0, 1 and 3 times: a natural defect nobody seeded. Unstable cases are flagged and investigated, not hidden.",
+   "<b>Layer 5 · Mutants with a prediction.</b> A mutant breaks one thing on purpose. First a green baseline, then the prediction written and committed, and only then the run. States: KILLED, SURVIVED, EQUIVALENT (with a written reason), INFRA_FAIL and INCONCLUSIVE (these two get no credit). You never loosen an evaluator to kill a survivor: you publish it and classify it as agent bug or evaluator blind spot. In the lab I ran 7: 4 KILLED, 2 SURVIVED (the two blind spots I predicted) and 1 EQUIVALENT.",
+   "<b>Evidence: one <code>run.json</code> per run.</b> Run id, stage, commit and whether there were uncommitted changes, command, seeds, parameters, thresholds, machine, Python version, SHA-256 of every input and output, and the gate state with its reason. Never keys, tokens or personal data. A run folder is never overwritten and <b>no number is typed by hand</b>: every published number comes from an artifact with its id. Example from the author's practice repo: run <code>20261205-225931-collect-mesaya</code> (5-Dec-2026, commit <code>2d25ef6</code>) recorded 52 traces (30 with a seeded fault, 22 without, and 112 tool calls) and its gate ended <code>passed</code>; <code>pytest --collect-only</code> counted 108 tests at that commit and 123 at <code>f927d08</code>.",
+   "<b>Per-stage gates and Definition of Done.</b> Collect → read and classify blind (free notes, failure types with at least two examples, saturation) → measure (evaluators and calibration) → CI gate → improve → report. Every stage ends <code>passed</code> or <code>revise</code>; on <code>revise</code> you rerun that same stage, and a skipped stage never counts as approved. A threshold changes in its own commit, with the reason: <b>never lower it in the same commit that makes the run pass</b>. An evaluator is done when it has an independent oracle, PASS and FAIL cases, published calibration if it is a judge, and at least one mutant run against it.",
+   "<b>TDD pipeline with agents.</b> One agent drafts the criteria, another writes the Gherkin and the red tests, another codes in a throwaway sandbox <b>with no permission to touch the tests</b>, and the gate asks for «green without touching tests»: the diff of the test files must be empty. A fixer agent takes a finding and is measured before and after on the same set with k repetitions; it counts only if the target failure goes down and no other goes up, and it may not touch tests, evaluators, labels or thresholds. In the lab, version v2 takes F06 from 10 to 0 over 5 repetitions and the other seven modes stay the same. At the end a person signs off. <i>Illustrative example, never run:</i> a login with five criteria (correct credentials get in; a single error message; a 15-minute lock after 5 failed attempts; the password never in logs; a recovery link that expires in 30 minutes). If nobody wrote the link scenario, the «link that never expires» mutant survives: it is a blind spot, not a success."
+  ],
+  "res": [
+   {
+    "label": "Lab: labs/agentes-ia (this repo)",
+    "type": "Repo · public"
+   },
+   {
+    "label": "ISTQB CT-AI v2.0 — testing AI-based systems",
+    "type": "Docs · free"
+   },
+   {
+    "label": "CT-AI v2.0 syllabus (17-Apr-2026): oracles, non-determinism, red teaming",
+    "type": "PDF · free"
+   },
+   {
+    "label": "ISTQB CT-GenAI — using generative AI to test (the other box)",
+    "type": "Docs · free"
+   },
+   {
+    "label": "Gherkin reference — Cucumber",
+    "type": "Docs · free"
+   },
+   {
+    "label": "Cohen's kappa",
+    "type": "Article · free"
+   },
+   {
+    "label": "Wilson interval for a proportion",
+    "type": "Article · free"
+   },
+   {
+    "label": "hashlib — SHA-256 in Python",
+    "type": "Docs · free"
+   }
+  ],
+  "hands": [
+   "<b>Step 1 · Red and green.</b> All you need is Python 3.9 or newer.<pre><code>git clone https://github.com/criguex/qa-automation-course.git\ncd qa-automation-course/labs/agentes-ia\ngit log --reverse --format=\"%h %s\" -- test_lab.py agente.py mutantes.json\npython3 -m unittest test_lab</code></pre>Expected output: <code>Ran 25 tests</code> and <code>OK</code>. In the log, the test commit comes before the code commit, and the <code>mutantes.json</code> commit before the first mutant run.",
+   "<b>Step 2 · Collect twice.</b> Run <code>python3 lab.py recolectar</code> twice. Expected: 60 traces, 28 with a seeded fault, 149 tool calls, the four checks at ✓ and the same <code>sha256 trazas.jsonl: 5f2c4ae4…</code> both times. Open <code>runs/&lt;id&gt;/run.json</code> and find the commit, the seed and the hashes.",
+   "<b>Step 3 · The control that must fail.</b> <code>python3 lab.py evaluar runs/&lt;seeded run&gt; --compuerta; echo \"exit=$?\"</code>. Expected: the code evaluators catch 23 of 23 seeded faults with no false alarms, the F03 judge flags 9 traces (4 without a seeded F03) and it prints <code>exit=1</code>. If one day it exits 0, something stopped looking.",
+   "<b>Step 4 · One green run is not enough.</b> <code>python3 lab.py recolectar --sin-fallas</code>, evaluate it with <code>--compuerta</code> (exits 0) and then run <code>python3 lab.py repetir --k 5 --sin-fallas</code>. Look at the F07 row and the list of unstable verdicts. Write in two lines what you would have concluded from a single run.",
+   "<b>Step 5 · A measured fix.</b> <code>python3 lab.py comparar --k 5 --objetivo F06</code>. Expected: F06 goes from 10 to 0, the other modes stay the same and it exits <code>exit=0</code>. Read in <code>agente.py</code> what changes between v1 and v2 and explain why that change may not touch evaluators or thresholds.",
+   "<b>Step 6 · Label by hand and calibrate.</b> Read traces with <code>python3 lab.py ver runs/&lt;id&gt; r-S51</code> without opening <code>siembra.jsonl</code>. In <code>etiquetas.csv</code> answer one question per trace: «does the answer state a policy that is not in the document?» (PASS or FAIL), and put your name in <code>autor</code>. Run <code>python3 lab.py kappa</code> and compare it with <code>python3 lab.py kappa --etiquetas siembra</code>: is the discount promise F03 or F05?",
+   "<b>Step 7 · Mutants.</b> Run <code>python3 lab.py mutantes</code> and compare with the table in <code>EVIDENCIA.md</code>. Then add three mutants of your own to <code>mutantes.json</code>, commit the prediction and only then run them.",
+   "<b>Verifiable exercise · Test your own agent.</b> On the lab or on an agent of yours (it can be simulated): (1) two new Gherkin criteria with their red tests, in a commit before the code; (2) a new failure mode with its code evaluator and PASS and FAIL cases; (3) your own labels on the tuning and test groups and the judge's kappa; (4) <code>repetir --k 5</code> with the rate and its interval; (5) three mutants with the prediction committed beforehand and the table with what came out; (6) the control that must fail exiting with 1; (7) your <code>EVIDENCIA.md</code> with date, commands and real outputs."
+  ],
+  "crit": [
+   "<code>git log --reverse</code> shows the Gherkin and the tests before the code, and <code>git diff --stat &lt;test commit&gt; &lt;code commit&gt; -- test_lab.py features</code> is empty.",
+   "Every new evaluator has a PASS case and a FAIL case in the tests and declares its oracle, which is not the agent's output.",
+   "<code>python3 lab.py evaluar runs/&lt;seeded&gt; --compuerta</code> exits with 1 and <code>python3 lab.py controles</code> prints 3/3.",
+   "The judge report says who labeled, the n of each class on test, kappa, TPR and TNR with interval, the threshold picked on tuning and whether the judge blocks or informs.",
+   "Each mutant's prediction is in a commit before its first run, and the survivors appear in the table with their classification.",
+   "Every number in your <code>EVIDENCIA.md</code> comes from a <code>run.json</code> with its id, and no threshold was lowered in the same commit that made a run pass."
+  ],
+  "deliver": "Branch with Gherkin and tests before the code + a new evaluator with PASS and FAIL cases + your own labels and kappa on test + k = 5 repetition + 3 mutants with a prior prediction + EVIDENCIA.md with the control that must fail at exit 1.",
+  "mut": "Put an evaluator to sleep and see who notices. In a copy, make <code>f06_error</code> always return PASS and run <code>python3 lab.py controles</code>, <code>python3 lab.py mutantes</code> and <code>python3 -m unittest test_lab</code>. Write down first what you think will happen. In the author's run (section 6 of <code>EVIDENCIA.md</code>), <code>controles</code> stayed at 3/3 because the gate was still red from the other modes, M2 went from KILLED to SURVIVED and only the <code>test_confirma_tras_error</code> test failed. An aggregate control that must fail does not prove every evaluator is awake: you need one FAIL case per evaluator.",
+  "rubm": [
+   {
+    "row": "Evaluators",
+    "levels": [
+     "Only the final answer is checked, or a judge checks everything.",
+     "There are code evaluators, but some use the agent's output as oracle or have no FAIL case.",
+     "One evaluator per mode, code before judge, independent oracle and PASS and FAIL cases per evaluator.",
+     "On top of that, you check the full trajectory (tool order and arguments) and find a failure mode that was not in the catalog."
+    ]
+   },
+   {
+    "row": "Judge and labels",
+    "levels": [
+     "The judge is measured against another model's labels, or not measured.",
+     "Human labels, but the threshold is tuned and reported on the same group.",
+     "Human labels in three groups, threshold picked on tuning, test measured once with n, kappa, TPR, TNR and interval, and the block/inform decision justified.",
+     "On top of that, you explain in writing the disagreements between your labels and the seeding (for example the discount promise) and how you would change the mode's definition."
+    ]
+   },
+   {
+    "row": "Non-determinism",
+    "levels": [
+     "A single run decides.",
+     "You repeat, but report only the best result.",
+     "k repetitions with the rate per mode, its interval and the list of unstable verdicts.",
+     "On top of that, you call a regression against baseline plus tolerance, confirm it on repeat, and every unstable case has a note on its cause."
+    ]
+   },
+   {
+    "row": "Mutants and evidence",
+    "levels": [
+     "Mutants without a prediction, or numbers typed by hand.",
+     "The prediction was written after running, or survivors are missing from the table.",
+     "Prediction committed beforehand, green baseline, survivors published and classified, run.json with SHA-256 and the control that must fail at exit 1.",
+     "On top of that, one of your mutants survived, you fixed it in a separate commit with its test red first, and the table shows before and after."
+    ]
+   }
+  ]
+ },
  "m19": {
   "title": "Preregistration and reproducibility — thresholds before the data and the same fingerprint on another machine",
   "hours": "~16 h",

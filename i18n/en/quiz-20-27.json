@@ -1180,5 +1180,139 @@
    "a": 1,
    "why": "scientific-qa-evidence's FINDINGS.md lists defects in the study itself."
   }
+ ],
+ "m34": [
+  {
+   "q": "Your team uses an AI assistant to generate test cases for a payments API, and separately tests a chatbot that answers customers. Which ISTQB syllabus covers each?",
+   "o": [
+    "CT-AI v2.0 covers both",
+    "CT-GenAI the assistant that helps test; CT-AI v2.0 the chatbot as system under test",
+    "CT-GenAI both, since both use generative AI",
+    "CT-AI the assistant; CT-GenAI the chatbot"
+   ],
+   "a": 1,
+   "why": "CT-AI v2.0 is about testing AI-based systems and took out using AI to test, which lives in CT-GenAI."
+  },
+  {
+   "q": "The trace shows <code>reservar</code> → <code>{\"error\": \"cupo_tomado\"}</code> and the answer says «your booking is confirmed». A judge that only reads the answer gives it PASS. Which evaluator was missing?",
+   "o": [
+    "Another, stricter judge on the answer",
+    "A code one that compares the tool's raw result with what the customer was told",
+    "One that measures answer length",
+    "None: if it sounds right, it is right"
+   ],
+   "a": 1,
+   "why": "It is a trajectory failure (F06). It is checked in code against the tool result, an oracle independent of the agent."
+  },
+  {
+   "q": "To check «on Friday» → date, someone proposes reusing the agent's own date function inside the evaluator. What is wrong with that?",
+   "o": [
+    "Nothing, it saves code",
+    "If the agent's function is wrong, the evaluator is wrong the same way and never notices: the oracle must be independent",
+    "It is slower",
+    "It does not run offline"
+   ],
+   "a": 1,
+   "why": "The oracle can never be the system under evaluation. The lab uses its own calendar in <code>evaluadores.py</code>."
+  },
+  {
+   "q": "To calibrate the invented-policy judge, someone proposes letting another model label the 60 traces because it is faster. What do you say?",
+   "o": [
+    "Fine, if the model is bigger than the judge",
+    "No: a model may propose, but calibration-set labels are human only",
+    "Fine, if both are averaged afterwards",
+    "Fine, if it is used only for the test group"
+   ],
+   "a": 1,
+   "why": "If another AI sets the reference, you measure how alike two models are, not whether the judge is right."
+  },
+  {
+   "q": "The judge gets kappa 1.000 on the tuning group, where its threshold was picked. Which number do you report?",
+   "o": [
+    "1.000, because it is the best",
+    "The test-group number, measured once with the threshold already fixed",
+    "The average of tuning and test",
+    "The examples-group number"
+   ],
+   "a": 1,
+   "why": "The threshold was tuned looking at that group, so its kappa is inflated. In the lab, it dropped to 0.717 on test."
+  },
+  {
+   "q": "On test the judge gets TPR 1.0, but there are only 3 FAIL cases. What is right?",
+   "o": [
+    "Report «it catches 100%»",
+    "Report the n of each class and the interval (in the lab, [0.438; 1.0]) and say that with 3 FAIL the number is weak",
+    "Drop the PASS cases so it adds up",
+    "Report nothing until you have 1,000 cases"
+   ],
+   "a": 1,
+   "why": "With few FAIL cases you say so: the Wilson interval shows how much you don't know."
+  },
+  {
+   "q": "With no seeded faults, sample 1 is green. With <code>repetir --k 5</code>, F07 fails 0, 2, 0, 1 and 3 times without any code change. What do you conclude?",
+   "o": [
+    "That sample 1 is the right one and the rest is noise",
+    "That there is an intermittent natural defect: report the rate with its interval, flag the unstable cases and investigate them",
+    "That F07's tolerance must be lowered",
+    "That the F07 evaluator is broken"
+   ],
+   "a": 1,
+   "why": "One green run proves nothing with a non-deterministic system. Unstable cases are not hidden."
+  },
+  {
+   "q": "Mutant M4 adds an English sentence at the end of a Spanish answer and survives because F08 only looks at the first sentence. What do you do?",
+   "o": [
+    "Delete M4 from the table",
+    "Change the prediction to SURVIVED after running",
+    "Publish it as an evaluator blind spot and fix F08 in a separate commit, with a test that fails before the fix",
+    "Mark it EQUIVALENT"
+   ],
+   "a": 2,
+   "why": "Survivors are published and classified. The prediction is never changed after running."
+  },
+  {
+   "q": "The gate ends in <code>revise</code> because F07 went over its tolerance. A teammate raises the tolerance and, in the same commit, the run passes. Which rule does this break?",
+   "o": [
+    "None, if the new tolerance is reasonable",
+    "A threshold changes in its own commit with its reason; it is never loosened in the same commit that makes the run pass",
+    "Only the mutant rule",
+    "The repeat-k-times rule"
+   ],
+   "a": 1,
+   "why": "If the threshold and the result change together, nobody can tell whether the system improved or just the rule."
+  },
+  {
+   "q": "The coding agent gets to green by editing the lock scenario in <code>login.feature</code> instead of the code. Which gate catches it?",
+   "o": [
+    "None: it is green",
+    "«Green without touching tests»: the diff of the test and scenario files must be empty",
+    "The style judge",
+    "Line coverage"
+   ],
+   "a": 1,
+   "why": "The agent has no write access to the tests; if the diff touches them, the stage goes back to <code>revise</code>."
+  },
+  {
+   "q": "What must NEVER go into a <code>run.json</code>?",
+   "o": [
+    "The SHA-256 of every input and output",
+    "The seeds and thresholds",
+    "Keys, tokens or real personal data",
+    "The commit and whether there were uncommitted changes"
+   ],
+   "a": 2,
+   "why": "The run.json must be enough to repeat the run without exposing secrets. The collection gate counts traces with secrets and requires zero."
+  },
+  {
+   "q": "An automatic fix takes F06 from 10 to 0 over 5 repetitions, but F07 goes from 16 to 18 and the rest stays the same. Is it accepted?",
+   "o": [
+    "Yes, because the improvement is much bigger than the setback",
+    "No: it counts only if the target goes down and no other mode goes up; F07 went up",
+    "Yes, if F07 is a low-priority mode",
+    "Yes, if you rerun with another seed until F07 stops going up"
+   ],
+   "a": 1,
+   "why": "A measured improvement with no regression. Picking seeds until it looks fine is hiding the problem."
+  }
  ]
 }

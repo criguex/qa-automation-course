@@ -124,34 +124,34 @@
 <text x="78" y="668" font-family="Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#8FA6B0" text-anchor="start">S17–18 · eje A·C</text>
 <text x="78" y="690" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#F4F7F5" text-anchor="start">Prerregistro y</text>
 <text x="78" y="708" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#F4F7F5" text-anchor="start">reproducibilidad</text>
-<text x="78" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulo 28</text>
+<text x="78" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulo 29</text>
 <rect x="392.0" y="722" width="38.0" height="17" rx="8.5" fill="none" stroke="#55DFBD"/>
 <text x="411.0" y="734.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" fill="#55DFBD" text-anchor="middle">nuevo</text>
 <rect x="452" y="648" width="182" height="96" rx="10" fill="#123448" stroke="#55DFBD" stroke-width="2"/>
 <rect x="452" y="648" width="5" height="96" rx="2" fill="#55DFBD"/>
 <text x="466" y="668" font-family="Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#8FA6B0" text-anchor="start">S19 · eje C</text>
 <text x="466" y="690" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#F4F7F5" text-anchor="start">QA de requisitos</text>
-<text x="466" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulo 29</text>
+<text x="466" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulo 30</text>
 <rect x="586.0" y="722" width="38.0" height="17" rx="8.5" fill="none" stroke="#55DFBD"/>
 <text x="605.0" y="734.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" fill="#55DFBD" text-anchor="middle">nuevo</text>
 <rect x="646" y="648" width="182" height="96" rx="10" fill="#0D2638" stroke="#214456" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="660" y="668" font-family="Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#8FA6B0" text-anchor="start">S19 · eje B·C</text>
 <text x="660" y="690" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#ABC0C8" text-anchor="start">Electiva: fluidos,</text>
 <text x="660" y="708" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#ABC0C8" text-anchor="start">mutación numérica</text>
-<text x="660" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulos 30–31</text>
+<text x="660" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulos 31–32</text>
 <rect x="840" y="648" width="182" height="96" rx="10" fill="#123448" stroke="#55DFBD" stroke-width="2"/>
 <rect x="840" y="648" width="5" height="96" rx="2" fill="#55DFBD"/>
 <text x="854" y="668" font-family="Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#8FA6B0" text-anchor="start">S20 · eje B·C</text>
 <text x="854" y="690" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#F4F7F5" text-anchor="start">Verificar una</text>
 <text x="854" y="708" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#F4F7F5" text-anchor="start">prueba formal</text>
-<text x="854" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulo 32</text>
+<text x="854" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulo 33</text>
 <rect x="974.0" y="722" width="38.0" height="17" rx="8.5" fill="none" stroke="#55DFBD"/>
 <text x="993.0" y="734.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" fill="#55DFBD" text-anchor="middle">nuevo</text>
 <rect x="1034" y="648" width="182" height="96" rx="10" fill="#123448" stroke="#55DFBD" stroke-width="2"/>
 <rect x="1034" y="648" width="5" height="96" rx="2" fill="#55DFBD"/>
 <text x="1048" y="668" font-family="Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#8FA6B0" text-anchor="start">S20 · eje B·C</text>
 <text x="1048" y="690" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#F4F7F5" text-anchor="start">Prueba a ciegas</text>
-<text x="1048" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulo 33</text>
+<text x="1048" y="734" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#8FA6B0" text-anchor="start">módulo 34</text>
 <rect x="1168.0" y="722" width="38.0" height="17" rx="8.5" fill="none" stroke="#55DFBD"/>
 <text x="1187.0" y="734.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" fill="#55DFBD" text-anchor="middle">nuevo</text>
 <rect x="40" y="766" width="1200" height="128" rx="14" fill="#0D2638" stroke="#55DFBD" stroke-width="2"/>

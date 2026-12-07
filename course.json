@@ -1079,12 +1079,63 @@
    ]
   },
   {
+   "id": "m34",
+   "track": "n3",
+   "icon": "🕵️",
+   "level": "★★★★★",
+   "weeks": [
+    30
+   ],
+   "res": [
+    {
+     "ic": "🧪",
+     "url": "https://github.com/criguex/qa-automation-course/tree/main/labs/agentes-ia",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://istqb.org/certifications/gen-ai/",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://cucumber.io/docs/gherkin/reference/",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://en.wikipedia.org/wiki/Cohen%27s_kappa",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://docs.python.org/3/library/hashlib.html",
+     "free": true
+    }
+   ]
+  },
+  {
    "id": "m19",
    "track": "n4",
    "icon": "🔏",
    "level": "★★★★★",
    "weeks": [
-    30
+    31
    ],
    "res": [
     {
@@ -1130,7 +1181,7 @@
    "icon": "📐",
    "level": "★★★★☆",
    "weeks": [
-    31
+    32
    ],
    "res": [
     {
@@ -1161,7 +1212,7 @@
    "icon": "🧪",
    "level": "★★★★★",
    "weeks": [
-    32
+    33
    ],
    "res": [
     {
@@ -1192,7 +1243,7 @@
    "icon": "🌊",
    "level": "★★★★★",
    "weeks": [
-    33
+    34
    ],
    "res": [
     {
@@ -1228,7 +1279,7 @@
    "icon": "🔐",
    "level": "★★★★★",
    "weeks": [
-    34
+    35
    ],
    "res": [
     {
@@ -1279,7 +1330,7 @@
    "icon": "🙈",
    "level": "★★★★★",
    "weeks": [
-    35
+    36
    ],
    "res": [
     {
@@ -1315,8 +1366,8 @@
    "icon": "🏆",
    "level": "★★★★★",
    "weeks": [
-    36,
-    37
+    37,
+    38
    ],
    "res": [
     {

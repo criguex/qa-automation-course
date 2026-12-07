@@ -186,5 +186,49 @@
  {
   "term": "Fail-safe",
   "def": "When in doubt, or when a tool fails, do the conservative thing: run everything or mark unknown."
+ },
+ {
+  "term": "AI agent",
+  "def": "A system that uses a model to decide steps and call tools until it reaches a goal. CT-AI v2.0 calls it agentic AI."
+ },
+ {
+  "term": "Trace",
+  "def": "Record of one agent conversation: request, every tool call with arguments and raw result, answer and real model."
+ },
+ {
+  "term": "Trajectory",
+  "def": "The order of steps and tools the agent followed. It is tested separately from the final answer."
+ },
+ {
+  "term": "Failure mode",
+  "def": "A specific way the system fails, with a definition and examples. Every mode has its own evaluator."
+ },
+ {
+  "term": "Seeded fault",
+  "def": "A defect added on purpose to check that the evaluator finds it. It is recorded separately so reading stays blind."
+ },
+ {
+  "term": "Proxy oracle",
+  "def": "Another system or model that judges the output when there is no direct expected result, like a judge. A CT-AI v2.0 term."
+ },
+ {
+  "term": "Gate",
+  "def": "A check at the end of a stage that leaves it passed or revise. If it fails, you rerun that same stage."
+ },
+ {
+  "term": "Definition of Done (DoD)",
+  "def": "A checkable list of what must be in place to call a stage, an evaluator or a milestone «done»."
+ },
+ {
+  "term": "Equivalent mutant",
+  "def": "A mutant that does not change observable behavior. It is marked EQUIVALENT with a written reason and does not count as a survivor."
+ },
+ {
+  "term": "run.json",
+  "def": "A run's record: commit, command, seeds, thresholds, SHA-256 of inputs and outputs and gate state. Never keys."
+ },
+ {
+  "term": "CT-AI / CT-GenAI",
+  "def": "Two ISTQB certifications: CT-AI v2.0 is testing AI-based systems; CT-GenAI is using generative AI to test."
  }
 ]

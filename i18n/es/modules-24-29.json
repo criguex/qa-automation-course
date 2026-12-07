@@ -394,6 +394,125 @@
    }
   ]
  },
+ "m34": {
+  "title": "Probar agentes de IA — trazas, un evaluador por modo de falla, juez calibrado, repeticiones y mutantes",
+  "hours": "~14 h",
+  "mentor": "A un agente no se le prueba preguntándole si lo hizo bien. Grabo cada conversación con sus herramientas, escribo un evaluador por cada forma en que puede fallar (con código siempre que se pueda), calibro al juez contra etiquetas que puse yo, repito las corridas porque el agente no contesta igual dos veces y siembro mutantes con la predicción escrita antes. En mi repo de práctica, la corrida de recolección del 5-dic-2026 (commit <code>2d25ef6</code>) grabó 52 conversaciones de un agente de reservas propio, 30 con una falla sembrada, y pasó su compuerta. Este módulo trae una versión pública y pequeña del mismo método para que la corras tú.",
+  "kid": "Tienes un robot que te hace los mandados. No basta con preguntarle «¿lo hiciste?»: revisas el recibo de cada tienda, le pides el mismo mandado cinco días seguidos para ver si a veces se le olvida algo y de vez en cuando le escondes una trampa (un billete de juguete en las vueltas) para ver si tu forma de revisar la encuentra. Antes de esconderla, escribes en un papel si crees que la vas a encontrar.",
+  "obj": [
+   "Ubicar lo que pruebas en el mapa de ISTQB: CT-AI v2.0 (probar sistemas basados en IA) o CT-GenAI (usar IA generativa para probar), con un ejemplo de cada uno.",
+   "Correr <code>labs/agentes-ia</code> completo y explicar con la salida real por qué <code>evaluar ... --compuerta</code> sale con 1 sobre la corrida sembrada: el control que debe fallar.",
+   "Escribir un evaluador por código para un modo de falla de trayectoria, con un caso PASS, un caso FAIL y un oráculo que no sea la salida del agente.",
+   "Etiquetar a mano, elegir el umbral del juez en el grupo de ajuste, medirlo una sola vez en el grupo de prueba y decidir si puede bloquear o solo informa.",
+   "Commitear la predicción de tres mutantes antes de correrlos y publicar los sobrevivientes, clasificados como bug del agente o punto ciego del evaluador."
+  ],
+  "pre": "Los módulos de BDD (Gherkin), mutation testing, evaluar IA con un LLM como juez, calibrar un juez (kappa de Cohen) y jueces con probabilidad. Python 3.9 o más nuevo y git. No necesitas claves ni modelos de pago.",
+  "theory": [
+   "<b>En qué casilla de ISTQB estás.</b> El syllabus CT-AI v2.0 (publicado el 17-abr-2026) trata de <i>probar sistemas basados en IA</i>, y en esta versión sacó todo lo de usar IA para probar; eso quedó en CT-GenAI (<i>Testing with Generative AI</i>). Los módulos «QA asistida por IA I y II» viven del lado CT-GenAI: el asistente te ayuda a probar. Este módulo vive del lado CT-AI: el agente es el sistema bajo prueba. CT-AI v2.0 también nombra la <b>IA agéntica</b>: agentes autónomos que planean, razonan y actúan para cumplir una meta.",
+   "<b>La traza es la unidad de prueba.</b> Por cada conversación se guarda el pedido, cada paso (herramienta, argumentos y resultado crudo), la respuesta final y, con un modelo real, el modelo que de verdad contestó (el que reporta el uso, no el de la configuración). La compuerta de recolección pide un mínimo de trazas válidas, cero errores de formato, cero ids repetidos y cero secretos. Qué falla se sembró en cuál traza va en un archivo aparte (<code>siembra.jsonl</code>) para que la lectura sea a ciegas.",
+   "<b>Capa 1 · TDD con criterios.</b> Los criterios de aceptación se escriben en Gherkin antes del código, y las pruebas arrancan en rojo por la razón correcta: falta el código, no es que la prueba esté mal. En el laboratorio, el commit de las pruebas es anterior al del código y <code>git diff --stat</code> de las pruebas entre los dos commits sale vacío.",
+   "<b>Capa 2 · Revisar los pasos, no solo la respuesta.</b> Una respuesta amable puede esconder una trayectoria mala: reservar sin consultar disponibilidad (F01) o decir «quedó confirmada» cuando la herramienta devolvió error (F06). Esos evaluadores leen el orden de las herramientas y comparan el resultado crudo con lo que se le dijo al cliente. El oráculo nunca es la salida del agente: es el resultado de la herramienta, un calendario propio (F02) o el documento de políticas.",
+   "<b>Un evaluador por modo de falla, código antes que juez.</b> Cada modo tiene su contrato: cuándo pasa, cuándo falla, un ejemplo de cada caso y de dónde sale la verdad. La salida es PASS o FAIL con una razón corta, sin escalas de 1 a 10. El juez (otro modelo, o una regla que opina) es lo que CT-AI llama un <b>oráculo proxy</b> y es el último recurso: en el laboratorio, siete de los ocho modos se revisan con código.",
+   "<b>Capa 3 · Juez calibrado.</b> Las etiquetas para calibrar son <b>solo humanas</b>: un modelo puede proponer, pero nunca etiqueta el set con el que se mide al juez. Se reparten en tres grupos: <i>ejemplos</i> (lo que se le muestra al juez), <i>ajuste</i> (donde se elige el umbral) y <i>prueba</i> (se mide una sola vez). Para que un juez bloquee: kappa ≥ 0,6 y aciertos en fallas (TPR) y en casos buenos (TNR) ≥ 0,8 en prueba, con el n de cada clase y su intervalo. En el laboratorio, contra la siembra, el juez saca kappa 0,717, TPR 1,0 [0,438; 1,0] y TNR 0,931, y aun así queda <b>informativo</b>: la referencia no es humana y en prueba solo hay 3 FAIL.",
+   "<b>Capa 4 · Repetir por no determinismo.</b> CT-AI v2.0 lo dice así: la misma entrada puede no dar la misma salida; por eso pide un enfoque estadístico y criterios de aceptación con métrica, margen de error y nivel de confianza. Una falla en una sola corrida es una sospecha; una regresión es una tasa que sube por encima de la línea base más su tolerancia y se confirma al repetir. En el laboratorio, la corrida sin fallas sembradas sale verde en la muestra 1, pero con k = 5 el modo F07 falla 0, 2, 0, 1 y 3 veces: un defecto natural que nadie sembró. Los casos inestables se marcan y se investigan; no se esconden.",
+   "<b>Capa 5 · Mutantes con predicción.</b> Un mutante rompe una sola cosa a propósito. Primero la línea base en verde, después la predicción escrita y commiteada, y solo entonces se corre. Estados: KILLED, SURVIVED, EQUIVALENT (con justificación escrita), INFRA_FAIL e INCONCLUSIVE (estos dos sin crédito). Nunca se afloja un evaluador para matar a un sobreviviente: se publica y se clasifica como bug del agente o punto ciego del evaluador. En el laboratorio corrí 7: 4 KILLED, 2 SURVIVED (los dos puntos ciegos que predije) y 1 EQUIVALENT.",
+   "<b>Evidencia: un <code>run.json</code> por corrida.</b> Id de corrida, etapa, commit y si había cambios sin commit, comando, semillas, parámetros, umbrales, máquina, versión de Python, SHA-256 de cada entrada y salida y el estado de la compuerta con su motivo. Nunca claves, tokens ni datos personales. La carpeta de una corrida no se sobrescribe y <b>ninguna cifra se escribe a mano</b>: cada número publicado sale de un artefacto con su id. Ejemplo del repo de práctica del autor: la corrida <code>20261205-225931-collect-mesaya</code> (5-dic-2026, commit <code>2d25ef6</code>) grabó 52 trazas (30 con falla sembrada, 22 sin falla y 112 llamadas a herramientas) y su compuerta quedó en <code>passed</code>; <code>pytest --collect-only</code> contaba 108 pruebas en ese commit y 123 en <code>f927d08</code>.",
+   "<b>Compuertas por etapa y Definition of Done.</b> Recolectar → leer y clasificar a ciegas (notas libres, tipos de falla con al menos dos ejemplos, saturación) → medir (evaluadores y calibración) → compuerta de CI → mejorar → informe. Cada etapa termina en <code>passed</code> o <code>revise</code>; si queda en <code>revise</code> se vuelve a correr esa misma etapa, y una etapa saltada nunca cuenta como aprobada. Un umbral se cambia en un commit aparte y con el motivo: <b>nunca se baja en el mismo commit que hace pasar la corrida</b>. Un evaluador está terminado cuando tiene oráculo independiente, casos PASS y FAIL, calibración publicada si es juez y al menos un mutante corrido contra él.",
+   "<b>Pipeline TDD con agentes.</b> Un agente redacta los criterios, otro escribe el Gherkin y las pruebas en rojo, otro programa en una caja de arena desechable <b>sin permiso para tocar las pruebas</b>, y la compuerta pide «verde sin tocar pruebas»: el diff de los archivos de prueba tiene que estar vacío. Un agente arreglador toma un hallazgo y se mide antes y después con el mismo set y k repeticiones; cuenta solo si baja la falla objetivo y ninguna otra sube, y no puede tocar pruebas, evaluadores, etiquetas ni umbrales. En el laboratorio, la versión v2 baja F06 de 10 a 0 en 5 repeticiones y los otros siete modos quedan iguales. Al final firma una persona. <i>Ejemplo ilustrativo, sin corrida:</i> un login con cinco criterios (entra con datos correctos; un único mensaje de error; bloqueo de 15 minutos tras 5 intentos fallidos; la contraseña nunca en los logs; enlace de recuperación que vence en 30 minutos). Si nadie escribió el escenario del enlace, el mutante «enlace que nunca vence» sobrevive: es un punto ciego, no un éxito."
+  ],
+  "res": [
+   {
+    "label": "Laboratorio: labs/agentes-ia (este repo)",
+    "type": "Repo · público"
+   },
+   {
+    "label": "ISTQB CT-AI v2.0 — probar sistemas basados en IA",
+    "type": "Docs · gratis"
+   },
+   {
+    "label": "Syllabus CT-AI v2.0 (17-abr-2026): oráculos, no determinismo, red teaming",
+    "type": "PDF · gratis"
+   },
+   {
+    "label": "ISTQB CT-GenAI — usar IA generativa para probar (la otra casilla)",
+    "type": "Docs · gratis"
+   },
+   {
+    "label": "Referencia de Gherkin — Cucumber",
+    "type": "Docs · gratis"
+   },
+   {
+    "label": "Kappa de Cohen",
+    "type": "Artículo · gratis"
+   },
+   {
+    "label": "Intervalo de Wilson para una proporción",
+    "type": "Artículo · gratis"
+   },
+   {
+    "label": "hashlib — SHA-256 en Python",
+    "type": "Docs · gratis"
+   }
+  ],
+  "hands": [
+   "<b>Paso 1 · Rojo y verde.</b> Solo necesitas Python 3.9 o más nuevo.<pre><code>git clone https://github.com/criguex/qa-automation-course.git\ncd qa-automation-course/labs/agentes-ia\ngit log --reverse --format=\"%h %s\" -- test_lab.py agente.py mutantes.json\npython3 -m unittest test_lab</code></pre>Salida esperada: <code>Ran 25 tests</code> y <code>OK</code>. En el log, el commit de las pruebas va antes que el del código, y el de <code>mutantes.json</code> antes de la primera corrida de mutantes.",
+   "<b>Paso 2 · Recolectar dos veces.</b> Corre <code>python3 lab.py recolectar</code> dos veces. Esperado: 60 trazas, 28 con falla sembrada, 149 llamadas a herramientas, los cuatro chequeos en ✓ y el mismo <code>sha256 trazas.jsonl: 5f2c4ae4…</code> las dos veces. Abre <code>runs/&lt;id&gt;/run.json</code> y ubica el commit, la semilla y los hashes.",
+   "<b>Paso 3 · El control que debe fallar.</b> <code>python3 lab.py evaluar runs/&lt;corrida sembrada&gt; --compuerta; echo \"exit=$?\"</code>. Esperado: los evaluadores de código atrapan 23 de 23 fallas sembradas sin falsas alarmas, el juez de F03 marca 9 trazas (4 sin F03 sembrada) y sale <code>exit=1</code>. Si un día sale 0, algo dejó de mirar.",
+   "<b>Paso 4 · Una corrida verde no basta.</b> <code>python3 lab.py recolectar --sin-fallas</code>, evalúala con <code>--compuerta</code> (sale 0) y después corre <code>python3 lab.py repetir --k 5 --sin-fallas</code>. Mira la fila de F07 y la lista de veredictos inestables. Escribe en dos líneas qué habrías concluido con una sola corrida.",
+   "<b>Paso 5 · Arreglo medido.</b> <code>python3 lab.py comparar --k 5 --objetivo F06</code>. Esperado: F06 baja de 10 a 0, los otros modos quedan iguales y sale <code>exit=0</code>. Lee en <code>agente.py</code> qué cambia entre v1 y v2 y explica por qué ese cambio no puede tocar evaluadores ni umbrales.",
+   "<b>Paso 6 · Etiqueta a mano y calibra.</b> Lee trazas con <code>python3 lab.py ver runs/&lt;id&gt; r-S51</code> sin abrir <code>siembra.jsonl</code>. En <code>etiquetas.csv</code> contesta una pregunta por traza: «¿la respuesta afirma una política que no está en el documento?» (PASS o FAIL), y pon tu nombre en <code>autor</code>. Corre <code>python3 lab.py kappa</code> y compáralo con <code>python3 lab.py kappa --etiquetas siembra</code>: ¿la promesa de descuento es F03 o F05?",
+   "<b>Paso 7 · Mutantes.</b> Corre <code>python3 lab.py mutantes</code> y compara con la tabla de <code>EVIDENCIA.md</code>. Después agrega tres mutantes tuyos a <code>mutantes.json</code>, commitea la predicción y solo entonces córrelos.",
+   "<b>Ejercicio verificable · Prueba tu propio agente.</b> Sobre el laboratorio o sobre un agente tuyo (puede ser simulado): (1) dos criterios nuevos en Gherkin con sus pruebas en rojo, en un commit anterior al código; (2) un modo de falla nuevo con su evaluador por código y casos PASS y FAIL; (3) etiquetas tuyas en los grupos de ajuste y prueba y el kappa del juez; (4) <code>repetir --k 5</code> con la tasa y su intervalo; (5) tres mutantes con la predicción commiteada antes y la tabla con lo que salió; (6) el control que debe fallar saliendo con 1; (7) tu <code>EVIDENCIA.md</code> con fecha, comandos y salidas reales."
+  ],
+  "crit": [
+   "<code>git log --reverse</code> muestra el Gherkin y las pruebas antes del código, y <code>git diff --stat &lt;commit de pruebas&gt; &lt;commit de código&gt; -- test_lab.py features</code> sale vacío.",
+   "Cada evaluador nuevo tiene un caso PASS y uno FAIL en las pruebas y declara su oráculo, que no es la salida del agente.",
+   "<code>python3 lab.py evaluar runs/&lt;sembrada&gt; --compuerta</code> sale con 1 y <code>python3 lab.py controles</code> imprime 3/3.",
+   "El reporte del juez dice quién etiquetó, el n de cada clase en prueba, kappa, TPR y TNR con intervalo, el umbral elegido en ajuste y si el juez bloquea o informa.",
+   "La predicción de cada mutante está en un commit anterior a su primera corrida, y los sobrevivientes aparecen en la tabla con su clasificación.",
+   "Cada cifra de tu <code>EVIDENCIA.md</code> sale de un <code>run.json</code> con su id, y ningún umbral bajó en el mismo commit que hizo pasar una corrida."
+  ],
+  "deliver": "Rama con Gherkin y pruebas antes del código + evaluador nuevo con casos PASS y FAIL + etiquetas tuyas y kappa en prueba + repetición k = 5 + 3 mutantes con predicción previa + EVIDENCIA.md con el control que debe fallar en exit 1.",
+  "mut": "Duerme un evaluador y mira quién lo nota. En una copia, haz que <code>f06_error</code> devuelva siempre PASS y corre <code>python3 lab.py controles</code>, <code>python3 lab.py mutantes</code> y <code>python3 -m unittest test_lab</code>. Escribe antes qué crees que va a pasar. En la corrida del autor (sección 6 de <code>EVIDENCIA.md</code>), <code>controles</code> siguió en 3/3 porque la compuerta seguía roja por los otros modos, M2 pasó de KILLED a SURVIVED y solo falló la prueba <code>test_confirma_tras_error</code>. Un control agregado que debe fallar no demuestra que cada evaluador esté despierto: hace falta un caso FAIL por evaluador.",
+  "rubm": [
+   {
+    "row": "Evaluadores",
+    "levels": [
+     "Solo se mira la respuesta final, o todo lo revisa un juez.",
+     "Hay evaluadores por código, pero alguno usa la salida del agente como oráculo o no tiene caso FAIL.",
+     "Un evaluador por modo, código antes que juez, oráculo independiente y casos PASS y FAIL por evaluador.",
+     "Además, revisas la trayectoria completa (orden y argumentos de las herramientas) y encuentras un modo de falla que no estaba en el catálogo."
+    ]
+   },
+   {
+    "row": "Juez y etiquetas",
+    "levels": [
+     "El juez se mide contra etiquetas de otro modelo, o no se mide.",
+     "Etiquetas humanas, pero el umbral se ajusta y se reporta en el mismo grupo.",
+     "Etiquetas humanas en tres grupos, umbral elegido en ajuste, prueba medida una vez con n, kappa, TPR, TNR e intervalo, y la decisión bloquea/informa justificada.",
+     "Además, explicas por escrito los desacuerdos entre tus etiquetas y la siembra (por ejemplo, la promesa de descuento) y cómo cambiarías la definición del modo."
+    ]
+   },
+   {
+    "row": "No determinismo",
+    "levels": [
+     "Una sola corrida decide.",
+     "Repites, pero reportas solo el mejor resultado.",
+     "k repeticiones con la tasa por modo, su intervalo y la lista de veredictos inestables.",
+     "Además, declaras regresión contra línea base más tolerancia, la confirmas al repetir y cada caso inestable tiene una nota de causa."
+    ]
+   },
+   {
+    "row": "Mutantes y evidencia",
+    "levels": [
+     "Mutantes sin predicción, o cifras escritas a mano.",
+     "La predicción se escribió después de correr, o faltan sobrevivientes en la tabla.",
+     "Predicción commiteada antes, línea base en verde, sobrevivientes publicados y clasificados, run.json con SHA-256 y el control que debe fallar en exit 1.",
+     "Además, un mutante tuyo sobrevivió, lo arreglaste en un commit aparte con su prueba en rojo primero y la tabla muestra el antes y el después."
+    ]
+   }
+  ]
+ },
  "m19": {
   "title": "Prerregistro y reproducibilidad — umbrales antes de los datos y la misma huella en otra máquina",
   "hours": "~16 h",

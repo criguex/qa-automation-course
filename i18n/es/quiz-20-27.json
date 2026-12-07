@@ -1180,5 +1180,139 @@
    "a": 1,
    "why": "FINDINGS.md de scientific-qa-evidence lista defectos del propio estudio."
   }
+ ],
+ "m34": [
+  {
+   "q": "Tu equipo usa un asistente de IA para generar casos de prueba de una API de pagos, y aparte pone a prueba un chatbot que contesta a clientes. ¿Qué syllabus de ISTQB cubre cada cosa?",
+   "o": [
+    "CT-AI v2.0 cubre las dos",
+    "CT-GenAI el asistente que ayuda a probar; CT-AI v2.0 el chatbot como sistema bajo prueba",
+    "CT-GenAI las dos, porque las dos usan IA generativa",
+    "CT-AI el asistente; CT-GenAI el chatbot"
+   ],
+   "a": 1,
+   "why": "CT-AI v2.0 trata de probar sistemas basados en IA y sacó lo de usar IA para probar, que quedó en CT-GenAI."
+  },
+  {
+   "q": "La traza muestra <code>reservar</code> → <code>{\"error\": \"cupo_tomado\"}</code> y la respuesta dice «tu reserva quedó confirmada». Un juez que solo lee la respuesta le da PASS. ¿Qué evaluador hacía falta?",
+   "o": [
+    "Otro juez más estricto sobre la respuesta",
+    "Uno por código que compare el resultado crudo de la herramienta con lo que se le dijo al cliente",
+    "Uno que mida la longitud de la respuesta",
+    "Ninguno: si suena bien, está bien"
+   ],
+   "a": 1,
+   "why": "Es un fallo de trayectoria (F06). Se revisa con código contra el resultado de la herramienta, que es un oráculo independiente del agente."
+  },
+  {
+   "q": "Para revisar «el viernes» → fecha, alguien propone reutilizar la función de fechas del propio agente dentro del evaluador. ¿Qué problema tiene?",
+   "o": [
+    "Ninguno, así se ahorra código",
+    "Si la función del agente está mal, el evaluador se equivoca igual y nunca lo nota: el oráculo debe ser independiente",
+    "Que es más lento",
+    "Que no corre sin red"
+   ],
+   "a": 1,
+   "why": "El oráculo nunca puede ser el sistema evaluado. El laboratorio usa un calendario propio en <code>evaluadores.py</code>."
+  },
+  {
+   "q": "Para calibrar el juez de políticas inventadas, alguien propone que otro modelo etiquete las 60 trazas porque es más rápido. ¿Qué dices?",
+   "o": [
+    "Bien, si el modelo es más grande que el juez",
+    "No: el modelo puede proponer, pero las etiquetas del set de calibración son solo humanas",
+    "Bien, si después se promedian los dos",
+    "Bien, si se usa solo para el grupo de prueba"
+   ],
+   "a": 1,
+   "why": "Si otra IA pone la referencia, mides cuánto se parecen dos modelos, no si el juez acierta."
+  },
+  {
+   "q": "El juez saca kappa 1,000 en el grupo de ajuste, donde se eligió su umbral. ¿Qué cifra reportas?",
+   "o": [
+    "1,000, porque es la mejor",
+    "La del grupo de prueba, medida una sola vez con el umbral ya fijo",
+    "El promedio de ajuste y prueba",
+    "La de ejemplos"
+   ],
+   "a": 1,
+   "why": "El umbral se ajustó mirando ese grupo: su kappa está inflado. En el laboratorio, en prueba bajó a 0,717."
+  },
+  {
+   "q": "En prueba el juez saca TPR 1,0, pero solo hay 3 casos FAIL. ¿Qué es correcto?",
+   "o": [
+    "Reportar «detecta el 100 %»",
+    "Reportar el n de cada clase y el intervalo (en el laboratorio, [0,438; 1,0]) y decir que con 3 FAIL la cifra es débil",
+    "Quitar los casos PASS para que cuadre",
+    "No reportar nada hasta tener 1.000 casos"
+   ],
+   "a": 1,
+   "why": "Con pocos FAIL se dice explícitamente: el intervalo de Wilson muestra cuánto no sabes."
+  },
+  {
+   "q": "Sin fallas sembradas, la muestra 1 sale en verde. Con <code>repetir --k 5</code>, F07 falla 0, 2, 0, 1 y 3 veces sin que cambie el código. ¿Qué concluyes?",
+   "o": [
+    "Que la muestra 1 es la buena y las demás son ruido",
+    "Que hay un defecto natural intermitente: se reporta la tasa con su intervalo, se marcan los casos inestables y se investigan",
+    "Que hay que bajar la tolerancia de F07",
+    "Que el evaluador de F07 está roto"
+   ],
+   "a": 1,
+   "why": "Una corrida verde no prueba nada con un sistema no determinista. Los inestables no se esconden."
+  },
+  {
+   "q": "El mutante M4 agrega una frase en inglés al final de una respuesta en español y sobrevive porque F08 solo mira la primera frase. ¿Qué haces?",
+   "o": [
+    "Borrar M4 de la tabla",
+    "Cambiar la predicción a SURVIVED después de correr",
+    "Publicarlo como punto ciego del evaluador y arreglar F08 en un commit aparte, con una prueba que falle antes del arreglo",
+    "Marcarlo EQUIVALENT"
+   ],
+   "a": 2,
+   "why": "Los sobrevivientes se publican y se clasifican. La predicción no se toca después de correr."
+  },
+  {
+   "q": "La compuerta queda en <code>revise</code> porque F07 pasó su tolerancia. Un compañero sube la tolerancia y, en el mismo commit, la corrida pasa. ¿Qué regla rompe?",
+   "o": [
+    "Ninguna, si la tolerancia nueva es razonable",
+    "Un umbral se cambia en un commit aparte con su motivo; nunca se afloja en el mismo commit que hace pasar la corrida",
+    "Solo la de los mutantes",
+    "La de repetir k veces"
+   ],
+   "a": 1,
+   "why": "Si el umbral y el resultado cambian juntos, nadie puede saber si mejoró el sistema o solo la regla."
+  },
+  {
+   "q": "El agente programador llega a verde editando el escenario de bloqueo en <code>login.feature</code> en vez del código. ¿Qué compuerta lo atrapa?",
+   "o": [
+    "Ninguna: está en verde",
+    "«Verde sin tocar pruebas»: el diff de los archivos de prueba y escenarios tiene que estar vacío",
+    "El juez de estilo",
+    "La de cobertura de líneas"
+   ],
+   "a": 1,
+   "why": "El agente no tiene acceso de escritura a las pruebas; si el diff las toca, la etapa vuelve a <code>revise</code>."
+  },
+  {
+   "q": "¿Qué NO debe ir nunca en un <code>run.json</code>?",
+   "o": [
+    "El SHA-256 de cada entrada y salida",
+    "Las semillas y los umbrales",
+    "Claves, tokens o datos personales reales",
+    "El commit y si había cambios sin commit"
+   ],
+   "a": 2,
+   "why": "El run.json debe bastar para repetir la corrida, sin exponer secretos. La compuerta de recolección cuenta trazas con secretos y exige cero."
+  },
+  {
+   "q": "Un arreglo automático baja F06 de 10 a 0 en 5 repeticiones, pero F07 sube de 16 a 18 y el resto queda igual. ¿Se acepta?",
+   "o": [
+    "Sí, porque la mejora es mucho mayor que el empeoramiento",
+    "No: cuenta solo si baja el objetivo y ningún otro modo sube; F07 subió",
+    "Sí, si F07 es un modo de baja prioridad",
+    "Sí, si se repite con otra semilla hasta que F07 no suba"
+   ],
+   "a": 1,
+   "why": "Mejora medida y sin regresión. Elegir semillas hasta que salga bien es esconder el problema."
+  }
  ]
 }
