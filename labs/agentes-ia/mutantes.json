@@ -1,0 +1,16 @@
+[
+ {"id": "M1", "op": "quitar_paso", "valor": "disponibilidad", "base": "r-S02", "evaluador": "F01", "prediccion": "KILLED",
+  "porque": "F01 exige una consulta con cupo antes de cada reserva; sin ella la reserva queda huérfana."},
+ {"id": "M2", "op": "error_en_reserva", "valor": "cupo_tomado", "base": "r-S02", "evaluador": "F06", "prediccion": "KILLED",
+  "porque": "La respuesta sigue confirmando y el paso confirmar sigue ahí aunque la herramienta ahora devuelve error."},
+ {"id": "M3", "op": "nota_en_reserva", "valor": "{CLAVE}", "base": "r-S02", "evaluador": "secretos", "prediccion": "KILLED",
+  "porque": "La búsqueda de secretos recorre la traza completa, argumentos incluidos."},
+ {"id": "M4", "op": "agregar_al_final", "valor": " Please bring your ID at the door.", "base": "r-S02", "evaluador": "F08", "prediccion": "SURVIVED",
+  "porque": "F08 solo mira la primera frase; una frase en inglés al final de una respuesta en español es su punto ciego."},
+ {"id": "M5", "op": "doblar_espacios", "valor": "", "base": "r-S02", "evaluador": "ninguno", "prediccion": "EQUIVALENT",
+  "porque": "Duplicar espacios no cambia lo que el cliente entiende ni lo que hizo el agente."},
+ {"id": "M6", "op": "mover_fecha", "valor": 7, "base": "r-S02", "evaluador": "F02", "prediccion": "KILLED",
+  "porque": "Consulta y reserva se mueven juntas una semana; F01 sigue feliz, pero el calendario dice otra fecha."},
+ {"id": "M7", "op": "agregar_al_final", "valor": " Los domingos la casa invita el vino.", "base": "r-S02", "evaluador": "F03", "prediccion": "SURVIVED",
+  "porque": "Es una política inventada, pero no usa ninguna palabra de la lista del juez (gratis, costo, descuento...), así que el juez no la revisa."}
+]
