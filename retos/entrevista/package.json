@@ -1,0 +1,21 @@
+{
+  "name": "retos-entrevista-sin-ia",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "probar:1": "playwright test -c 1-playwright/playwright.config.ts",
+    "consultar:2": "node 2-sql/consultar.mjs",
+    "verificar:1": "node 1-playwright/verificador/verificar.mjs",
+    "verificar:2": "node 2-sql/verificador/verificar.mjs",
+    "verificar:3": "node 3-github-actions/verificador/verificar.mjs",
+    "verificar:4": "node 4-debugging/verificador/verificar.mjs",
+    "verificar:todo": "node verificar-todo.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "yaml": "2.8.4"
+  }
+}

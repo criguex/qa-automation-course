@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tostadero · Carrito</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #071b2b; }
+ul { list-style: none; padding: 0; }
+li { display: flex; gap: .75rem; align-items: center; padding: .4rem 0; border-bottom: 1px solid #ddd; }
+li span:first-child { flex: 1; }
+dl { display: grid; grid-template-columns: auto auto; gap: .3rem 1rem; max-width: 280px; }
+dd { margin: 0; text-align: right; }
+[role="alert"] { color: #b42318; min-height: 1.2em; }
+button { cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Tostadero</h1>
+<section aria-labelledby="titulo-catalogo">
+  <h2 id="titulo-catalogo">Catálogo</h2>
+  <ul id="catalogo"></ul>
+</section>
+<section aria-labelledby="titulo-carrito">
+  <h2 id="titulo-carrito">Carrito</h2>
+  <p data-testid="vacio">Tu carrito está vacío</p>
+  <ul id="lineas" aria-label="Líneas del carrito"></ul>
+  <form id="form-cupon">
+    <label for="cupon">Cupón</label>
+    <input id="cupon" name="cupon" autocomplete="off">
+    <button type="submit">Aplicar</button>
+  </form>
+  <p role="alert" data-testid="error-cupon"></p>
+  <dl>
+    <dt>Subtotal</dt><dd data-testid="subtotal"></dd>
+    <dt>Descuento</dt><dd data-testid="descuento"></dd>
+    <dt>Envío</dt><dd data-testid="envio"></dd>
+    <dt>Total</dt><dd data-testid="total"></dd>
+  </dl>
+</section>
+<script type="module" src="tienda.js"></script>
+</body>
+</html>

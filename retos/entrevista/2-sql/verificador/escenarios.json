@@ -1,0 +1,15 @@
+[
+  { "nombre": "datos limpios de la semilla", "sql": "", "esperado": {} },
+  { "nombre": "total del pedido 1 desfasado en un peso", "sql": "UPDATE pedidos SET total = 50001 WHERE id = 1;", "esperado": { "1": [1], "3": [1] } },
+  { "nombre": "línea agregada al pedido 6 sin actualizar el total", "sql": "INSERT INTO lineas VALUES (10, 6, 'Filtros x100', 1, 9500);", "esperado": { "1": [6] } },
+  { "nombre": "pedido pendiente sin líneas y con total", "sql": "INSERT INTO pedidos VALUES (9, 5, 'pendiente', 18000, '2026-11-10', NULL);", "esperado": { "1": [9], "2": [9] } },
+  { "nombre": "pedido pendiente sin líneas y total 0", "sql": "INSERT INTO pedidos VALUES (10, 4, 'pendiente', 0, '2026-11-10', NULL);", "esperado": { "2": [10] } },
+  { "nombre": "pedido cancelado sin líneas (no es falla)", "sql": "INSERT INTO pedidos VALUES (11, 5, 'cancelado', 0, '2026-11-11', NULL);", "esperado": {} },
+  { "nombre": "pedido pagado sin ningún pago", "sql": "INSERT INTO pedidos VALUES (12, 2, 'pagado', 9500, '2026-11-11', NULL); INSERT INTO lineas VALUES (11, 12, 'Filtros x100', 1, 9500);", "esperado": { "3": [12] } },
+  { "nombre": "pedido 2 con solo una de sus dos cuotas", "sql": "DELETE FROM pagos WHERE id = 3;", "esperado": { "3": [2] } },
+  { "nombre": "pedido entregado 7 con un pago de más", "sql": "INSERT INTO pagos VALUES (7, 7, 1000, '2026-11-09');", "esperado": { "3": [7] } },
+  { "nombre": "email repetido con mayúsculas y espacios", "sql": "INSERT INTO clientes VALUES (6, 'Ana R.', '  ANA@correo.co ');", "esperado": { "4": [1, 6] } },
+  { "nombre": "email repetido tres veces", "sql": "INSERT INTO clientes VALUES (6, 'Luis G.', 'luis@correo.co'), (7, 'L. Gómez', 'Luis@Correo.CO');", "esperado": { "4": [2, 6, 7] } },
+  { "nombre": "pedido entregado sin fecha de entrega", "sql": "UPDATE pedidos SET fecha_entrega = NULL WHERE id = 7;", "esperado": { "5": [7] } },
+  { "nombre": "entrega anterior a la fecha del pedido", "sql": "UPDATE pedidos SET fecha_entrega = '2026-11-01' WHERE id = 1;", "esperado": { "5": [1] } }
+]

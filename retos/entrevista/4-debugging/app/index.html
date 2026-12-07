@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotizador de envíos</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #071b2b; }
+form { display: flex; gap: .75rem; flex-wrap: wrap; align-items: end; }
+label { display: grid; gap: .2rem; }
+li { padding: .4rem 0; }
+.barata { font-weight: 700; color: #0b7a5c; }
+</style>
+</head>
+<body>
+<h1>Cotizador de envíos</h1>
+<form id="cotizar">
+  <label>Peso (kg) <input id="peso" type="number" min="0.1" step="0.1" value="1" required></label>
+  <label>Ciudad
+    <select id="ciudad">
+      <option>Bogotá</option>
+      <option>Medellín</option>
+      <option>Cali</option>
+    </select>
+  </label>
+  <button type="submit">Cotizar</button>
+</form>
+<ul id="opciones" aria-label="Opciones de envío"></ul>
+<p id="recomendada" data-testid="recomendada"></p>
+<script type="module">
+import { cotizar, masBarata } from './envio.js';
+
+const pesos = (n) => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+document.querySelector('#cotizar').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const opciones = cotizar(Number(document.querySelector('#peso').value), document.querySelector('#ciudad').value);
+  const elegida = masBarata(opciones);
+  document.querySelector('#opciones').replaceChildren(...opciones.map((o) => {
+    const li = document.createElement('li');
+    li.textContent = `${o.transportadora}: ${pesos(o.precio)}`;
+    if (o === elegida) li.className = 'barata';
+    return li;
+  }));
+  document.querySelector('#recomendada').textContent = `Más barata: ${elegida.transportadora} (${pesos(elegida.precio)})`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "no-suma-cantidad": ["linea.cantidad += 1", "linea.cantidad = 1"],
+  "quitar-resta-uno": ["carrito.delete(id);", "carrito.get(id).cantidad -= 1;"],
+  "sin-mensaje-vacio": ["$('[data-testid=\"vacio\"]').hidden = carrito.size > 0;", "$('[data-testid=\"vacio\"]').hidden = true;"],
+  "descuento-no-resta": ["const neto = subtotal - descuento;", "const neto = subtotal;"],
+  "cupon-invalido-mudo": ["textContent = 'Cupón no válido'", "textContent = ''"],
+  "envio-limite": ["neto >= ENVIO_GRATIS_DESDE", "neto > ENVIO_GRATIS_DESDE"],
+  "total-sin-envio": ["total: neto + envio", "total: neto"]
+}
