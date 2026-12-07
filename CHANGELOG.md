@@ -10,9 +10,12 @@ Reconstruido desde la historia de `main`. Cada línea lleva el hash corto de su 
 
 ## English
 
-### Unreleased
+### December 2026
 
-- Documentation: the READMEs list the five published videos and module 04 as coming soon, say the course is complete in Spanish and English, name this repo and its GitHub Pages as the canonical site (the old 16-module site was retired on 13 Oct 2026), and announce two modules in preparation: "Technical interview without AI" and "Testing AI agents".
+- `c5b7be7` New module m34 "Testing AI agents" (level 3) with 12 scenario questions, 11 glossary terms and a lab in `labs/agentes-ia/` (seeded faults, code evaluators, kappa judge, k repetitions, 7 mutants predicted before running; the control that must fail exits 1).
+- `2af15b6` New module m35 "Technical interview without AI" (career stage) with four timed challenges in `retos/entrevista/` (Playwright + TypeScript, hand-written SQL, GitHub Actions YAML, debugging with a bug report); each has a checker, a reference solution and a control that must fail.
+- Course now has 37 modules and 453 quiz questions, 100 % in Spanish and English.
+- Documentation: the READMEs list the five published videos and module 04 as coming soon, say the course is complete in Spanish and English, name this repo and its GitHub Pages as the canonical site (the old 16-module site was retired on 13 Oct 2026), and announce the two new modules.
 - New `CHANGELOG.md` and `CONTRIBUTING.md` / `CONTRIBUTING.es.md`; `videos/VIDEO-KIT.md` describes the current production flow, with English versions of the video docs.
 
 ### November 2026
@@ -50,9 +53,12 @@ Reconstruido desde la historia de `main`. Cada línea lleva el hash corto de su 
 
 ## Español
 
-### Sin publicar
+### Diciembre de 2026
 
-- Documentación: los README listan los cinco videos publicados y el módulo 04 como próximo, dicen que el curso está completo en español y en inglés, nombran este repo y su GitHub Pages como el sitio oficial (el sitio anterior de 16 módulos se retiró el 13 de octubre de 2026) y anuncian dos módulos en preparación: «Entrevista técnica sin IA» y «Probar agentes de IA».
+- `c5b7be7` Nuevo módulo m34 «Probar agentes de IA» (nivel 3) con 12 preguntas de escenario, 11 términos de glosario y un laboratorio en `labs/agentes-ia/` (fallas sembradas, evaluadores por código, juez con kappa, k repeticiones, 7 mutantes con predicción escrita antes; el control que debe fallar sale con 1).
+- `2af15b6` Nuevo módulo m35 «Entrevista técnica sin IA» (etapa de carrera) con cuatro retos cronometrados en `retos/entrevista/` (Playwright + TypeScript, SQL a mano, YAML de GitHub Actions, debugging con reporte del bug); cada uno con verificador, solución de referencia y un control que debe fallar.
+- El curso queda con 37 módulos y 453 preguntas de quiz, al 100 % en español e inglés.
+- Documentación: los README listan los cinco videos publicados y el módulo 04 como próximo, dicen que el curso está completo en español y en inglés, nombran este repo y su GitHub Pages como el sitio oficial (el sitio anterior de 16 módulos se retiró el 13 de octubre de 2026) y anuncian los dos módulos nuevos.
 - Nuevos `CHANGELOG.md` y `CONTRIBUTING.md` / `CONTRIBUTING.es.md`; `videos/VIDEO-KIT.md` describe el flujo de producción vigente, y los documentos de videos tienen versión en inglés.
 
 ### Noviembre de 2026

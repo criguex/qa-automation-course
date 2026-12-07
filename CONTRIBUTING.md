@@ -43,9 +43,9 @@ node scripts/check-course.mjs      # must end with exit code 0
 Today it prints:
 
 ```
-35 modules · 4 levels + final project
-429 quiz questions · 0 problems
-en: 4285/4285 texts translated (100%)
+37 modules · 4 levels + final project
+453 quiz questions · 0 problems
+en: 4587/4587 texts translated (100%)
 ```
 
 It checks that every module has all its fields and a rubric, that every quiz bank has at least `qn` questions, that every answer points to an option that exists, that `i18n/es` and `i18n/en` have the same files, keys and list sizes, and that every English question keeps the options count and the right answer of the Spanish one. Each problem is printed as a line that starts with `✗`, and the exit code is 1.

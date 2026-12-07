@@ -2,7 +2,7 @@
 
 ![qa-automation-course: un curso interactivo de QA Automation en español e inglés, de tu primera prueba a AI-QA y QA científico, con una idea de fondo: prueba al que prueba](docs/assets/banner.svg)
 
-> **Curso en español e inglés.** El sitio, los 35 módulos, los quizzes, el examen final y el glosario están completos en español (Colombia) y en inglés; se cambia con ES/EN en la cabecera. Los videos están en español por ahora.
+> **Curso en español e inglés.** El sitio, los 37 módulos, los quizzes, el examen final y el glosario están completos en español (Colombia) y en inglés; se cambia con ES/EN en la cabecera. Los videos están en español por ahora.
 >
 > **Este es el sitio oficial del curso:** este repositorio y su GitHub Pages, [criguex.github.io/qa-automation-course](https://criguex.github.io/qa-automation-course/). El curso anterior (repo `criguex/curso-qa`, 16 módulos, publicado en `curso-qa.gwar.tech`) se retiró el 13 de octubre de 2026: ya no está en línea y su repo queda privado como archivo. Si encuentras un enlace a él, usa este sitio.
 
@@ -12,7 +12,7 @@ Este es un curso que enseña a revisar que los programas de computador funcionen
 
 **Un ejemplo real de este repo**
 
-- **Imagina** que el curso tiene 441 preguntas de quiz y cada una dice cuál es la respuesta buena.
+- **Imagina** que el curso tiene 453 preguntas de quiz y cada una dice cuál es la respuesta buena.
 - **Qué pasa:** dañamos una pregunta a propósito. Tiene 4 respuestas y dijimos que la buena era la número 9, que no existe.
 - **Qué hace el proyecto:** un robot revisor, `scripts/check-course.mjs`, lee todas las preguntas. Encontró la dañada, escribió `answer index out of range` y terminó con código de salida 1. El workflow de Pages corre ese robot antes de publicar, así que un quiz dañado no sale.
 - **Qué ganamos:** sabemos que el robot está despierto, porque lo vimos atrapar un error que pusimos nosotros.
@@ -32,7 +32,7 @@ Este es un curso que enseña a revisar que los programas de computador funcionen
 
 <p>
   <img src="https://img.shields.io/badge/curso-ES_·_EN-55DFBD?style=flat-square&labelColor=071B2B" alt="Curso en español e inglés"/>
-  <img src="https://img.shields.io/badge/módulos-36_·_4_niveles-55DFBD?style=flat-square&labelColor=071B2B" alt="36 módulos en 4 niveles"/>
+  <img src="https://img.shields.io/badge/módulos-37_·_4_niveles-55DFBD?style=flat-square&labelColor=071B2B" alt="37 módulos en 4 niveles"/>
   <img src="https://img.shields.io/badge/HTML-sitio_estático-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML estático"/>
   <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright"/>
   <img src="https://img.shields.io/badge/código-MIT-55DFBD?style=flat-square&labelColor=071B2B" alt="Código: MIT"/>
@@ -113,12 +113,10 @@ Tres formas de recorrerla: la ruta completa desde cero (unas 38 semanas a 10–1
 
 La de 12 semanas está en la página [Cómo te evalúas](evaluacion.html).
 
-### En preparación
+### Módulos nuevos (diciembre de 2026)
 
-Estamos escribiendo dos módulos nuevos. Todavía no están en el sitio:
-
-- **Entrevista técnica sin IA:** retos cronometrados con Playwright + TypeScript, SQL escrito a mano, YAML de GitHub Actions y debugging que termina en un reporte del bug.
-- **Probar agentes de IA:** evaluadores, un juez calibrado, mutantes y un pipeline TDD con agentes.
+- **Entrevista técnica sin IA (m35, etapa de carrera):** cuatro retos cronometrados para hacer sin IA: Playwright + TypeScript desde cero, SQL escrito a mano, YAML de GitHub Actions y debugging que termina en un reporte del bug. Cada reto trae verificador, solución de referencia y un control que debe fallar: [`retos/entrevista/`](retos/entrevista/README.es.md).
+- **Probar agentes de IA (m34, nivel 3):** evaluadores por código, un juez calibrado con kappa, repetición por no determinismo, mutantes con predicción escrita antes y un pipeline TDD con agentes. Laboratorio sin red ni claves: [`labs/agentes-ia/`](labs/agentes-ia/README.md).
 
 ## Videos
 
@@ -175,7 +173,7 @@ La historia completa, mes a mes, está en [CHANGELOG.md](CHANGELOG.md).
 - **Inglés al 100 %:** todos los módulos, las preguntas de quiz, el examen final, el glosario y las páginas están en inglés, con las mismas respuestas que en español.
 - **Cazabichos:** un juego 3D para niños desde los 10 años, enlazado desde la portada ([`juego/`](juego/)). Recorres Villa Bichos, pruebas inventos y atrapas bichos, sin cuenta y sin instalar nada.
 - **Un solo sitio para el curso:** este repo y su GitHub Pages son la versión oficial; el sitio anterior de 16 módulos se retiró el 13 de octubre de 2026.
-- **En preparación:** los módulos «Entrevista técnica sin IA» y «Probar agentes de IA» (mira [En preparación](#en-preparación)).
+- **Módulos nuevos:** «Entrevista técnica sin IA» y «Probar agentes de IA», con retos y laboratorio que se corren de verdad (mira [Módulos nuevos](#módulos-nuevos-diciembre-de-2026)).
 
 ## Revisión de versiones y enlaces (26 de octubre de 2026)
 

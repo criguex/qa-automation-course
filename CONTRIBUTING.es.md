@@ -43,9 +43,9 @@ node scripts/check-course.mjs      # debe terminar con código de salida 0
 Hoy imprime:
 
 ```
-35 modules · 4 levels + final project
-429 quiz questions · 0 problems
-en: 4285/4285 texts translated (100%)
+37 modules · 4 levels + final project
+453 quiz questions · 0 problems
+en: 4587/4587 texts translated (100%)
 ```
 
 Comprueba que cada módulo tenga todos sus campos y una rúbrica, que cada banco de quiz tenga al menos `qn` preguntas, que cada respuesta apunte a una opción que existe, que `i18n/es` e `i18n/en` tengan los mismos archivos, claves y tamaños de lista, y que cada pregunta en inglés conserve el número de opciones y la respuesta correcta de la de español. Cada problema sale en una línea que empieza con `✗`, y el código de salida es 1.

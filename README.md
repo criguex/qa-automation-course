@@ -2,7 +2,7 @@
 
 ![qa-automation-course: an interactive QA Automation course in Spanish and English, from your first test to AI-QA and scientific QA, built around one idea: test the tester](docs/assets/banner.svg)
 
-> **Course in Spanish and English.** The site, the 35 modules, the quizzes, the final exam and the glossary are complete in Spanish (Colombia) and English; switch with ES/EN in the header. The videos are in Spanish for now.
+> **Course in Spanish and English.** The site, the 37 modules, the quizzes, the final exam and the glossary are complete in Spanish (Colombia) and English; switch with ES/EN in the header. The videos are in Spanish for now.
 >
 > **This is the canonical home of the course:** this repository and its GitHub Pages site, [criguex.github.io/qa-automation-course](https://criguex.github.io/qa-automation-course/). The old course (repo `criguex/curso-qa`, 16 modules, served at `curso-qa.gwar.tech`) was retired on 13 Oct 2026: it is no longer online and its repo is kept private as an archive. If you find a link to it, use this site instead.
 
@@ -12,7 +12,7 @@ This is a course that teaches people how to check that computer programs work. I
 
 **A real example from this repo**
 
-- **Imagine** the course has 441 quiz questions, and each one says which answer is the right one.
+- **Imagine** the course has 453 quiz questions, and each one says which answer is the right one.
 - **What happens:** we broke one question on purpose. It has 4 answers, and we said the right one was number 9, which does not exist.
 - **What the project does:** a checking robot, `scripts/check-course.mjs`, reads every question. It found the broken one, printed `answer index out of range` and stopped with exit code 1. The Pages workflow runs that robot before publishing, so a broken quiz does not go out.
 - **What we gain:** we know the robot is awake, because we watched it catch a mistake we planted.
@@ -32,7 +32,7 @@ This is a course that teaches people how to check that computer programs work. I
 
 <p>
   <img src="https://img.shields.io/badge/course-ES_·_EN-55DFBD?style=flat-square&labelColor=071B2B" alt="Course in Spanish and English"/>
-  <img src="https://img.shields.io/badge/modules-36_·_4_levels-55DFBD?style=flat-square&labelColor=071B2B" alt="36 modules in 4 levels"/>
+  <img src="https://img.shields.io/badge/modules-37_·_4_levels-55DFBD?style=flat-square&labelColor=071B2B" alt="37 modules in 4 levels"/>
   <img src="https://img.shields.io/badge/HTML-static_site-E34F26?style=flat-square&logo=html5&logoColor=white" alt="Static HTML"/>
   <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright"/>
   <img src="https://img.shields.io/badge/code-MIT-55DFBD?style=flat-square&labelColor=071B2B" alt="Code: MIT"/>
@@ -115,12 +115,10 @@ Three ways through it: the full route from zero (about 38 weeks at 10–12 h a w
 
 The 12-week route is on the [How you are graded](evaluacion.html) page.
 
-### In preparation
+### New modules (December 2026)
 
-Two new modules are being written. They are not on the site yet:
-
-- **Technical interview without AI:** timed challenges with Playwright + TypeScript, SQL written by hand, GitHub Actions YAML, and debugging that ends in a bug report.
-- **Testing AI agents:** evaluators, a calibrated judge, mutants, and a TDD pipeline with agents.
+- **Technical interview without AI (m35, career stage):** four timed challenges to do without AI: Playwright + TypeScript from scratch, SQL written by hand, GitHub Actions YAML, and debugging that ends in a bug report. Each challenge has a checker, a reference solution and a control that must fail: [`retos/entrevista/`](retos/entrevista/README.md).
+- **Testing AI agents (m34, level 3):** code-based evaluators, a judge calibrated with kappa, repetition for non-determinism, mutants with the prediction written first, and a TDD pipeline with agents. Lab with no network and no keys: [`labs/agentes-ia/`](labs/agentes-ia/README.md).
 
 ## Videos
 
@@ -177,7 +175,7 @@ The full history, month by month, is in [CHANGELOG.md](CHANGELOG.md).
 - **English at 100 %:** every module, quiz question, the final exam, the glossary and the pages are in English, with the same answers as in Spanish.
 - **Cazabichos:** a 3D game for kids from 10 years old, linked from the home page ([`juego/`](juego/)). You walk around Villa Bichos, test inventions and catch bugs, with no account and nothing to install.
 - **One home for the course:** this repo and its GitHub Pages site are the canonical version; the old 16-module site was retired on 13 Oct 2026.
-- **In preparation:** the modules "Technical interview without AI" and "Testing AI agents" (see [In preparation](#in-preparation)).
+- **New modules:** "Technical interview without AI" and "Testing AI agents", with challenges and a lab that really run (see [New modules](#new-modules-december-2026)).
 
 ## Versions and links review (26 Oct 2026)
 
