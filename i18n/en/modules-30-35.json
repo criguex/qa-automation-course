@@ -365,7 +365,7 @@
    }
   ]
  },
- "m34": {
+ "m35": {
   "title": "Technical interview without AI — Playwright, SQL, YAML and debugging by hand, against the clock",
   "hours": "~8 h",
   "mentor": "Almost every QA/SDET opening in 2026 asks for Playwright with TypeScript, SQL to validate data, and writing the CI workflow, not just running it. Many assess you with timed tests on platforms that detect pasted generated code. People who lean on the assistant fall exactly there: a test written by hand, a SQL assertion, a YAML file from scratch. This module is not against AI. It is so that AI speeds you up instead of holding you up: you practice the four formats against the clock, with a verifier that cannot be fooled.",

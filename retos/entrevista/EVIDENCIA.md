@@ -153,7 +153,7 @@ exit=0
 
 ## 3. Control de `check-course.mjs`: debe fallar
 
-En una copia aparte de `course.json`, `i18n/` y `scripts/` (no en el repo) se borró el campo `mut` de m34 en español y se cambió la respuesta de la primera pregunta de m34 en inglés.
+En una copia aparte de `course.json`, `i18n/` y `scripts/` (no en el repo) se borró el campo `mut` de m35 en español y se cambió la respuesta de la primera pregunta de m35 en inglés.
 
 ```bash
 node scripts/check-course.mjs; echo "exit=$?"
@@ -163,10 +163,10 @@ node scripts/check-course.mjs; echo "exit=$?"
 36 modules · 4 levels + final project
 441 quiz questions · 4 problems
 en: 4419/4419 texts translated (100%)
-✗ modules-30-35.json.m34.mut: extra in en
-✗ quiz-28-35.json.m34[0].a: es is 2, en is 0
-✗ en m34[0]: options or answer index differ from es
-✗ m34: missing mut
+✗ modules-30-35.json.m35.mut: extra in en
+✗ quiz-28-35.json.m35[0].a: es is 2, en is 0
+✗ en m35[0]: options or answer index differ from es
+✗ m35: missing mut
 exit=1
 ```
 
@@ -195,11 +195,11 @@ Nivel 2 · En camino: el reporte está bien, pero el arreglo o la prueba de regr
 
 ## 6. El módulo en la página del curso
 
-La página servida en local y abierta con Chromium sin cabeza, en español y en inglés (posición, título, semana, recursos y preguntas del banco):
+La página servida en local y abierta con Chromium sin cabeza, en español y en inglés (id, posición, título, semana, recursos y preguntas del banco):
 
 ```text
-es [35,"Entrevista técnica sin IA — Playwright, SQL, YAML y debugging a mano y con reloj","Cierre",5,12]
-en [35,"Technical interview without AI — Playwright, SQL, YAML and debugging by hand, against the clock","Wrap-up",5,12]
+es ["m35",35,"Entrevista técnica sin IA — Playwright, SQL, YAML y debugging a mano y con reloj","Cierre",5,12]
+en ["m35",35,"Technical interview without AI — Playwright, SQL, YAML and debugging by hand, against the clock","Wrap-up",5,12]
 errores: ninguno
 ```
 

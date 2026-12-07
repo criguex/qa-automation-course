@@ -365,7 +365,7 @@
    }
   ]
  },
- "m34": {
+ "m35": {
   "title": "Entrevista técnica sin IA — Playwright, SQL, YAML y debugging a mano y con reloj",
   "hours": "~8 h",
   "mentor": "Casi todas las vacantes QA/SDET de 2026 piden Playwright con TypeScript, SQL para validar datos y escribir el workflow de CI, no solo correrlo. Muchas evalúan con pruebas cronometradas en plataformas que detectan si pegas código generado. Quien depende del asistente se cae justo ahí: un test escrito a mano, una aserción en SQL, un YAML desde cero. Este módulo no va contra la IA. Va para que la IA te acelere y no te sostenga: practicas los cuatro formatos con reloj y con un verificador que no se deja engañar.",
