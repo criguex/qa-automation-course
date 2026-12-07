@@ -1,8 +1,10 @@
 [Leer en español](README.es.md)
 
-![qa-automation-course: an interactive QA Automation course in Spanish, from your first test to AI-QA and scientific QA, built around one idea: test the tester](docs/assets/banner.svg)
+![qa-automation-course: an interactive QA Automation course in Spanish and English, from your first test to AI-QA and scientific QA, built around one idea: test the tester](docs/assets/banner.svg)
 
-> **Course content in Spanish.** The site, the modules, the quizzes and the glossary are written in Spanish (Colombia). This README is in English so you can decide whether it is for you.
+> **Course in Spanish and English.** The site, the 35 modules, the quizzes, the final exam and the glossary are complete in Spanish (Colombia) and English; switch with ES/EN in the header. The videos are in Spanish for now.
+>
+> **This is the canonical home of the course:** this repository and its GitHub Pages site, [criguex.github.io/qa-automation-course](https://criguex.github.io/qa-automation-course/). The old course (repo `criguex/curso-qa`, 16 modules, served at `curso-qa.gwar.tech`) was retired on 13 Oct 2026: it is no longer online and its repo is kept private as an archive. If you find a link to it, use this site instead.
 
 ## Explained like you're 8
 
@@ -12,7 +14,7 @@ This is a course that teaches people how to check that computer programs work. I
 
 - **Imagine** the course has 429 quiz questions, and each one says which answer is the right one.
 - **What happens:** we broke one question on purpose. It has 4 answers, and we said the right one was number 9, which does not exist.
-- **What the project does:** a checking robot, `scripts/check-course.mjs`, reads every question. It found the broken one, said "1 problem" and stopped with exit code 1. The Pages workflow runs that robot before publishing, so a broken quiz does not go out.
+- **What the project does:** a checking robot, `scripts/check-course.mjs`, reads every question. It found the broken one, printed `answer index out of range` and stopped with exit code 1. The Pages workflow runs that robot before publishing, so a broken quiz does not go out.
 - **What we gain:** we know the robot is awake, because we watched it catch a mistake we planted.
 
 ![Illustrated story: a road with four stops, each with a quiz and a task; then a checking robot reads the quiz questions, finds one broken on purpose, shouts "1 problem" and the light turns red so nothing is published](docs/assets/explained.gif)
@@ -29,7 +31,7 @@ This is a course that teaches people how to check that computer programs work. I
 | localStorage | A little box inside your browser where the course remembers your progress |
 
 <p>
-  <img src="https://img.shields.io/badge/course-in_Spanish-55DFBD?style=flat-square&labelColor=071B2B" alt="Course in Spanish"/>
+  <img src="https://img.shields.io/badge/course-ES_·_EN-55DFBD?style=flat-square&labelColor=071B2B" alt="Course in Spanish and English"/>
   <img src="https://img.shields.io/badge/modules-35_·_4_levels-55DFBD?style=flat-square&labelColor=071B2B" alt="35 modules in 4 levels"/>
   <img src="https://img.shields.io/badge/HTML-static_site-E34F26?style=flat-square&logo=html5&logoColor=white" alt="Static HTML"/>
   <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright"/>
@@ -66,7 +68,7 @@ A real run of the site, recorded with Playwright: open a module, answer one ques
 
 ![Full route: 35 modules in four levels (basics, intermediate, advanced AI-QA, scientific QA), then the capstone and career](docs/assets/route-map.svg)
 
-Module titles are in Spanish, as in the course. Labs link to public repos.
+Module titles are shown here in Spanish; the site shows them in English when you pick EN. Labs link to public repos.
 
 | # | Level | Module | Lab repos |
 |---|---|---|---|
@@ -112,9 +114,27 @@ Three ways through it: the full route from zero (about 37 weeks at 10–12 h a w
 
 The 12-week route is on the [How you are graded](evaluacion.html) page.
 
+### In preparation
+
+Two new modules are being written. They are not on the site yet:
+
+- **Technical interview without AI:** timed challenges with Playwright + TypeScript, SQL written by hand, GitHub Actions YAML, and debugging that ends in a bug report.
+- **Testing AI agents:** evaluators, a calibrated judge, mutants, and a TDD pipeline with agents.
+
 ## Videos
 
-Every module also becomes animated videos in Spanish. The scripts (ES and EN), scenes, chart data and the real terminal outputs shown on screen are in [`videos/`](videos/README.md). Module 01 is live: [Mentalidad QA](https://youtu.be/s9gIMUDvWE0).
+Every module also becomes animated videos in Spanish, on the YouTube channel [@criguex](https://www.youtube.com/@criguex). Since module 02, each module comes in two parts: N (the idea, with analogies) and N.1 (hands-on). Published so far:
+
+| Video | Module | Link |
+|---|---|---|
+| 1 | Mentalidad QA | [▶ YouTube](https://youtu.be/s9gIMUDvWE0) |
+| 2 | WAR Paradigm · part 1 | [▶ YouTube](https://youtu.be/cki3wr9xWo4) |
+| 2.1 | WAR Paradigm · part 2 | [▶ YouTube](https://youtu.be/7Z0lHcEQEtM) |
+| 3 | Diseño de pruebas · part 1 | [▶ YouTube](https://youtu.be/_5Etfjl_1NM) |
+| 3.1 | Diseño de pruebas · part 2 | [▶ YouTube](https://youtu.be/h9koygTTKQo) |
+| 4 and 4.1 | Setup día 0 · parts 1 and 2 | coming soon |
+
+The scripts, scenes, chart data and the real terminal outputs shown on screen are in [`videos/`](videos/README.en.md). Every module has a full script in Spanish and another in English; the two-part versions are in Spanish only for now.
 
 ## Run it
 
@@ -128,10 +148,10 @@ node scripts/check-course.mjs      # validates every module and quiz question
 
 ## Languages
 
-The site has an ES/EN switch in the header. The first visit follows `navigator.language`, and the choice is remembered in `localStorage`. The course content is still in Spanish; the English files are in progress, and any English text that is missing falls back to Spanish, so the site always works.
+The site has an ES/EN switch in the header. The first visit follows `navigator.language`, and the choice is remembered in `localStorage`. The whole course is in both languages: `check-course.mjs` reports 100 % of the English texts filled in. If an English text were ever missing, the site would show the Spanish one, so it always works.
 
 - `course.json`: what does not depend on the language (module order, level, icon, weeks, resource links).
-- `i18n/es/` and `i18n/en/`: the texts, split into files of similar size (`modules-*.json`, `quiz-*.json`, `exam.json`, `glossary.json`, `ui.json` for the interface and `pages.json` for the home page and the grading page). Both folders have the same keys; an empty string in `en` means "not translated yet".
+- `i18n/es/` and `i18n/en/`: the texts, split into files of similar size (`modules-*.json`, `quiz-*.json`, `exam.json`, `glossary.json`, `ui.json` for the interface and `pages.json` for the home page and the grading page). Both folders have the same keys; an empty string in `en` would mean "not translated yet", and the checker counts them.
 - `i18n.js` loads the files and does the fallback; `app.js` renders the course.
 
 You can sign in with Google or enter as a guest. As a guest, your progress, your best quiz score per module and your exam score live only in your browser (`localStorage`). Signed in, they are saved in Firestore under your user id, so you continue on any device; when you sign in, what you did as a guest is merged with your account (a module counts as done if it is done in either place, and the best quiz and exam scores win).
@@ -148,7 +168,17 @@ The login and the cloud progress use the Firebase web config of the `curso-qa` p
 
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs `check-course.mjs` and then deploys the repository root to GitHub Pages on every push to `main`. Before the first push, set **Settings → Pages → Source: GitHub Actions**; otherwise the deploy step fails.
 
-## What was updated (26 Oct 2026)
+## What's new (December 2026)
+
+The full history, month by month, is in [CHANGELOG.md](CHANGELOG.md).
+
+- **Videos:** modules 01, 02 and 03 are on YouTube (five videos, see [Videos](#videos)); module 04 comes next, in two parts.
+- **English at 100 %:** every module, quiz question, the final exam, the glossary and the pages are in English, with the same answers as in Spanish.
+- **Cazabichos:** a 3D game for kids from 10 years old, linked from the home page ([`juego/`](juego/)). You walk around Villa Bichos, test inventions and catch bugs, with no account and nothing to install.
+- **One home for the course:** this repo and its GitHub Pages site are the canonical version; the old 16-module site was retired on 13 Oct 2026.
+- **In preparation:** the modules "Technical interview without AI" and "Testing AI agents" (see [In preparation](#in-preparation)).
+
+## Versions and links review (26 Oct 2026)
 
 - **Versions checked** with `npm view`, the Node release index, Maven Central and GitHub releases: Playwright 1.64, TypeScript 7.0, Node 24 LTS, Java 25 LTS, Karate 2.1, k6 2.3. The modules now cover what changed: TypeScript 7 defaults and removed options, Karate 2 (Java 21+, new CLI), k6 2.x (removed `pause/resume/scale/status` and the `externally-controlled` executor; `k6 cloud run`), and `brew install node` installing the Current release instead of the LTS.
 - **Links:** 158 links checked with `curl -L`; all answered 200 except four `doi.org` links whose publishers block bots (403 to curl, they open in a browser). Redirected links were updated to their new address.
@@ -157,7 +187,7 @@ The login and the cloud progress use the Firebase web config of the `curso-qa` p
 
 ## Limits
 
-- The course content is in Spanish only.
+- The course is complete in Spanish and English, but the videos are in Spanish only for now (their scripts are also in English in [`videos/`](videos/README.en.md)).
 - Grading is self-assessment. Nobody checks your challenge but you; the only thing stored outside your browser is your progress, and only if you sign in.
 - Most labs are my own public repos. Some of their evidence is explicitly not independent (for example, the three machines in predictor-debugger are mine, and one full recompute was run by an AI assistant under my direction); the modules say so where it applies.
 - Versions and links were checked on 26 Oct 2026 and will age.

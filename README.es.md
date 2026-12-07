@@ -1,6 +1,10 @@
 [Read in English](README.md)
 
-![qa-automation-course: un curso interactivo de QA Automation en español, de tu primera prueba a AI-QA y QA científico, con una idea de fondo: prueba al que prueba](docs/assets/banner.svg)
+![qa-automation-course: un curso interactivo de QA Automation en español e inglés, de tu primera prueba a AI-QA y QA científico, con una idea de fondo: prueba al que prueba](docs/assets/banner.svg)
+
+> **Curso en español e inglés.** El sitio, los 35 módulos, los quizzes, el examen final y el glosario están completos en español (Colombia) y en inglés; se cambia con ES/EN en la cabecera. Los videos están en español por ahora.
+>
+> **Este es el sitio oficial del curso:** este repositorio y su GitHub Pages, [criguex.github.io/qa-automation-course](https://criguex.github.io/qa-automation-course/). El curso anterior (repo `criguex/curso-qa`, 16 módulos, publicado en `curso-qa.gwar.tech`) se retiró el 13 de octubre de 2026: ya no está en línea y su repo queda privado como archivo. Si encuentras un enlace a él, usa este sitio.
 
 ## Explicado para un niño de 8 años
 
@@ -10,7 +14,7 @@ Este es un curso que enseña a revisar que los programas de computador funcionen
 
 - **Imagina** que el curso tiene 429 preguntas de quiz y cada una dice cuál es la respuesta buena.
 - **Qué pasa:** dañamos una pregunta a propósito. Tiene 4 respuestas y dijimos que la buena era la número 9, que no existe.
-- **Qué hace el proyecto:** un robot revisor, `scripts/check-course.mjs`, lee todas las preguntas. Encontró la dañada, dijo “1 problema” y terminó con código de salida 1. El workflow de Pages corre ese robot antes de publicar, así que un quiz dañado no sale.
+- **Qué hace el proyecto:** un robot revisor, `scripts/check-course.mjs`, lee todas las preguntas. Encontró la dañada, escribió `answer index out of range` y terminó con código de salida 1. El workflow de Pages corre ese robot antes de publicar, así que un quiz dañado no sale.
 - **Qué ganamos:** sabemos que el robot está despierto, porque lo vimos atrapar un error que pusimos nosotros.
 
 ![Historia ilustrada: un camino con cuatro paradas, cada una con quiz y tarea; luego un robot revisor lee las preguntas, encuentra una dañada a propósito, grita “1 problema” y la luz se pone roja para que no se publique nada](docs/assets/explained.es.gif)
@@ -27,7 +31,7 @@ Este es un curso que enseña a revisar que los programas de computador funcionen
 | localStorage | Una cajita dentro de tu navegador donde el curso recuerda tu avance |
 
 <p>
-  <img src="https://img.shields.io/badge/curso-en_español-55DFBD?style=flat-square&labelColor=071B2B" alt="Curso en español"/>
+  <img src="https://img.shields.io/badge/curso-ES_·_EN-55DFBD?style=flat-square&labelColor=071B2B" alt="Curso en español e inglés"/>
   <img src="https://img.shields.io/badge/módulos-35_·_4_niveles-55DFBD?style=flat-square&labelColor=071B2B" alt="35 módulos en 4 niveles"/>
   <img src="https://img.shields.io/badge/HTML-sitio_estático-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML estático"/>
   <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright"/>
@@ -108,9 +112,27 @@ Tres formas de recorrerla: la ruta completa desde cero (unas 37 semanas a 10–1
 
 La de 12 semanas está en la página [Cómo te evalúas](evaluacion.html).
 
+### En preparación
+
+Estamos escribiendo dos módulos nuevos. Todavía no están en el sitio:
+
+- **Entrevista técnica sin IA:** retos cronometrados con Playwright + TypeScript, SQL escrito a mano, YAML de GitHub Actions y debugging que termina en un reporte del bug.
+- **Probar agentes de IA:** evaluadores, un juez calibrado, mutantes y un pipeline TDD con agentes.
+
 ## Videos
 
-Cada módulo también se convierte en videos animados en español. Los guiones (ES y EN), las escenas, los datos de cada gráfico y las salidas reales de terminal que salen en pantalla están en [`videos/`](videos/README.md). El módulo 01 ya está publicado: [Mentalidad QA](https://youtu.be/s9gIMUDvWE0).
+Cada módulo también se convierte en videos animados en español, en el canal de YouTube [@criguex](https://www.youtube.com/@criguex). Desde el módulo 02 cada módulo sale en dos partes: N (la idea, con analogías) y N.1 (manos a la obra). Publicados hasta hoy:
+
+| Video | Módulo | Enlace |
+|---|---|---|
+| 1 | Mentalidad QA | [▶ YouTube](https://youtu.be/s9gIMUDvWE0) |
+| 2 | WAR Paradigm · parte 1 | [▶ YouTube](https://youtu.be/cki3wr9xWo4) |
+| 2.1 | WAR Paradigm · parte 2 | [▶ YouTube](https://youtu.be/7Z0lHcEQEtM) |
+| 3 | Diseño de pruebas · parte 1 | [▶ YouTube](https://youtu.be/_5Etfjl_1NM) |
+| 3.1 | Diseño de pruebas · parte 2 | [▶ YouTube](https://youtu.be/h9koygTTKQo) |
+| 4 y 4.1 | Setup día 0 · partes 1 y 2 | próximamente |
+
+Los guiones, las escenas, los datos de cada gráfico y las salidas reales de terminal que salen en pantalla están en [`videos/`](videos/README.md). Cada módulo tiene un guion completo en español y otro en inglés; las versiones en dos partes están solo en español por ahora.
 
 ## Cómo correrlo
 
@@ -124,10 +146,10 @@ node scripts/check-course.mjs      # valida cada módulo y cada pregunta
 
 ## Idiomas
 
-El sitio tiene un selector ES/EN en la cabecera. La primera visita sigue `navigator.language` y la elección se recuerda en `localStorage`. El contenido del curso sigue en español; los archivos en inglés están en proceso, y cualquier texto que falte en inglés se muestra en español, así el sitio siempre funciona.
+El sitio tiene un selector ES/EN en la cabecera. La primera visita sigue `navigator.language` y la elección se recuerda en `localStorage`. Todo el curso está en los dos idiomas: `check-course.mjs` reporta el 100 % de los textos en inglés llenos. Si algún día faltara un texto en inglés, el sitio mostraría el de español, así siempre funciona.
 
 - `course.json`: lo que no depende del idioma (orden de los módulos, nivel, ícono, semanas, enlaces de los recursos).
-- `i18n/es/` e `i18n/en/`: los textos, en archivos de tamaño parecido (`modules-*.json`, `quiz-*.json`, `exam.json`, `glossary.json`, `ui.json` para la interfaz y `pages.json` para la portada y la página de evaluación). Las dos carpetas tienen las mismas claves; un texto vacío en `en` quiere decir "todavía sin traducir".
+- `i18n/es/` e `i18n/en/`: los textos, en archivos de tamaño parecido (`modules-*.json`, `quiz-*.json`, `exam.json`, `glossary.json`, `ui.json` para la interfaz y `pages.json` para la portada y la página de evaluación). Las dos carpetas tienen las mismas claves; un texto vacío en `en` querría decir "todavía sin traducir", y el verificador los cuenta.
 - `i18n.js` carga los archivos y hace el respaldo en español; `app.js` dibuja el curso.
 
 Puedes entrar con Google o como invitado. Como invitado, tu avance, tu mejor puntaje en cada quiz y el del examen viven solo en tu navegador (`localStorage`). Con tu cuenta se guardan en Firestore bajo tu id de usuario y sigues desde cualquier dispositivo; al iniciar sesión, lo que hiciste como invitado se suma a tu cuenta (un módulo queda marcado si está marcado en cualquiera de los dos lados, y ganan los mejores puntajes de quiz y de examen).
@@ -144,7 +166,17 @@ El login y el avance en la nube usan la config web de Firebase del proyecto `cur
 
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) corre `check-course.mjs` y después publica la raíz del repo en GitHub Pages con cada push a `main`. Antes del primer push activa **Settings → Pages → Source: GitHub Actions**; si no, el paso de deploy falla.
 
-## Qué se actualizó (26 de octubre de 2026)
+## Qué hay de nuevo (diciembre de 2026)
+
+La historia completa, mes a mes, está en [CHANGELOG.md](CHANGELOG.md).
+
+- **Videos:** los módulos 01, 02 y 03 están en YouTube (cinco videos, mira [Videos](#videos)); el 04 es el siguiente, en dos partes.
+- **Inglés al 100 %:** todos los módulos, las preguntas de quiz, el examen final, el glosario y las páginas están en inglés, con las mismas respuestas que en español.
+- **Cazabichos:** un juego 3D para niños desde los 10 años, enlazado desde la portada ([`juego/`](juego/)). Recorres Villa Bichos, pruebas inventos y atrapas bichos, sin cuenta y sin instalar nada.
+- **Un solo sitio para el curso:** este repo y su GitHub Pages son la versión oficial; el sitio anterior de 16 módulos se retiró el 13 de octubre de 2026.
+- **En preparación:** los módulos «Entrevista técnica sin IA» y «Probar agentes de IA» (mira [En preparación](#en-preparación)).
+
+## Revisión de versiones y enlaces (26 de octubre de 2026)
 
 - **Versiones revisadas** con `npm view`, el índice de versiones de Node, Maven Central y los releases de GitHub: Playwright 1.64, TypeScript 7.0, Node 24 LTS, Java 25 LTS, Karate 2.1 y k6 2.3. Los módulos cubren lo que cambió: los defaults y las opciones eliminadas de TypeScript 7, Karate 2 (Java 21+, CLI nueva), k6 2.x (ya no existen `pause/resume/scale/status` ni el executor `externally-controlled`; ahora es `k6 cloud run`) y que `brew install node` instala la versión Current y no la LTS.
 - **Enlaces:** se revisaron 158 con `curl -L`; todos respondieron 200 menos cuatro de `doi.org` cuyas editoriales bloquean bots (403 a curl; abren en el navegador). Los que redirigían quedaron con su dirección nueva.
@@ -153,7 +185,7 @@ El login y el avance en la nube usan la config web de Firebase del proyecto `cur
 
 ## Límites
 
-- El contenido del curso está solo en español.
+- El curso está completo en español y en inglés, pero los videos están solo en español por ahora (sus guiones también están en inglés en [`videos/`](videos/README.md)).
 - La evaluación es autoevaluación. Nadie revisa tu reto sino tú; lo único que se guarda fuera de tu navegador es tu avance, y solo si entras con tu cuenta.
 - Casi todos los laboratorios son repos públicos míos. Parte de su evidencia no es independiente y lo dicen (por ejemplo, las tres máquinas de predictor-debugger son mías, y un recálculo completo lo corrió un asistente de IA bajo mi dirección); los módulos lo aclaran donde aplica.
 - Las versiones y los enlaces se revisaron el 26 de octubre de 2026 y van a envejecer.
