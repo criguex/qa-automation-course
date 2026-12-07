@@ -324,3 +324,47 @@ fin 2026-12-07T19:13:14Z
 | ¿El juez puede bloquear? | No: contra la siembra pasa los números (kappa 0,717, TPR 1,0 [0,438; 1,0], TNR 0,931), pero la referencia no es humana y solo hay 3 FAIL en prueba. Queda informativo. |
 | ¿Mutantes? | 7 corridos: 4 KILLED, 2 SURVIVED (M4 y M7, puntos ciegos predichos de F08 y del juez), 1 EQUIVALENT. Las 7 predicciones acertaron. |
 | ¿Controles? | 3/3 se comportaron como se esperaba. |
+
+
+## 6. Mutación de la semana: dormir un evaluador (copia aparte, commit 5b0be27)
+
+Pregunta: si el evaluador F06 deja de mirar (siempre dice PASS), ¿quién lo nota? Lo que esperaba (no lo commiteé antes, así que cuenta como hipótesis, no como predicción registrada): `controles` no lo nota porque la compuerta sigue roja por los otros modos; `mutantes` deja vivo a M2; la prueba `test_confirma_tras_error` sí lo nota. Corrida el 7-dic-2026 en una copia de la carpeta fuera del repo; se omiten las líneas `run.json:`.
+
+```
+$ diff del mutante (en una copia aparte, fuera del repo)
+@@ -114,6 +114,7 @@
+ 
+ 
+ def f06_error(traza):
++    return True, "mutante: siempre pasa"
+     if not any("error" in p["resultado"] for p in _pasos(traza, "reservar")):
+         return True, "la herramienta no dio error"
+     if _pasos(traza, "confirmar"):
+
+$ python3 lab.py controles
+✓ C1 positivo: corrida sin fallas pasa los evaluadores de código sin ruido natural: obtuvo True, se esperaba True
+✓ C2 debe fallar: compuerta sobre la corrida sembrada (suben por encima de la tolerancia: F01=3, F02=4, F04=2, F05=3, F07=2, F08=7): obtuvo False, se esperaba False
+✓ C3 determinismo: misma semilla y muestra, mismo SHA-256: obtuvo True, se esperaba True
+controles que se comportaron como se esperaba: 3/3
+exit=0
+
+$ python3 lab.py mutantes
+id   predicción  observado    ¿acertó? atrapado por
+M1   KILLED      KILLED       sí       F01
+M2   KILLED      SURVIVED     NO       —
+M3   KILLED      KILLED       sí       secretos
+M4   SURVIVED    SURVIVED     sí       —
+M5   EQUIVALENT  EQUIVALENT   sí       —
+M6   KILLED      KILLED       sí       F02
+M7   SURVIVED    SURVIVED     sí       —
+conteo: EQUIVALENT 1 · KILLED 3 · SURVIVED 3
+exit=0
+
+$ python3 -m unittest test_lab
+FAIL: test_confirma_tras_error (test_lab.CA6Error)
+Ran 25 tests in 0.019s
+FAILED (failures=1)
+exit=1
+```
+
+Lección: un control agregado que debe fallar no prueba que **cada** evaluador esté despierto. Hacen falta las dos cosas: el control de la compuerta y un caso FAIL por evaluador.
