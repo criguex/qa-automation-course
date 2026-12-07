@@ -365,6 +365,109 @@
    }
   ]
  },
+ "m34": {
+  "title": "Technical interview without AI — Playwright, SQL, YAML and debugging by hand, against the clock",
+  "hours": "~8 h",
+  "mentor": "Almost every QA/SDET opening in 2026 asks for Playwright with TypeScript, SQL to validate data, and writing the CI workflow, not just running it. Many assess you with timed tests on platforms that detect pasted generated code. People who lean on the assistant fall exactly there: a test written by hand, a SQL assertion, a YAML file from scratch. This module is not against AI. It is so that AI speeds you up instead of holding you up: you practice the four formats against the clock, with a verifier that cannot be fooled.",
+  "kid": "It is like the bike test without training wheels: the training wheels helped you learn, but on test day you keep your balance on your own.",
+  "obj": [
+   "Write from scratch, with no assistant, a Playwright suite in TypeScript with role or test id locators and assertions that wait on their own.",
+   "Write SQL queries that work as assertions: they return the rows that break a rule and zero rows when the data is fine.",
+   "Write a GitHub Actions workflow that installs, runs the suite, keeps the report even when it fails and never hides a red.",
+   "Find the root cause of a bug with DevTools and report it with steps, evidence, cause and a regression test that fails on the original code.",
+   "Split the time of a 45-minute test and hand in something that runs even if it is incomplete."
+  ],
+  "pre": "Modules TypeScript for QA, Playwright + TypeScript E2E, CI/CD &amp; Docker, Pipelines and Reports &amp; Traceability. Basic SQL (<code>SELECT</code>, <code>JOIN</code>, <code>GROUP BY</code>). Node 22.13 or newer (it ships <code>node:sqlite</code>) and Git.",
+  "theory": [
+   "<b>What openings ask for.</b> A pattern repeats in 2026 QA/SDET job posts: Playwright with TypeScript almost always; SQL to validate data; writing, not just running, the GitHub Actions YAML; debugging with DevTools down to the root cause; and in several, C#/xUnit and contract or API testing. This module trains the first four; API and contracts have their own module in the course.",
+   "<b>What these tests look like.</b> Typical formats: debugging plus documenting the bug (about 45 min), coding (about 45 min), a Playwright quiz (15 to 20 min) or live coding with someone watching. Platforms like Woven or Qualified run hidden tests on your code, record the editor and flag large pastes or text that looks generated. On top of that, a person usually reads how you reasoned.",
+   "<b>Hidden tests.</b> Your code runs against cases you do not see, so \"it passes the example\" is not enough. The verifiers in this module check that your suite fails when the app is broken (mutants), that your query does not flag good rows, that your YAML does not hide a red and that your regression test fails on the original code. It is the idea behind the whole course: test the tester.",
+   "<b>The 45-minute clock.</b> 5 min: read everything and copy the rules as a numbered list. 5 min: get something running (a test that opens the page, a query that returns <code>id</code>). 25 min: one rule at a time, running after each one. 5 min: edge cases (the exact limit, <code>NULL</code>, ties, empty). 5 min: clean up names and write down what is missing. If you have been stuck on a rule for 5 minutes, skip it and write that down.",
+   "<b>What is looked at besides green.</b> Test names that state the rule; role, label or test id locators, not CSS classes; assertions that wait on their own (<code>toHaveText</code>) instead of <code>waitForTimeout</code>; <code>LEFT JOIN</code> where the other side can be missing; a report someone else can reproduce without asking you.",
+   "<b>How to practice without AI.</b> Disable the assistant extension in your editor for the practice folder and keep only IntelliSense. Keep the official docs open, which are almost always allowed, and learn to search them fast. Write the skeletons from memory: <code>import { test, expect } from '@playwright/test'</code>, <code>SELECT … LEFT JOIN … GROUP BY … HAVING</code>, <code>on / permissions / jobs / steps</code>. Repeat each challenge until you finish it in time.",
+   "<b>Typical mistakes.</b> Playwright: <code>waitForTimeout</code>, a missing <code>await</code>, testing only the happy path and not the exact limit. SQL: <code>INNER JOIN</code> where rows are missing, <code>= NULL</code> instead of <code>IS NULL</code>, comparing each payment instead of the sum, emails without <code>LOWER(TRIM(…))</code>. YAML: indentation, <code>npm install</code> instead of <code>npm ci</code>, <code>|| true</code> or <code>continue-on-error</code> on the tests, uploading the report without <code>if: ${{ !cancelled() }}</code>. Debugging: an <code>if</code> for the reported case instead of fixing the cause.",
+   "<b>Live coding.</b> Talk while you type: which rule you are testing, what you expect to see and why. If you do not remember an API, say so and say where you would look it up. An incomplete test with sound reasoning says more about you than a complete one you cannot explain.",
+   "<b>The four challenges.</b> In <code>retos/entrevista/</code> in this repo: Playwright against a local shop, five SQL assertions on SQLite, a CI workflow validated with a parser and a planted bug in a shipping quote tool. Each one has a PM brief, a time limit, a rubric by levels, a verifier, a reference solution and a control that must fail. Everything runs offline after installing."
+  ],
+  "res": [
+   {
+    "label": "This module's challenges: retos/entrevista",
+    "type": "Repo · public"
+   },
+   {
+    "label": "Playwright — locators",
+    "type": "Docs · free"
+   },
+   {
+    "label": "SQLite — SELECT",
+    "type": "Docs · free"
+   },
+   {
+    "label": "GitHub Actions — workflow syntax",
+    "type": "Docs · free"
+   },
+   {
+    "label": "Chrome DevTools — debug JavaScript",
+    "type": "Docs · free"
+   }
+  ],
+  "hands": [
+   "<b>Step 1 · Set up once, with internet.</b><pre><code>git clone https://github.com/criguex/qa-automation-course.git\ncd qa-automation-course/retos/entrevista\nnpm ci\nnpx playwright install chromium</code></pre>From then on everything runs offline. If you prefer Docker: <code>docker build -t retos-entrevista .</code> and then <code>docker run --rm --network none retos-entrevista</code>.",
+   "<b>Step 2 · Turn off the assistant and start the clock.</b> Disable the editor's AI extension for this folder. Write the start time in <code>TIEMPOS.md</code>. Do not open <code>verificador/</code> or <code>solucion/</code>.",
+   "<b>Step 3 · Challenge 1, Playwright (45 min).</b> Read <code>1-playwright/README.md</code>, write <code>1-playwright/mi-solucion/tienda.spec.ts</code> and run it with <code>npm run probar:1</code>. At the end: <pre><code>npm run verificar:1 -- 1-playwright/mi-solucion</code></pre>The verifier runs your suite against the app and against 7 mutants; every surviving mutant tells you which rule you did not test.",
+   "<b>Step 4 · Challenge 2, SQL (45 min).</b> Five rules, five <code>.sql</code> files. Look at the rows with <code>npm run consultar:2 -- 2-sql/mi-solucion/1-total.sql</code> and verify with <code>npm run verificar:2 -- 2-sql/mi-solucion</code> (13 hidden scenarios, exact ids).",
+   "<b>Step 5 · Challenge 3, YAML (30 min).</b> Write <code>3-github-actions/mi-solucion/ci.yml</code> from scratch with the README requirements and verify with <code>npm run verificar:3 -- 3-github-actions/mi-solucion</code>: the parsed structure is checked, not the text.",
+   "<b>Step 6 · Challenge 4, debugging (45 min).</b> Run <code>node 4-debugging/servidor.mjs</code>, open http://127.0.0.1:4320, reproduce the Medellín 5 kg case, set a breakpoint in <code>masBarata</code> and find the cause. Hand in <code>REPORTE.md</code> from the template, the fixed <code>envio.js</code> and <code>regresion.test.mjs</code>; verify with <code>npm run verificar:4 -- 4-debugging/mi-solucion</code>.",
+   "<b>Verifiable exercise · The four challenges against the clock.</b> Do all four with no assistant, each within its time, and get the four verifiers to level 3. If one stays at level 2, read which check failed, close the editor, wait a day and redo it from scratch; do not patch the old solution."
+  ],
+  "crit": [
+   "<code>npm run verificar:1 -- 1-playwright/mi-solucion</code> exits with 0: the suite passes against the correct app and kills the 7 mutants.",
+   "<code>npm run verificar:2 -- 2-sql/mi-solucion</code> exits with 0: zero rows on clean data and the exact ids in the 13 scenarios.",
+   "<code>npm run verificar:3 -- 3-github-actions/mi-solucion</code> exits with 0: the 13 workflow checks are green.",
+   "<code>npm run verificar:4 -- 4-debugging/mi-solucion</code> exits with 0: the regression test fails on the original code and passes on your fix.",
+   "<code>TIEMPOS.md</code> has the start and end time of each challenge, all within their limit, and what was left pending."
+  ],
+  "deliver": "The four <code>mi-solucion/</code> folders + the output of the four verifiers + <code>TIEMPOS.md</code> with start, end and pending items for each challenge.",
+  "mut": "Test your own challenge 1 suite. Delete one assertion at a time and run the verifier: write down which mutant comes back to life with each deletion. If you delete an assertion and none comes back, either that assertion guarded nothing or another test covers the same rule; write down which. Then do the same with challenge 2: change a <code>LEFT JOIN</code> into a <code>JOIN</code> and see which scenario slips through.",
+  "rubm": [
+   {
+    "row": "Playwright by hand",
+    "levels": [
+     "Does not run or fails against the correct app.",
+     "Passes against the correct app, but a mutant survives or it uses waitForTimeout, .only or .skip.",
+     "Passes and kills the 7 mutants, with no forbidden shortcuts.",
+     "Also, only role, label or test id locators, names that state the rule and under 35 minutes."
+    ]
+   },
+   {
+    "row": "SQL as assertion",
+    "levels": [
+     "A query is missing, errors out or flags rows on clean data.",
+     "Zero rows on clean data, but some hidden scenario slips through or extra ids are flagged.",
+     "All 13 scenarios with the exact ids.",
+     "Also, each query states in one line which edge case it covers."
+    ]
+   },
+   {
+    "row": "CI YAML",
+    "levels": [
+     "Not valid YAML or does not run the tests.",
+     "Runs the tests, but a requirement fails: order, permissions, report or a hidden red.",
+     "All 13 checks green.",
+     "Also, runs in your own repo: one green run and one red on purpose with the report as an artifact."
+    ]
+   },
+   {
+    "row": "Debugging and report",
+    "levels": [
+     "Fixes the symptom with an if and the report does not reach the root cause.",
+     "Right root cause, but the fix fails a hidden case or the regression test does not fail on the original.",
+     "Complete report, correct fix and a regression test that fails on the original and passes on the fix.",
+     "Also, explains why it only fails with some weights and cities, with debugger evidence."
+    ]
+   }
+  ]
+ },
  "m13": {
   "title": "Your QA+AI career — positioning",
   "hours": "~4 h",

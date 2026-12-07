@@ -959,6 +959,140 @@
    "why": "Tools are learned in weeks; judgment is what gets hired. The capstone is your tangible proof of judgment."
   }
  ],
+ "m34": [
+  {
+   "q": "45-minute timed test: you have been stuck for 8 minutes on the second of five rules. What do you do?",
+   "o": [
+    "Stay on that rule until you solve it, because leaving it half done looks bad",
+    "Delete what you have and restart the whole test with another approach",
+    "Skip it, write down what you tried and move on to the next one; come back if time is left",
+    "Paste a snippet from an old project even if you do not understand it"
+   ],
+   "a": 2,
+   "why": "What you hand in working is what gets graded. Five minutes stuck is the signal to skip, and the note on what you tried shows judgment."
+  },
+  {
+   "q": "Your Playwright test passes on your machine and sometimes fails in the hidden test. Before reading the total it has <code>await page.waitForTimeout(500)</code>. What do you change?",
+   "o": [
+    "Use <code>await expect(page.getByTestId('total')).toHaveText('$51.000')</code>, which retries until the text arrives",
+    "Raise the wait to 2000 ms",
+    "Add <code>retries: 3</code> to the config",
+    "Read the total with <code>textContent()</code> and compare with <code>toBe</code>"
+   ],
+   "a": 0,
+   "why": "Playwright web-first assertions wait on their own until their timeout. A fixed wait is too long when the app is fast and too short when it is slow; retries only hide the flakiness."
+  },
+  {
+   "q": "Your suite passes against the correct app, but the verifier says the mutant \"free shipping from exactly $50.000\" survives. What are you missing?",
+   "o": [
+    "A test with a $60.000 subtotal",
+    "More coupon tests",
+    "Nothing: a surviving mutant is normal",
+    "A test at the exact limit: a $50.000 cart has \"Gratis\" shipping"
+   ],
+   "a": 3,
+   "why": "The mutant changes <code>&gt;=</code> into <code>&gt;</code>. Only a test at the exact limit value tells them apart: boundary value analysis."
+  },
+  {
+   "q": "Rule: \"every paid order has payments that add up to its total\". You write <code>SELECT p.id FROM pedidos p JOIN pagos g ON g.pedido_id = p.id WHERE p.estado = 'pagado' GROUP BY p.id HAVING SUM(g.monto) &lt;&gt; p.total</code>. What slips through?",
+   "o": [
+    "Nothing, the query is right",
+    "Paid orders with no payment at all: the <code>JOIN</code> drops them before comparing; you need <code>LEFT JOIN</code> and <code>COALESCE(SUM(g.monto), 0)</code>",
+    "Cancelled orders",
+    "Payments with a future date"
+   ],
+   "a": 1,
+   "why": "The <code>INNER JOIN</code> keeps only orders with at least one payment, so the worst case, paid with no money, never shows up. With <code>LEFT JOIN</code> the sum is <code>NULL</code> and <code>COALESCE</code> turns it into 0."
+  },
+  {
+   "q": "Rule: \"a delivered order has a delivery date\". Which condition finds the ones that break it?",
+   "o": [
+    "<code>estado = 'entregado' AND fecha_entrega = NULL</code>",
+    "<code>estado = 'entregado' AND fecha_entrega &lt; fecha_pedido</code>",
+    "<code>estado = 'entregado' AND fecha_entrega IS NULL</code>",
+    "<code>estado = 'entregado' AND fecha_entrega = ''</code>"
+   ],
+   "a": 2,
+   "why": "In SQL any comparison with <code>NULL</code> yields <code>NULL</code>, neither true nor false, so <code>= NULL</code> never finds rows. You ask with <code>IS NULL</code>."
+  },
+  {
+   "q": "Customers with a repeated email: the table has <code>ana@correo.co</code> and <code>' ANA@correo.co '</code>. You are asked for the id of every customer who shares an email. What do you do?",
+   "o": [
+    "<code>GROUP BY email HAVING COUNT(*) &gt; 1</code> and return <code>MIN(id)</code>",
+    "Group by <code>LOWER(TRIM(email))</code> and return every customer in groups with more than one",
+    "<code>SELECT DISTINCT email</code> and compare the count",
+    "Nothing: they are different emails"
+   ],
+   "a": 1,
+   "why": "Without normalizing, those two emails do not group together. And returning only one id per group hides the other affected customers."
+  },
+  {
+   "q": "You review a CI workflow and the test step says <code>run: npx playwright test || true</code>. What happens?",
+   "o": [
+    "If a test fails, the step exits with 0 and the job stays green: CI hides the red",
+    "Tests run faster",
+    "The report is uploaded even when they fail",
+    "Nothing: GitHub ignores the <code>|| true</code>"
+   ],
+   "a": 0,
+   "why": "<code>|| true</code> turns any non-zero exit into success. The check exists but blocks nothing (fail-open); <code>continue-on-error: true</code> does the same."
+  },
+  {
+   "q": "You want the Playwright report uploaded as an artifact also when tests fail. What do you add to the <code>upload-artifact</code> step?",
+   "o": [
+    "Nothing: every step always runs",
+    "<code>continue-on-error: true</code>",
+    "<code>needs: test</code>",
+    "<code>if: ${{ !cancelled() }}</code> or <code>if: always()</code>"
+   ],
+   "a": 3,
+   "why": "By default a step runs only if the previous ones succeeded. Without changing the condition, the report is not uploaded exactly when you need it most."
+  },
+  {
+   "q": "Support reports: \"the cheapest option is sometimes not the cheapest\". In the debugger you see that <code>[9500, 10500, 9000].sort()</code> gives <code>[10500, 9000, 9500]</code>. What is the root cause?",
+   "o": [
+    "Prices arrive wrong from the server",
+    "A rounding issue with decimals",
+    "<code>sort()</code> with no comparator sorts as text: \"10500\" comes before \"9000\" because \"1\" comes before \"9\"",
+    "The browser cache"
+   ],
+   "a": 2,
+   "why": "<code>Array.prototype.sort</code> with no comparator converts to text, which is why it only fails when prices have a different number of digits. The fix is <code>sort((a, b) =&gt; a - b)</code>."
+  },
+  {
+   "q": "You fixed the bug and wrote the regression test. How do you know it really guards the fix?",
+   "o": [
+    "It passes with your fix",
+    "You run it against the original code and it fails, and against the fix and it passes",
+    "It has many asserts",
+    "A teammate reviewed it"
+   ],
+   "a": 1,
+   "why": "A regression test that also passes on the broken code detects nothing. Seeing it fail first is the smallest mutation: test the tester."
+  },
+  {
+   "q": "During live coding you do not remember how to find a field by its label in Playwright. What do you do?",
+   "o": [
+    "Stay silent until you remember",
+    "Use a CSS class selector without saying anything",
+    "Ask to move to another question",
+    "Say so, explain where you would look it up (the locators docs, <code>getByLabel</code>) and carry on with the rest"
+   ],
+   "a": 3,
+   "why": "Live coding grades how you reason. Saying what you do not remember and how you would find it shows method; improvising in silence does not."
+  },
+  {
+   "q": "A timed test allows the official docs and detects pasted code. Which practice is the honest one?",
+   "o": [
+    "Write in another editor with an assistant and paste the block",
+    "Look things up in the official docs and write the code yourself",
+    "Let AI autocomplete fill in the function",
+    "Ask someone to dictate over chat"
+   ],
+   "a": 1,
+   "why": "If the test allows the docs, using them is part of real work. What it measures is whether you can write and explain the code; anything else, even if undetected, leaves you without the skill they will ask for on day one."
+  }
+ ],
  "m13": [
   {
    "q": "Which pitch positions the QA+AI profile?",

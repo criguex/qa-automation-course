@@ -1408,6 +1408,40 @@
    ]
   },
   {
+   "id": "m34",
+   "track": "cap",
+   "icon": "⏱️",
+   "level": "★★★★☆",
+   "weeks": [],
+   "res": [
+    {
+     "ic": "🧪",
+     "url": "https://github.com/criguex/qa-automation-course/tree/main/retos/entrevista",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://playwright.dev/docs/locators",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://www.sqlite.org/lang_select.html",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+     "free": true
+    },
+    {
+     "ic": "📖",
+     "url": "https://developer.chrome.com/docs/devtools/javascript",
+     "free": true
+    }
+   ]
+  },
+  {
    "id": "m13",
    "track": "cap",
    "icon": "🧭",

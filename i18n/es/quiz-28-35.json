@@ -959,6 +959,140 @@
    "why": "Herramientas se aprenden en semanas; criterio es lo que contratan. El capstone es tu prueba tangible de criterio."
   }
  ],
+ "m34": [
+  {
+   "q": "Prueba cronometrada de 45 minutos: llevas 8 minutos atascado en la segunda de cinco reglas. ¿Qué haces?",
+   "o": [
+    "Sigues en esa regla hasta resolverla, porque dejarla a medias se ve mal",
+    "Borras lo que llevas y empiezas toda la prueba con otro enfoque",
+    "La saltas, dejas escrito qué intentaste y sigues con la siguiente; vuelves si sobra tiempo",
+    "Pegas un fragmento de un proyecto viejo aunque no lo entiendas"
+   ],
+   "a": 2,
+   "why": "Se evalúa lo que entregas funcionando. Cinco minutos bloqueado es la señal para saltar, y la nota de qué intentaste muestra criterio."
+  },
+  {
+   "q": "Tu prueba de Playwright pasa en tu máquina y en la prueba oculta falla a veces. Antes de leer el total tiene <code>await page.waitForTimeout(500)</code>. ¿Qué cambias?",
+   "o": [
+    "Usas <code>await expect(page.getByTestId('total')).toHaveText('$51.000')</code>, que reintenta hasta que llega el texto",
+    "Subes la espera a 2000 ms",
+    "Agregas <code>retries: 3</code> en la config",
+    "Lees el total con <code>textContent()</code> y comparas con <code>toBe</code>"
+   ],
+   "a": 0,
+   "why": "Las aserciones web-first de Playwright esperan solas hasta su timeout. Una espera fija sobra cuando la app es rápida y falta cuando es lenta; los reintentos solo esconden la intermitencia."
+  },
+  {
+   "q": "Tu suite pasa contra la app correcta, pero el verificador dice que sobrevive el mutante «envío gratis desde $50.000 exactos». ¿Qué te falta?",
+   "o": [
+    "Una prueba con un subtotal de $60.000",
+    "Más pruebas del cupón",
+    "Nada: que sobreviva un mutante es normal",
+    "Una prueba en el límite exacto: un carrito de $50.000 tiene envío «Gratis»"
+   ],
+   "a": 3,
+   "why": "El mutante cambia <code>&gt;=</code> por <code>&gt;</code>. Solo una prueba en el valor exacto del límite distingue los dos: análisis de valores límite."
+  },
+  {
+   "q": "Regla: «todo pedido pagado tiene pagos que suman su total». Escribes <code>SELECT p.id FROM pedidos p JOIN pagos g ON g.pedido_id = p.id WHERE p.estado = 'pagado' GROUP BY p.id HAVING SUM(g.monto) &lt;&gt; p.total</code>. ¿Qué se te escapa?",
+   "o": [
+    "Nada, la consulta es correcta",
+    "Los pedidos pagados sin ningún pago: el <code>JOIN</code> los saca antes de comparar; hace falta <code>LEFT JOIN</code> y <code>COALESCE(SUM(g.monto), 0)</code>",
+    "Los pedidos cancelados",
+    "Los pagos con fecha futura"
+   ],
+   "a": 1,
+   "why": "El <code>INNER JOIN</code> solo deja pedidos con al menos un pago, así que el caso más grave, pagado sin plata, nunca aparece. Con <code>LEFT JOIN</code> la suma es <code>NULL</code> y <code>COALESCE</code> la vuelve 0."
+  },
+  {
+   "q": "Regla: «un pedido entregado tiene fecha de entrega». ¿Qué condición encuentra los que la rompen?",
+   "o": [
+    "<code>estado = 'entregado' AND fecha_entrega = NULL</code>",
+    "<code>estado = 'entregado' AND fecha_entrega &lt; fecha_pedido</code>",
+    "<code>estado = 'entregado' AND fecha_entrega IS NULL</code>",
+    "<code>estado = 'entregado' AND fecha_entrega = ''</code>"
+   ],
+   "a": 2,
+   "why": "En SQL cualquier comparación con <code>NULL</code> da <code>NULL</code>, ni verdadero ni falso, así que <code>= NULL</code> nunca encuentra filas. Se pregunta con <code>IS NULL</code>."
+  },
+  {
+   "q": "Clientes con email repetido: en la tabla están <code>ana@correo.co</code> y <code>' ANA@correo.co '</code>. Te piden el id de cada cliente que comparte email. ¿Qué haces?",
+   "o": [
+    "<code>GROUP BY email HAVING COUNT(*) &gt; 1</code> y devuelves <code>MIN(id)</code>",
+    "Agrupas por <code>LOWER(TRIM(email))</code> y devuelves todos los clientes de los grupos con más de uno",
+    "<code>SELECT DISTINCT email</code> y comparas el conteo",
+    "Nada: son emails distintos"
+   ],
+   "a": 1,
+   "why": "Sin normalizar, esos dos emails no se agrupan. Y devolver solo un id por grupo esconde a los demás clientes afectados."
+  },
+  {
+   "q": "Revisas un workflow de CI y el paso de pruebas dice <code>run: npx playwright test || true</code>. ¿Qué pasa?",
+   "o": [
+    "Si una prueba falla, el paso sale con 0 y el job queda verde: el CI esconde el rojo",
+    "Las pruebas corren más rápido",
+    "El reporte se sube aunque fallen",
+    "Nada: GitHub ignora el <code>|| true</code>"
+   ],
+   "a": 0,
+   "why": "<code>|| true</code> convierte cualquier salida distinta de 0 en éxito. El check existe pero no bloquea nada (fail-open); <code>continue-on-error: true</code> hace lo mismo."
+  },
+  {
+   "q": "Quieres que el reporte de Playwright se suba como artefacto también cuando las pruebas fallan. ¿Qué le pones al paso de <code>upload-artifact</code>?",
+   "o": [
+    "Nada: todos los pasos corren siempre",
+    "<code>continue-on-error: true</code>",
+    "<code>needs: test</code>",
+    "<code>if: ${{ !cancelled() }}</code> o <code>if: always()</code>"
+   ],
+   "a": 3,
+   "why": "Por defecto un paso corre solo si los anteriores salieron bien. Sin cambiar la condición, el reporte no se sube justo cuando más lo necesitas."
+  },
+  {
+   "q": "Soporte reporta: «la opción más barata a veces no es la más barata». En el depurador ves que <code>[9500, 10500, 9000].sort()</code> da <code>[10500, 9000, 9500]</code>. ¿Cuál es la causa raíz?",
+   "o": [
+    "Los precios llegan mal del servidor",
+    "Un problema de redondeo con decimales",
+    "<code>sort()</code> sin comparador ordena como texto: «10500» queda antes de «9000» porque «1» va antes que «9»",
+    "La caché del navegador"
+   ],
+   "a": 2,
+   "why": "<code>Array.prototype.sort</code> sin comparador convierte a texto, por eso solo falla cuando hay precios con distinta cantidad de dígitos. El arreglo es <code>sort((a, b) =&gt; a - b)</code>."
+  },
+  {
+   "q": "Arreglaste el bug y escribiste la prueba de regresión. ¿Cómo sabes que de verdad protege el arreglo?",
+   "o": [
+    "Pasa con tu arreglo",
+    "La corres contra el código original y falla, y contra el arreglo y pasa",
+    "Tiene muchos asserts",
+    "La revisó un compañero"
+   ],
+   "a": 1,
+   "why": "Una prueba de regresión que también pasa con el código roto no detecta nada. Verla fallar primero es la mutación mínima: prueba al que prueba."
+  },
+  {
+   "q": "En live coding no recuerdas cómo se busca en Playwright un campo por su etiqueta. ¿Qué haces?",
+   "o": [
+    "Te quedas callado hasta acordarte",
+    "Usas un selector CSS por clase sin decir nada",
+    "Pides pasar a otra pregunta",
+    "Lo dices, explicas dónde lo buscarías (la doc de localizadores, <code>getByLabel</code>) y sigues con lo demás"
+   ],
+   "a": 3,
+   "why": "En live coding se evalúa cómo razonas. Decir qué no recuerdas y cómo lo encontrarías muestra método; improvisar en silencio no."
+  },
+  {
+   "q": "Una prueba cronometrada permite la documentación oficial y detecta código pegado. ¿Qué práctica es la honesta?",
+   "o": [
+    "Escribir en otro editor con asistente y pegar el bloque",
+    "Consultar la documentación oficial y escribir tú el código",
+    "Dejar que el autocompletado con IA llene la función",
+    "Pedirle a alguien que te dicte por chat"
+   ],
+   "a": 1,
+   "why": "Si la prueba permite la documentación, usarla es parte del trabajo real. Lo que mide es si tú sabes escribir y explicar el código; lo demás, aunque no lo detecten, te deja sin la habilidad que van a pedirte el primer día."
+  }
+ ],
  "m13": [
   {
    "q": "¿Cuál pitch posiciona el perfil QA+IA?",
