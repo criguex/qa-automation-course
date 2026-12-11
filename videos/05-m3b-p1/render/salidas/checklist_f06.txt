@@ -1,0 +1,1 @@
+- [ ] Las ventanas de tiempo cuadran con su nombre ("semanal" = 7 días). [F06]

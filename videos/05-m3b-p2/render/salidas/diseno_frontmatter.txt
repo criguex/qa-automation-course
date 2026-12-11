@@ -1,0 +1,6 @@
+---
+type: workflow
+status: approved
+tags: [workflow, ai-assistant, scenarios]
+updated: 2026-09-24
+---

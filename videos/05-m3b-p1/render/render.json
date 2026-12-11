@@ -1,0 +1,683 @@
+{
+  "etiqueta": "Módulo 05 · Parte 1 · Obsidian, tu segundo cerebro",
+  "firma": "Cristian Guerra · QA · Medellín",
+  "laboratorio": "criguex/war-paradigm @ e6ce6d43b24af993f1a894389af98c8627146ae5 (experiments/03-second-brain); criguex/spec-review-case-study @ 38c99f07b97c3ea1912f75107f92c0075a6f4037; criguex/playwright-jev @ e68a4cd42aafc77dccd10e8fffb4ca486dbbe2db. Lecturas reproducibles con render/salidas/capturas.sh; esta parte no tiene escenas de terminal.",
+  "escenas": {
+    "E01": {
+      "pasos": [
+        {
+          "titulo": "Código limpio que no prueba nada",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Sin cuaderno",
+                  "texto": "Código limpio, sintaxis correcta, no prueba lo que importa",
+                  "dice": [
+                    "limpio"
+                  ],
+                  "ico": "bicho",
+                  "estado": "falla",
+                  "rotulo": "Relleno"
+                },
+                {
+                  "titulo": "Con el vault",
+                  "texto": "Escenarios con roles, códigos y datos del proyecto",
+                  "dice": [
+                    "escenarios"
+                  ],
+                  "ico": "cerebro",
+                  "archivos": [
+                    "04 Sessions/2026-09-24 - mutants on DocFlow.md"
+                  ],
+                  "estado": "pasa",
+                  "rotulo": "Contexto leído"
+                }
+              ]
+            }
+          ],
+          "nota": "Experimento 03: «Clean code, correct syntax, tests nothing that matters.»"
+        },
+        {
+          "titulo": "Módulo 05 · Parte 1",
+          "dice": [
+            "soy"
+          ],
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": false,
+              "items": [
+                {
+                  "texto": "Por qué la IA necesita un cuaderno",
+                  "dice": [
+                    "necesita"
+                  ]
+                },
+                {
+                  "texto": "Qué se escribe en él y dónde",
+                  "dice": [
+                    "escribe"
+                  ]
+                },
+                {
+                  "texto": "Qué reglas no pueden quedar en la memoria",
+                  "dice": [
+                    "reglas"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E02": {
+      "pasos": [
+        {
+          "titulo": "El cuaderno de la clase",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "flujo": true,
+              "items": [
+                {
+                  "titulo": "Primera página",
+                  "texto": "Reglas del juego: quién es quién y qué está prohibido",
+                  "dice": [
+                    "página"
+                  ],
+                  "ico": "lapiz"
+                },
+                {
+                  "titulo": "Niño nuevo",
+                  "texto": "Lee el cuaderno y juega bien desde el primer día",
+                  "dice": [
+                    "nuevo"
+                  ],
+                  "ico": "grupos"
+                },
+                {
+                  "titulo": "Llega nueva cada día",
+                  "texto": "La IA no se acuerda de ayer",
+                  "dice": [
+                    "ayer"
+                  ],
+                  "ico": "reloj"
+                },
+                {
+                  "titulo": "Adivina",
+                  "texto": "Se equivoca con mucha seguridad",
+                  "dice": [
+                    "adivina"
+                  ],
+                  "ico": "falacia",
+                  "estado": "falla",
+                  "rotulo": "Sin reglas escritas"
+                }
+              ]
+            }
+          ],
+          "nota": "Contexto: lo que la IA lee antes de que le pidas algo."
+        }
+      ]
+    },
+    "E03": {
+      "pasos": [
+        {
+          "titulo": "Un practicante brillante con amnesia",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Brillante → escribe rápido y bien",
+                  "estado": "pasa",
+                  "rotulo": "Talento",
+                  "dice": [
+                    "rápido"
+                  ]
+                },
+                {
+                  "si": "Amnesia → cada sesión empieza de cero",
+                  "estado": "falla",
+                  "rotulo": "Olvido",
+                  "dice": [
+                    "cero"
+                  ]
+                },
+                {
+                  "si": "Documentación → el manual del lunes",
+                  "estado": "pasa",
+                  "rotulo": "Antes que la IA",
+                  "dice": [
+                    "manual"
+                  ]
+                },
+                {
+                  "si": "Sin manual → la IA no pregunta: adivina",
+                  "estado": "ojo",
+                  "rotulo": "Riesgo",
+                  "dice": [
+                    "semana"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E04": {
+      "pasos": [
+        {
+          "titulo": "El bucle: escribir, leer, trabajar",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "flujo": true,
+              "items": [
+                {
+                  "titulo": "Documentar",
+                  "texto": "Escribo cómo funciona",
+                  "dice": [
+                    "documentas"
+                  ],
+                  "ico": "lapiz"
+                },
+                {
+                  "titulo": "La IA lee",
+                  "texto": "Antes de empezar",
+                  "dice": [
+                    "lee"
+                  ],
+                  "ico": "lupa"
+                },
+                {
+                  "titulo": "Trabaja",
+                  "texto": "Escenarios, pruebas, fallas",
+                  "dice": [
+                    "trabaja"
+                  ],
+                  "ico": "play"
+                },
+                {
+                  "titulo": "Evidencia",
+                  "texto": "Reporte o captura, enlazado a las notas",
+                  "dice": [
+                    "evidencia"
+                  ],
+                  "ico": "escudo"
+                },
+                {
+                  "titulo": "Nota de sesión",
+                  "texto": "El diario de esa noche",
+                  "dice": [
+                    "corta"
+                  ],
+                  "ico": "infinito"
+                }
+              ]
+            }
+          ],
+          "nota": "Fase cero del método: antes de automatizar, escribo."
+        }
+      ]
+    },
+    "E05": {
+      "pasos": [
+        {
+          "titulo": "Obsidian: notas que se enlazan",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Nota",
+                  "texto": "Archivo de texto en Markdown",
+                  "dice": [
+                    "markdown"
+                  ],
+                  "ico": "lapiz"
+                },
+                {
+                  "titulo": "Vault",
+                  "texto": "La carpeta con todas tus notas",
+                  "dice": [
+                    "vault"
+                  ],
+                  "ico": "cerebro"
+                },
+                {
+                  "titulo": "Enlace",
+                  "texto": "[[Roles and permissions]] · un hilo entre dos notas",
+                  "dice": [
+                    "hilo"
+                  ],
+                  "ico": "infinito",
+                  "archivos": [
+                    "03 Knowledge/Test data - users.md"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Obsidian · gratis · notas en carpetas normales de tu computador."
+        }
+      ]
+    },
+    "E06": {
+      "pasos": [
+        {
+          "titulo": "Documentación viva o muerta",
+          "bloques": [
+            {
+              "tipo": "tabla",
+              "cols": "1fr 1.4fr 1.4fr",
+              "filas": [
+                [
+                  "Viva",
+                  "Se actualiza con el trabajo diario",
+                  "Está donde trabajas"
+                ],
+                [
+                  "Muerta",
+                  "Escrita una vez para un auditor",
+                  "Nadie la vuelve a tocar"
+                ],
+                [
+                  "Con el tiempo",
+                  "La viva dice la verdad",
+                  "La muerta miente en semanas"
+                ]
+              ],
+              "dice": [
+                [
+                  "actualiza"
+                ],
+                [
+                  "auditor"
+                ],
+                [
+                  "miente"
+                ]
+              ]
+            }
+          ],
+          "nota": "Horario en la nevera: si cambia la clase, se cambia ese mismo día."
+        }
+      ]
+    },
+    "E07": {
+      "pasos": [
+        {
+          "titulo": "Tres capas de contexto",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "CLAUDE.md / AGENTS.md → reglas del proyecto",
+                  "estado": "neutro",
+                  "rotulo": "Reglamento de la puerta",
+                  "dice": [
+                    "reglamento"
+                  ]
+                },
+                {
+                  "si": "Memoria persistente → datos sobre ti",
+                  "estado": "neutro",
+                  "rotulo": "La profe que te conoce",
+                  "dice": [
+                    "profe"
+                  ]
+                },
+                {
+                  "si": "Vault de Obsidian → lo que sabe el equipo",
+                  "estado": "neutro",
+                  "rotulo": "Biblioteca del colegio",
+                  "dice": [
+                    "biblioteca"
+                  ]
+                },
+                {
+                  "si": "Contraseñas y tokens → gestor de secretos",
+                  "estado": "falla",
+                  "rotulo": "Nunca en CLAUDE.md",
+                  "dice": [
+                    "secretos"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E08": {
+      "pasos": [
+        {
+          "titulo": "Ni todo ni nada: el mapa",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Todo el vault",
+                  "texto": "Lo importante se pierde y se llena la ventana de contexto",
+                  "dice": [
+                    "entero"
+                  ],
+                  "ico": "falacia",
+                  "estado": "falla",
+                  "rotulo": "Demasiado"
+                },
+                {
+                  "titulo": "La nota que sirve",
+                  "texto": "Contrato del servicio + trampas conocidas de los datos",
+                  "dice": [
+                    "señalar"
+                  ],
+                  "ico": "lupa",
+                  "estado": "pasa",
+                  "rotulo": "Suficiente"
+                },
+                {
+                  "titulo": "READ FIRST",
+                  "texto": "El mapa, no el territorio",
+                  "dice": [
+                    "mapa"
+                  ],
+                  "ico": "mano",
+                  "archivos": [
+                    "vault/00 - READ FIRST.md"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "MCP: un enchufe para el modelo",
+          "dice": [
+            "mcp"
+          ],
+          "bloques": [
+            {
+              "tipo": "flujo",
+              "de": "Modelo",
+              "a": "Navegador · base de datos"
+            }
+          ],
+          "nota": "Protocolo estándar para conectar herramientas y fuentes de datos al modelo."
+        }
+      ]
+    },
+    "E09": {
+      "pasos": [
+        {
+          "titulo": "Una lección que se paga una vez",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Cuatro horas",
+                  "texto": "Sin nota, alguien las vuelve a pagar",
+                  "dice": [
+                    "horas"
+                  ],
+                  "ico": "reloj",
+                  "estado": "falla",
+                  "rotulo": "Se repite"
+                },
+                {
+                  "titulo": "Nota de la lección",
+                  "texto": "Causa raíz · solución · cómo se detecta y se previene",
+                  "dice": [
+                    "raíz"
+                  ],
+                  "ico": "lapiz",
+                  "estado": "pasa",
+                  "rotulo": "Se paga una vez"
+                },
+                {
+                  "titulo": "spec-review-case-study",
+                  "texto": "26 casillas · 22 con el código del hallazgo que la creó",
+                  "dice": [
+                    "veintiséis"
+                  ],
+                  "ico": "lupa",
+                  "archivos": [
+                    "docs/checklist.es.md · [F06]"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "La lista de la maleta, hecha con lo que se te olvidó en el viaje anterior."
+        }
+      ]
+    },
+    "E10": {
+      "pasos": [
+        {
+          "titulo": "Hooks: lo que pasa solo",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Timbre del recreo → suena solo a la hora",
+                  "estado": "pasa",
+                  "rotulo": "No depende de nadie",
+                  "dice": [
+                    "timbre"
+                  ]
+                },
+                {
+                  "si": "Regla escrita → se puede ignorar",
+                  "estado": "ojo",
+                  "rotulo": "Depende de la memoria",
+                  "dice": [
+                    "ignorar"
+                  ]
+                },
+                {
+                  "si": "Hook → corre cada vez que pasa algo",
+                  "estado": "pasa",
+                  "rotulo": "No se olvida",
+                  "dice": [
+                    "olvida"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "El hook del laboratorio",
+          "dice": [
+            "verdad"
+          ],
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "flujo": true,
+              "items": [
+                {
+                  "titulo": "Comando",
+                  "texto": "La IA va a ejecutar algo",
+                  "dice": [
+                    "comando"
+                  ],
+                  "ico": "play"
+                },
+                {
+                  "titulo": "Script",
+                  "texto": "hooks/block-push-to-main.sh lo revisa",
+                  "dice": [
+                    "script"
+                  ],
+                  "ico": "escudo",
+                  "archivos": [
+                    ".claude/settings.json · PreToolUse · Bash"
+                  ]
+                },
+                {
+                  "titulo": "Exit 2",
+                  "texto": "Push a main → no corre",
+                  "dice": [
+                    "dos"
+                  ],
+                  "ico": "candado",
+                  "estado": "falla",
+                  "rotulo": "Bloqueado"
+                },
+                {
+                  "titulo": "Exit 0",
+                  "texto": "Cualquier otro comando → sigue",
+                  "dice": [
+                    "cero"
+                  ],
+                  "ico": "play",
+                  "estado": "pasa",
+                  "rotulo": "Pasa"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E11": {
+      "pasos": [
+        {
+          "titulo": "La documentación también se prueba",
+          "bloques": [
+            {
+              "tipo": "tabla",
+              "cols": "1fr 1.4fr 1.4fr",
+              "filas": [
+                [
+                  "Vault",
+                  "Prueba automática de enlaces",
+                  "Parte 2 → la rompemos"
+                ],
+                [
+                  "1 · Clean install",
+                  "npm ci",
+                  "exit 0"
+                ],
+                [
+                  "8 · Integration",
+                  "npm run test:integration",
+                  "0 failed · 0 flaky"
+                ]
+              ],
+              "dice": [
+                [
+                  "enlaces"
+                ],
+                [
+                  "limpio"
+                ],
+                [
+                  "integración"
+                ]
+              ]
+            }
+          ],
+          "nota": "playwright-jev · docs/GOAL.md: cada punto es un comando con un resultado exacto esperado."
+        }
+      ]
+    },
+    "E12": {
+      "pasos": [
+        {
+          "titulo": "¿Contexto, memoria o hook?",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "¿Es cómo funciona el proyecto?",
+                  "estado": "neutro",
+                  "rotulo": "→ CLAUDE.md",
+                  "dice": [
+                    "proyecto"
+                  ]
+                },
+                {
+                  "si": "¿Es algo sobre ti?",
+                  "estado": "neutro",
+                  "rotulo": "→ memoria",
+                  "dice": [
+                    "ti"
+                  ]
+                },
+                {
+                  "si": "¿Es conocimiento del equipo?",
+                  "estado": "neutro",
+                  "rotulo": "→ vault",
+                  "dice": [
+                    "equipo"
+                  ]
+                },
+                {
+                  "si": "¿Debe pasar siempre, sin excepción?",
+                  "estado": "pasa",
+                  "rotulo": "→ hook",
+                  "dice": [
+                    "siempre"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Para llevarte",
+          "dice": [
+            "documentar"
+          ],
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "Documentar primero vuelve útil a la IA",
+                  "dice": [
+                    "útil"
+                  ]
+                },
+                {
+                  "texto": "Cada cosa en su capa, con el contexto justo",
+                  "dice": [
+                    "capa"
+                  ]
+                },
+                {
+                  "texto": "Lo que pasa siempre se configura como hook",
+                  "dice": [
+                    "nadie"
+                  ]
+                }
+              ]
+            },
+            {
+              "tipo": "siguiente",
+              "ico": "play",
+              "texto": "Parte 2 → abrir el vault, ver el hook y romper una nota",
+              "dice": [
+                "parte"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

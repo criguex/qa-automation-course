@@ -1,0 +1,771 @@
+{
+  "etiqueta": "Módulo 05 · Parte 2 · Obsidian, tu segundo cerebro",
+  "firma": "Cristian Guerra · QA · Medellín",
+  "laboratorio": "criguex/war-paradigm @ e6ce6d43b24af993f1a894389af98c8627146ae5 (experiments/03-second-brain); criguex/playwright-jev @ e68a4cd42aafc77dccd10e8fffb4ca486dbbe2db. Capturas locales reproducibles con render/salidas/capturas.sh (Node v26.8.1, git 2.50.1); la mutación ocurre en un clon temporal y se restaura.",
+  "escenas": {
+    "E01": {
+      "pasos": [
+        {
+          "titulo": "Del cuaderno a la terminal",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Becario con amnesia → necesita contexto",
+                  "estado": "ojo",
+                  "rotulo": "Contexto primero",
+                  "dice": [
+                    "becario"
+                  ]
+                },
+                {
+                  "si": "Capas → CLAUDE.md, memoria y vault",
+                  "estado": "neutro",
+                  "rotulo": "Cada cosa en su sitio",
+                  "dice": [
+                    "capas"
+                  ]
+                },
+                {
+                  "si": "Hooks → reglas que no dependen de la memoria",
+                  "estado": "pasa",
+                  "rotulo": "Pasan solas",
+                  "dice": [
+                    "hooks"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Módulo 05 · Parte 2",
+          "dice": [
+            "soy"
+          ],
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": false,
+              "items": [
+                {
+                  "texto": "¿Qué trae un vault real?",
+                  "dice": [
+                    "abrir"
+                  ]
+                },
+                {
+                  "texto": "¿El hook frena un push a main?",
+                  "dice": [
+                    "bloquear"
+                  ]
+                },
+                {
+                  "texto": "¿Hay llaves en el historial?",
+                  "dice": [
+                    "llaves"
+                  ]
+                },
+                {
+                  "texto": "¿La prueba nota una nota borrada?",
+                  "dice": [
+                    "borrar"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E02": {
+      "pasos": [
+        {
+          "titulo": "Preparar el laboratorio",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "Clonar war-paradigm → experimento 03, second brain",
+                  "dice": [
+                    "clono"
+                  ]
+                },
+                {
+                  "texto": "Fijar el commit e6ce6d4",
+                  "dice": [
+                    "commit"
+                  ]
+                },
+                {
+                  "texto": "Guardar cada salida con capturas.sh",
+                  "dice": [
+                    "capturas.sh"
+                  ]
+                },
+                {
+                  "texto": "Romper solo la copia temporal",
+                  "dice": [
+                    "rompo"
+                  ]
+                },
+                {
+                  "texto": "Requisitos: Node 20+ y Git",
+                  "dice": [
+                    "node"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E03": {
+      "titulo_terminal": "Catorce notas, cinco carpetas",
+      "capturas": [
+        {
+          "cmd": "ls vault",
+          "archivo": "salidas/vault_ls.txt"
+        },
+        {
+          "cmd": "find vault -name '*.md' | wc -l",
+          "archivo": "salidas/vault_notas.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "14",
+        "antes": 12
+      },
+      "anotaciones": [
+        {
+          "busca": "Golden rules.md",
+          "estado": "pasa",
+          "rotulo": "Se lee antes que nada"
+        },
+        {
+          "busca": "14",
+          "estado": "pasa",
+          "rotulo": "Catorce notas Markdown"
+        }
+      ]
+    },
+    "E04": {
+      "titulo_terminal": "Tres reglas de oro",
+      "capturas": [
+        {
+          "cmd": "grep -E '^(4|7|9)\\. ' \"vault/Golden rules.md\"",
+          "archivo": "salidas/reglas_oro.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "**Do not invent.**",
+        "antes": 12
+      },
+      "anotaciones": [
+        {
+          "busca": "**Do not invent.**",
+          "estado": "ojo",
+          "rotulo": "Nada de datos inventados"
+        },
+        {
+          "busca": "**Green three times",
+          "estado": "pasa",
+          "rotulo": "Una vez es candidata"
+        },
+        {
+          "busca": "**Close the session",
+          "estado": "pasa",
+          "rotulo": "Mañana sigue desde aquí"
+        }
+      ]
+    },
+    "E05": {
+      "pasos": [
+        {
+          "titulo": "La nota que cierra cada sesión",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "flujo": true,
+              "items": [
+                {
+                  "titulo": "Goal",
+                  "texto": "Para qué fue la sesión, en una línea",
+                  "dice": [
+                    "goal"
+                  ],
+                  "ico": "lupa",
+                  "archivos": [
+                    "99 Templates/Session note.md"
+                  ]
+                },
+                {
+                  "titulo": "What happened",
+                  "texto": "Hechos con enlaces a las notas que cambiaron",
+                  "dice": [
+                    "happened"
+                  ],
+                  "ico": "lapiz"
+                },
+                {
+                  "titulo": "Decisions",
+                  "texto": "Qué decidimos y por qué, fuera del chat",
+                  "dice": [
+                    "decisions"
+                  ],
+                  "ico": "mano"
+                },
+                {
+                  "titulo": "Next",
+                  "texto": "Pasos tan pequeños que quepan en una sesión",
+                  "dice": [
+                    "next"
+                  ],
+                  "ico": "play"
+                }
+              ]
+            }
+          ],
+          "nota": "04 Sessions/2026-09-24 - mutants on DocFlow.md usa las mismas cuatro secciones."
+        }
+      ]
+    },
+    "E06": {
+      "pasos": [
+        {
+          "titulo": "Una nota, una pregunta",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": false,
+              "items": [
+                {
+                  "texto": "Primero → [[00 - READ FIRST]] y [[Golden rules]]",
+                  "dice": [
+                    "lee"
+                  ]
+                },
+                {
+                  "texto": "Después → flujo y matriz de roles",
+                  "dice": [
+                    "matriz"
+                  ]
+                },
+                {
+                  "texto": "Por último → defectos abiertos, para no redescubrirlos",
+                  "dice": [
+                    "defectos"
+                  ]
+                },
+                {
+                  "texto": "Pedido → «Do not invent roles or data» + [[Test data - users]]",
+                  "dice": [
+                    "invent"
+                  ]
+                },
+                {
+                  "texto": "Frontmatter → type · status · tags",
+                  "dice": [
+                    "frontmatter"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "vault/02 Workflows/Design scenarios with AI.md"
+        }
+      ]
+    },
+    "E07": {
+      "pasos": [
+        {
+          "titulo": "De historia de usuario a certificación",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "Escenarios desde los criterios de aceptación, con fuente · requisitos obligatorios",
+                  "dice": [
+                    "criterios"
+                  ]
+                },
+                {
+                  "texto": "403 por cada acción protegida · casos de frontera",
+                  "dice": [
+                    "403"
+                  ]
+                },
+                {
+                  "texto": "Flujo dorado en verde · mutantes muertos o reportados",
+                  "dice": [
+                    "dorado"
+                  ]
+                },
+                {
+                  "texto": "Verde 3 veces seguidas · evidencia adjunta",
+                  "dice": [
+                    "seguidas"
+                  ]
+                },
+                {
+                  "texto": "Nota de sesión escrita",
+                  "dice": [
+                    "escrita"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Modelo: vault/01 QA process/Definition of done for a story.md · 9 casillas."
+        }
+      ]
+    },
+    "E08": {
+      "titulo_terminal": "Sin llaves en el historial",
+      "capturas": [
+        {
+          "cmd": "git grep -E 'v[c]k_[A-Za-z0-9]{8,}'",
+          "archivo": "salidas/secretos_grep.txt"
+        },
+        {
+          "cmd": "echo $?",
+          "archivo": "salidas/secretos_grep_exit.txt"
+        },
+        {
+          "cmd": "git log -p | grep -cE 'v[c]k_[A-Za-z0-9]{8,}'",
+          "archivo": "salidas/secretos_historial.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "0",
+        "antes": 10
+      },
+      "anotaciones": [
+        {
+          "busca": "1",
+          "estado": "pasa",
+          "rotulo": "git grep: ninguna coincidencia"
+        },
+        {
+          "busca": "0",
+          "estado": "pasa",
+          "rotulo": "Cero llaves en todo el historial"
+        }
+      ]
+    },
+    "E09": {
+      "titulo_terminal": "El hook, en acción",
+      "capturas": [
+        {
+          "cmd": "npm run demo",
+          "archivo": "salidas/demo.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "is not allowed",
+        "antes": 12
+      },
+      "anotaciones": [
+        {
+          "busca": "$ git push origin main",
+          "estado": "falla",
+          "rotulo": "Push a main: exit 2"
+        },
+        {
+          "busca": "feature/mutants",
+          "estado": "pasa",
+          "rotulo": "Rama de feature: exit 0"
+        }
+      ]
+    },
+    "E10": {
+      "titulo_terminal": "Las cinco pruebas del vault",
+      "capturas": [
+        {
+          "cmd": "npm test",
+          "archivo": "salidas/test_verde.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "ℹ pass 45",
+        "antes": 12
+      },
+      "anotaciones": [
+        {
+          "busca": "every [[wikilink]]",
+          "estado": "pasa",
+          "rotulo": "Ningún hilo suelto"
+        },
+        {
+          "busca": "ℹ pass 45",
+          "estado": "pasa",
+          "rotulo": "45 de 45"
+        }
+      ]
+    },
+    "E11": {
+      "pasos": [
+        {
+          "titulo": "La mutación: borrar una nota",
+          "bloques": [
+            {
+              "tipo": "tabla",
+              "cols": "1fr 1.4fr 1.4fr",
+              "filas": [
+                [
+                  "Mutación",
+                  "Borrar Test data - users.md",
+                  "Solo en la copia temporal"
+                ],
+                [
+                  "La enlazan",
+                  "6 notas · grep -rl",
+                  "READ FIRST, estrategia, diseño, defecto, flujo, plantilla"
+                ],
+                [
+                  "Predicción",
+                  "La prueba de enlaces falla",
+                  "Y lista las 6 notas"
+                ]
+              ],
+              "dice": [
+                [
+                  "borrar"
+                ],
+                [
+                  "seis"
+                ],
+                [
+                  "predicción"
+                ]
+              ]
+            }
+          ],
+          "nota": "Predicción escrita antes de correr."
+        }
+      ]
+    },
+    "E12": {
+      "titulo_terminal": "Seis enlaces rotos, mutante atrapado",
+      "capturas": [
+        {
+          "cmd": "mv \"vault/03 Knowledge/Test data - users.md\" ..",
+          "archivo": "salidas/mv_fuera.txt"
+        },
+        {
+          "cmd": "npm test",
+          "archivo": "salidas/test_mutante.txt"
+        },
+        {
+          "cmd": "mv \"../Test data - users.md\" \"vault/03 Knowledge/\"",
+          "archivo": "salidas/mv_dentro.txt"
+        },
+        {
+          "cmd": "npm test",
+          "archivo": "salidas/test_restaurado.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "ℹ fail 1",
+        "antes": 14
+      },
+      "anotaciones": [
+        {
+          "busca": "ℹ fail 1",
+          "estado": "falla",
+          "rotulo": "KILLED: la prueba lo atrapó"
+        },
+        {
+          "busca": "ℹ pass 45",
+          "estado": "pasa",
+          "rotulo": "Nota devuelta"
+        }
+      ]
+    },
+    "E13": {
+      "pasos": [
+        {
+          "titulo": "Enlace pendiente o enlace roto",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Mientras escribes → enlace a una nota futura",
+                  "estado": "ojo",
+                  "rotulo": "Trabajo pendiente",
+                  "dice": [
+                    "pendiente"
+                  ]
+                },
+                {
+                  "si": "Grafo de Obsidian → muestra los huecos",
+                  "estado": "neutro",
+                  "rotulo": "Dibujo de hilos",
+                  "dice": [
+                    "grafo"
+                  ]
+                },
+                {
+                  "si": "Plantilla publicada → enlace roto = error",
+                  "estado": "falla",
+                  "rotulo": "Rompe la prueba",
+                  "dice": [
+                    "publicas"
+                  ]
+                },
+                {
+                  "si": "Tu proyecto → la línea queda escrita",
+                  "estado": "pasa",
+                  "rotulo": "Tú decides",
+                  "dice": [
+                    "decide"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E14": {
+      "pasos": [
+        {
+          "titulo": "Tu CLAUDE.md, la forma",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Comandos",
+                  "texto": "npm ci · npx playwright test",
+                  "dice": [
+                    "comandos"
+                  ],
+                  "ico": "play"
+                },
+                {
+                  "titulo": "Convenciones",
+                  "texto": "Commits con formato · una rama por cambio",
+                  "dice": [
+                    "convenciones"
+                  ],
+                  "ico": "lapiz"
+                },
+                {
+                  "titulo": "Prohibido",
+                  "texto": "Push a main · inventar datos · subir .env",
+                  "dice": [
+                    "prohibido"
+                  ],
+                  "ico": "candado",
+                  "estado": "falla",
+                  "rotulo": "Nunca"
+                },
+                {
+                  "titulo": "Todo lo demás",
+                  "texto": "→ vault/00 - READ FIRST",
+                  "dice": [
+                    "demás"
+                  ],
+                  "ico": "mano"
+                }
+              ],
+              "filas": [
+                2,
+                2
+              ]
+            }
+          ],
+          "nota": "Forma escrita para el video, no es un archivo de un repositorio. Cero secretos."
+        }
+      ]
+    },
+    "E15": {
+      "pasos": [
+        {
+          "titulo": "El reto y cómo se evalúa",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "Nota de entrada que enlaza a las demás",
+                  "dice": [
+                    "entrada"
+                  ]
+                },
+                {
+                  "texto": "Sin notas aisladas ni enlaces a notas que no existen",
+                  "dice": [
+                    "aislada"
+                  ]
+                },
+                {
+                  "texto": "CLAUDE.md sin secretos",
+                  "dice": [
+                    "secretos"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Entrega: vault base (reglas, glosario, nota de HU a certificación) + CLAUDE.md."
+        },
+        {
+          "titulo": "Rúbrica de cuatro niveles",
+          "dice": [
+            "cuatro"
+          ],
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "filas": [
+                2,
+                2
+              ],
+              "items": [
+                {
+                  "titulo": "Nivel 1",
+                  "texto": "Falta la entrega o no funciona",
+                  "dice": [
+                    "falta"
+                  ],
+                  "ico": "mano"
+                },
+                {
+                  "titulo": "Nivel 2",
+                  "texto": "Funciona, pero falla un criterio",
+                  "dice": [
+                    "falla"
+                  ],
+                  "ico": "lapiz"
+                },
+                {
+                  "titulo": "Nivel 3",
+                  "texto": "Cumple todo",
+                  "dice": [
+                    "cumple"
+                  ],
+                  "ico": "play",
+                  "estado": "pasa",
+                  "rotulo": "Aprobado"
+                },
+                {
+                  "titulo": "Nivel 4",
+                  "texto": "Además, una prueba rompe el build",
+                  "dice": [
+                    "además"
+                  ],
+                  "ico": "candado"
+                }
+              ]
+            }
+          ],
+          "nota": "Apruebas: reto en nivel 3 + quiz 6 de 8."
+        }
+      ]
+    },
+    "E16": {
+      "pasos": [
+        {
+          "titulo": "Pausa y responde",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "1 · ¿Dónde viven las reglas del proyecto?",
+                  "estado": "pasa",
+                  "rotulo": "En el CLAUDE.md",
+                  "dice": [
+                    "uno"
+                  ],
+                  "revela": [
+                    "respuesta"
+                  ]
+                },
+                {
+                  "si": "2 · ¿Algo que debe pasar siempre?",
+                  "estado": "pasa",
+                  "rotulo": "Un hook",
+                  "dice": [
+                    "dos"
+                  ],
+                  "revela": [
+                    "exacto"
+                  ]
+                },
+                {
+                  "si": "3 · ¿Qué no va jamás en el CLAUDE.md?",
+                  "estado": "falla",
+                  "rotulo": "Nunca tokens ni contraseñas",
+                  "dice": [
+                    "tres"
+                  ],
+                  "revela": [
+                    "nunca"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E17": {
+      "pasos": [
+        {
+          "titulo": "Lo que hiciste hoy y lo que sigue",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "14 notas y 5 carpetas",
+                  "dice": [
+                    "catorce"
+                  ]
+                },
+                {
+                  "texto": "3 comandos bloqueados con exit 2",
+                  "dice": [
+                    "bloquear"
+                  ]
+                },
+                {
+                  "texto": "0 llaves en el historial de playwright-jev",
+                  "dice": [
+                    "llaves"
+                  ]
+                },
+                {
+                  "texto": "Sin la nota: 44 pasan, 1 falla · restaurada: 45",
+                  "dice": [
+                    "borraste"
+                  ]
+                }
+              ]
+            },
+            {
+              "tipo": "siguiente",
+              "ico": "play",
+              "texto": "06 · TypeScript para QA",
+              "dice": [
+                "typescript"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

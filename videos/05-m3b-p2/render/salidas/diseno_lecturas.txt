@@ -1,0 +1,3 @@
+1. The assistant reads [[00 - READ FIRST]] and [[Golden rules]].
+2. It reads the flow note, e.g. [[DocFlow - golden flow]], and the [[Roles and permissions]] matrix.
+3. It reads the open defects for the flow, e.g. [[DEF-001 self-grant role]], so it does not re-discover them.

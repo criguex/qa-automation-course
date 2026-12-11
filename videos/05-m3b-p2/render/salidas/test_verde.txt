@@ -1,0 +1,69 @@
+
+> @mutant-lab/03-second-brain@1.0.0 test
+> node --test tests/*.test.mjs
+
+▶ blocks a push to main/master
+  ✔ explicit branch (13.493542ms)
+  ✔ explicit branch with -u (19.7425ms)
+  ✔ master (15.244916ms)
+  ✔ force push (12.493167ms)
+  ✔ HEAD:main refspec (12.275708ms)
+  ✔ feature:master refspec (12.866333ms)
+  ✔ full ref (12.720709ms)
+  ✔ forced full ref (12.417791ms)
+  ✔ bare `git push` while on main (20.879083ms)
+  ✔ `git push origin` while on main (21.44ms)
+  ✔ `git push origin HEAD` while on main (23.141625ms)
+  ✔ chained after other commands (14.780917ms)
+  ✔ chained with ; (12.272834ms)
+  ✔ git -C <dir> push (12.19175ms)
+  ✔ git -c key=value push (11.781333ms)
+  ✔ git --no-pager push (11.702667ms)
+  ✔ git --git-dir <dir> push (11.61625ms)
+  ✔ git --work-tree=<dir> -c k=v push (13.12ms)
+  ✔ \git push (skips shell aliases) (12.05ms)
+✔ blocks a push to main/master (277.236ms)
+▶ known limits: these get through
+  ✔ branch in a variable (11.835625ms)
+  ✔ subcommand in a variable (9.123708ms)
+  ✔ git alias for push (9.602083ms)
+  ✔ sh -c (8.922167ms)
+  ✔ bash -c (8.69175ms)
+  ✔ eval (8.735625ms)
+✔ known limits: these get through (57.060583ms)
+▶ lets everything else through
+  ✔ feature branch (11.196291ms)
+  ✔ feature branch with -u (11.458583ms)
+  ✔ force-with-lease to a feature branch (12.223625ms)
+  ✔ bare `git push` on a feature branch (23.452667ms)
+  ✔ `git push origin HEAD` on a feature branch (24.30225ms)
+  ✔ git pull from main is fine (10.81ms)
+  ✔ git status (12.176875ms)
+  ✔ git -c key=value push to a feature branch (12.719916ms)
+  ✔ unrelated command mentioning main (9.701292ms)
+  ✔ npm test (12.811125ms)
+✔ lets everything else through (141.119958ms)
+▶ is robust to what Claude Code may send
+  ✔ empty stdin (4.297292ms)
+  ✔ not JSON (6.632958ms)
+  ✔ a tool without a command (6.875833ms)
+✔ is robust to what Claude Code may send (17.884ms)
+▶ works without jq (node fallback) and without jq or node (sed fallback)
+  ✔ node fallback (342.560292ms)
+  ✔ sed fallback (85.12025ms)
+✔ works without jq (node fallback) and without jq or node (sed fallback) (427.766625ms)
+▶ the vault template
+  ✔ has the two notes the assistant reads first (0.323375ms)
+  ✔ has the five folders of the loop (0.142375ms)
+  ✔ every [[wikilink]] resolves to a note (Obsidian resolves by name across folders) (0.762ms)
+  ✔ every note has frontmatter with a type (0.387583ms)
+  ✔ no note is an island: each one links out or is linked to (0.668417ms)
+✔ the vault template (2.8765ms)
+ℹ tests 45
+ℹ suites 6
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1028.961125

@@ -1,0 +1,1 @@
+Each item is a command with an exact expected outcome. Run from the repo root with no

@@ -1,0 +1,1 @@
+The project in one page. Read this note and [[Golden rules]] before designing scenarios, writing Playwright code or triaging a failure. The map, not the territory: every section links to the note that holds the detail.

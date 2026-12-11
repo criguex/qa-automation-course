@@ -1,0 +1,2 @@
+| 1 | Clean install | `npm ci` | exit 0 |
+| 8 | Integration | `npm run test:integration` | exit 0; Playwright runs against the local example page and the local mock Jev server, 0 failed, 0 flaky |

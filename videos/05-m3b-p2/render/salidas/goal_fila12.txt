@@ -1,0 +1,1 @@
+| 12 | No secrets | `git grep -E 'v[c]k_[A-Za-z0-9]{8,}' ; git log -p \| grep -cE 'v[c]k_[A-Za-z0-9]{8,}'` | no match; count 0 (a Vercel AI Gateway key never reaches git) |

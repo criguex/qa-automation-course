@@ -1,0 +1,1 @@
+Cópiala en el ticket o en el documento de revisión y márcala antes de que alguien escriba código. Cada línea existe porque un hallazgo real de este caso la necesitó (entre corchetes).

@@ -1,0 +1,277 @@
+[
+  {
+    "id": "E01",
+    "inicio": "00:00",
+    "fin": "00:36",
+    "tipo": "diagrama",
+    "visual": "Del cuaderno a la terminal. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Del cuaderno a la terminal",
+      "en": "From the notebook to the terminal"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E02",
+    "inicio": "00:36",
+    "fin": "01:17",
+    "tipo": "diagrama",
+    "visual": "Preparar el laboratorio. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Preparar el laboratorio",
+      "en": "Setting up the lab"
+    },
+    "assets": [
+      "render/salidas/commits.txt",
+      "render/salidas/node.txt",
+      "render/salidas/git.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E03",
+    "inicio": "01:17",
+    "fin": "02:02",
+    "tipo": "terminal",
+    "visual": "Catorce notas, cinco carpetas. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ ls vault\n00 - READ FIRST.md\n01 QA process\n02 Workflows\n03 Knowledge\n04 Sessions\n99 Templates\nGolden rules.md\n$ find vault -name '*.md' | wc -l\n      14",
+      "en": "$ ls vault\n00 - READ FIRST.md\n01 QA process\n02 Workflows\n03 Knowledge\n04 Sessions\n99 Templates\nGolden rules.md\n$ find vault -name '*.md' | wc -l\n      14"
+    },
+    "assets": [
+      "render/salidas/vault_ls.txt",
+      "render/salidas/vault_notas.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E04",
+    "inicio": "02:02",
+    "fin": "02:43",
+    "tipo": "terminal",
+    "visual": "Tres reglas de oro. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ grep -E '^(4|7|9)\\. ' \"vault/Golden rules.md\"\n4. **Do not invent.** No test data, roles, status codes or requirements …\n7. **Green three times, not once.** A test that passed once is a candidate, …\n9. **Close the session with a note** in `04 Sessions/` …",
+      "en": "$ grep -E '^(4|7|9)\\. ' \"vault/Golden rules.md\"\n4. **Do not invent.** No test data, roles, status codes or requirements …\n7. **Green three times, not once.** A test that passed once is a candidate, …\n9. **Close the session with a note** in `04 Sessions/` …"
+    },
+    "assets": [
+      "render/salidas/reglas_oro.txt",
+      "render/salidas/reglas_total.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E05",
+    "inicio": "02:43",
+    "fin": "03:21",
+    "tipo": "diagrama",
+    "visual": "La nota que cierra cada sesión. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "La nota que cierra cada sesión",
+      "en": "The note that closes every session"
+    },
+    "assets": [
+      "render/salidas/plantilla_sesion.txt",
+      "render/salidas/sesion_real.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E06",
+    "inicio": "03:21",
+    "fin": "04:05",
+    "tipo": "diagrama",
+    "visual": "Una nota, una pregunta. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Una nota, una pregunta",
+      "en": "One note, one question"
+    },
+    "assets": [
+      "render/salidas/diseno_lecturas.txt",
+      "render/salidas/diseno_pedido.txt",
+      "render/salidas/diseno_frontmatter.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E07",
+    "inicio": "04:05",
+    "fin": "04:54",
+    "tipo": "diagrama",
+    "visual": "De historia de usuario a certificación. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "De historia de usuario a certificación",
+      "en": "From user story to sign-off"
+    },
+    "assets": [
+      "render/salidas/dod_historia.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E08",
+    "inicio": "04:54",
+    "fin": "05:36",
+    "tipo": "terminal",
+    "visual": "Sin llaves en el historial. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ git grep -E 'v[c]k_[A-Za-z0-9]{8,}'\n$ echo $?\n1\n$ git log -p | grep -cE 'v[c]k_[A-Za-z0-9]{8,}'\n0",
+      "en": "$ git grep -E 'v[c]k_[A-Za-z0-9]{8,}'\n$ echo $?\n1\n$ git log -p | grep -cE 'v[c]k_[A-Za-z0-9]{8,}'\n0"
+    },
+    "assets": [
+      "render/salidas/goal_fila12.txt",
+      "render/salidas/secretos_grep.txt",
+      "render/salidas/secretos_grep_exit.txt",
+      "render/salidas/secretos_historial.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E09",
+    "inicio": "05:36",
+    "fin": "06:33",
+    "tipo": "terminal",
+    "visual": "El hook, en acción. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ npm run demo\n  $ git push origin main                     ✘ BLOCKED (exit 2)\n  $ git push --force origin HEAD:main        ✘ BLOCKED (exit 2)\n  $ npm test && git push origin master       ✘ BLOCKED (exit 2)\n      blocked by hook: block-push-to-main.sh — a push to 'master' is not allowed. …\n  $ git push origin feature/mutants          ✓ allowed (exit 0)\n  $ git pull origin main                     ✓ allowed (exit 0)",
+      "en": "$ npm run demo\n  $ git push origin main                     ✘ BLOCKED (exit 2)\n  $ git push --force origin HEAD:main        ✘ BLOCKED (exit 2)\n  $ npm test && git push origin master       ✘ BLOCKED (exit 2)\n      blocked by hook: block-push-to-main.sh — a push to 'master' is not allowed. …\n  $ git push origin feature/mutants          ✓ allowed (exit 0)\n  $ git pull origin main                     ✓ allowed (exit 0)"
+    },
+    "assets": [
+      "render/salidas/demo.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E10",
+    "inicio": "06:33",
+    "fin": "07:13",
+    "tipo": "terminal",
+    "visual": "Las cinco pruebas del vault. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ npm test\n▶ the vault template\n  ✔ has the two notes the assistant reads first\n  ✔ has the five folders of the loop\n  ✔ every [[wikilink]] resolves to a note …\n  ✔ every note has frontmatter with a type\n  ✔ no note is an island: each one links out or is linked to\nℹ tests 45\nℹ pass 45\nℹ fail 0",
+      "en": "$ npm test\n▶ the vault template\n  ✔ has the two notes the assistant reads first\n  ✔ has the five folders of the loop\n  ✔ every [[wikilink]] resolves to a note …\n  ✔ every note has frontmatter with a type\n  ✔ no note is an island: each one links out or is linked to\nℹ tests 45\nℹ pass 45\nℹ fail 0"
+    },
+    "assets": [
+      "render/salidas/test_verde.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E11",
+    "inicio": "07:13",
+    "fin": "07:51",
+    "tipo": "diagrama",
+    "visual": "La mutación: borrar una nota. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "La mutación: borrar una nota",
+      "en": "The mutation: delete a note"
+    },
+    "assets": [
+      "render/salidas/enlazan.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E12",
+    "inicio": "07:51",
+    "fin": "08:32",
+    "tipo": "terminal",
+    "visual": "Seis enlaces rotos, mutante atrapado. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ mv \"vault/03 Knowledge/Test data - users.md\" ..\n$ npm test\n  ✖ every [[wikilink]] resolves to a note …\nℹ tests 45\nℹ pass 44\nℹ fail 1\n  +   '00 - READ FIRST.md → [[Test data - users]]',\n  +   '01 QA process/Test strategy.md → [[Test data - users]]',\n  +   '02 Workflows/Design scenarios with AI.md → [[Test data - users]]',\n  +   '03 Knowledge/DEF-001 self-grant role.md → [[Test data - users]]',\n  +   '03 Knowledge/DocFlow - golden flow.md → [[Test data - users]]',\n  +   '99 Templates/Flow note.md → [[Test data - users]]'\n$ mv \"../Test data - users.md\" \"vault/03 Knowledge/\"\n$ npm test\nℹ pass 45\nℹ fail 0",
+      "en": "$ mv \"vault/03 Knowledge/Test data - users.md\" ..\n$ npm test\n  ✖ every [[wikilink]] resolves to a note …\nℹ tests 45\nℹ pass 44\nℹ fail 1\n  +   '00 - READ FIRST.md → [[Test data - users]]',\n  +   '01 QA process/Test strategy.md → [[Test data - users]]',\n  +   '02 Workflows/Design scenarios with AI.md → [[Test data - users]]',\n  +   '03 Knowledge/DEF-001 self-grant role.md → [[Test data - users]]',\n  +   '03 Knowledge/DocFlow - golden flow.md → [[Test data - users]]',\n  +   '99 Templates/Flow note.md → [[Test data - users]]'\n$ mv \"../Test data - users.md\" \"vault/03 Knowledge/\"\n$ npm test\nℹ pass 45\nℹ fail 0"
+    },
+    "assets": [
+      "render/salidas/mv_fuera.txt",
+      "render/salidas/test_mutante.txt",
+      "render/salidas/test_mutante_exit.txt",
+      "render/salidas/mv_dentro.txt",
+      "render/salidas/test_restaurado.txt",
+      "render/salidas/estado_limpio.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E13",
+    "inicio": "08:32",
+    "fin": "09:07",
+    "tipo": "diagrama",
+    "visual": "Enlace pendiente o enlace roto. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Enlace pendiente o enlace roto",
+      "en": "A pending link or a broken one"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E14",
+    "inicio": "09:07",
+    "fin": "09:45",
+    "tipo": "diagrama",
+    "visual": "Tu CLAUDE.md, la forma. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Tu CLAUDE.md, la forma",
+      "en": "Your CLAUDE.md: the shape"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E15",
+    "inicio": "09:45",
+    "fin": "10:41",
+    "tipo": "diagrama",
+    "visual": "El reto y cómo se evalúa. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "El reto y cómo se evalúa",
+      "en": "The challenge and how it's graded"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E16",
+    "inicio": "10:41",
+    "fin": "11:48",
+    "tipo": "diagrama",
+    "visual": "Pausa y responde. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Pausa y responde",
+      "en": "Pause and answer"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E17",
+    "inicio": "11:48",
+    "fin": "12:28",
+    "tipo": "resumen",
+    "visual": "Lo que hiciste hoy y lo que sigue. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Lo que hiciste hoy y lo que sigue",
+      "en": "What you did today and what's next"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  }
+]

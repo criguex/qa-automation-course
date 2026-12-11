@@ -29,7 +29,9 @@ The narration uses a synthetic ElevenLabs voice with a Colombian accent, and the
 | 04 | — | `04-m3` | Setup día 0: Node LTS, lockfile, npx y tu primer PR | source script (before the two-part split) |
 | 04 | 4 | `04-m3-p1` | El entorno que sí viaja: Node, npm y Git | [▶ YouTube](https://youtu.be/jEsdzPf5rd4) |
 | 04 | 4.1 | `04-m3-p2` | Tu entorno a prueba: lockfile, Git y comandos rotos | [▶ YouTube](https://youtu.be/2yMLYYQfqpY) |
-| 05 | — | `05-m3b` | Obsidian para QA: el cuaderno que lee tu IA | script ready |
+| 05 | — | `05-m3b` | Obsidian para QA: el cuaderno que lee tu IA | source script (before the two-part split) |
+| 05 | 5 | `05-m3b-p1` | Obsidian para QA: el cuaderno que lee tu IA | [▶ YouTube](https://youtu.be/8rU_6jpWoPc) |
+| 05 | 5.1 | `05-m3b-p2` | Abre el vault y rómpelo: hooks y enlaces a prueba | [▶ YouTube](https://youtu.be/L1_JWZ4CUoI) |
 | 06 | — | `06-m4` | TypeScript para QA: lo que el compilador no ve | script ready |
 | 07 | — | `07-m5` | Playwright + TypeScript E2E — framework desde cero | script ready |
 | 08 | — | `08-m6` | API & Contract Testing — tu especialidad futura | script ready |

@@ -1,0 +1,1 @@
+> Design scenarios for `US-42` from its acceptance criteria. For every scenario give: id `S-n`, title, actor, action, expected status, steps, and the source `US-42/R-n`. Add one negative scenario per protected action and the four boundary cases for the title. Do not invent roles or data: use [[Test data - users]].

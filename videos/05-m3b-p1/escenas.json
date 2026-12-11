@@ -1,0 +1,193 @@
+[
+  {
+    "id": "E01",
+    "inicio": "00:00",
+    "fin": "01:00",
+    "tipo": "diagrama",
+    "visual": "Código limpio que no prueba nada. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Código limpio que no prueba nada",
+      "en": "Clean code that tests nothing"
+    },
+    "assets": [
+      "render/salidas/specimen.txt",
+      "render/salidas/sesion_sin_relleno.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E02",
+    "inicio": "01:00",
+    "fin": "01:41",
+    "tipo": "analogia",
+    "visual": "El cuaderno de la clase. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "El cuaderno de la clase",
+      "en": "The class notebook"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E03",
+    "inicio": "01:41",
+    "fin": "02:31",
+    "tipo": "diagrama",
+    "visual": "Un practicante brillante con amnesia. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Un practicante brillante con amnesia",
+      "en": "A brilliant intern with amnesia"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E04",
+    "inicio": "02:31",
+    "fin": "03:18",
+    "tipo": "diagrama",
+    "visual": "El bucle: escribir, leer, trabajar. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "El bucle: escribir, leer, trabajar",
+      "en": "The loop: write, read, work"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E05",
+    "inicio": "03:18",
+    "fin": "04:10",
+    "tipo": "diagrama",
+    "visual": "Obsidian: notas que se enlazan. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Obsidian: notas que se enlazan",
+      "en": "Obsidian: notes that link to each other"
+    },
+    "assets": [
+      "render/salidas/hilo_roles.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E06",
+    "inicio": "04:10",
+    "fin": "04:47",
+    "tipo": "diagrama",
+    "visual": "Documentación viva o muerta. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Documentación viva o muerta",
+      "en": "Living docs or dead docs"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E07",
+    "inicio": "04:47",
+    "fin": "05:58",
+    "tipo": "diagrama",
+    "visual": "Tres capas de contexto. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Tres capas de contexto",
+      "en": "Three layers of context"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E08",
+    "inicio": "05:58",
+    "fin": "07:11",
+    "tipo": "diagrama",
+    "visual": "Ni todo ni nada: el mapa. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Ni todo ni nada: el mapa",
+      "en": "Not everything, not nothing: the map"
+    },
+    "assets": [
+      "render/salidas/mapa.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E09",
+    "inicio": "07:11",
+    "fin": "08:05",
+    "tipo": "diagrama",
+    "visual": "Una lección que se paga una vez. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Una lección que se paga una vez",
+      "en": "A lesson you only pay for once"
+    },
+    "assets": [
+      "render/salidas/checklist_casillas.txt",
+      "render/salidas/checklist_origen.txt",
+      "render/salidas/checklist_f06.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E10",
+    "inicio": "08:05",
+    "fin": "09:10",
+    "tipo": "diagrama",
+    "visual": "Hooks: lo que pasa solo. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Hooks: lo que pasa solo",
+      "en": "Hooks: things that happen on their own"
+    },
+    "assets": [
+      "render/salidas/hook_settings.json",
+      "render/salidas/hook_bloqueo.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E11",
+    "inicio": "09:10",
+    "fin": "09:54",
+    "tipo": "diagrama",
+    "visual": "La documentación también se prueba. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "La documentación también se prueba",
+      "en": "Docs get tested too"
+    },
+    "assets": [
+      "render/salidas/goal_regla.txt",
+      "render/salidas/goal_filas.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E12",
+    "inicio": "09:54",
+    "fin": "10:46",
+    "tipo": "resumen",
+    "visual": "¿Contexto, memoria o hook?. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "¿Contexto, memoria o hook?",
+      "en": "Context, memory or hook?"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  }
+]

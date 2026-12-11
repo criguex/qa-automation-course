@@ -1,0 +1,1 @@
+- The assistant read [[00 - READ FIRST]] and the matrix before designing; the scenarios came back with roles, status codes and data from the vault instead of placeholders.

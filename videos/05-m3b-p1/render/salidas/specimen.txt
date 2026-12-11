@@ -1,0 +1,1 @@
+**Specimen:** an AI assistant asked to write Playwright tests for a flow it has never seen. Clean code, correct syntax, tests nothing that matters.

@@ -1,0 +1,108 @@
+
+> @mutant-lab/03-second-brain@1.0.0 test
+> node --test tests/*.test.mjs
+
+▶ blocks a push to main/master
+  ✔ explicit branch (15.009625ms)
+  ✔ explicit branch with -u (13.359083ms)
+  ✔ master (12.809041ms)
+  ✔ force push (12.431416ms)
+  ✔ HEAD:main refspec (12.290666ms)
+  ✔ feature:master refspec (12.897625ms)
+  ✔ full ref (13.378334ms)
+  ✔ forced full ref (13.066375ms)
+  ✔ bare `git push` while on main (21.372083ms)
+  ✔ `git push origin` while on main (20.600292ms)
+  ✔ `git push origin HEAD` while on main (21.163292ms)
+  ✔ chained after other commands (13.282833ms)
+  ✔ chained with ; (14.218916ms)
+  ✔ git -C <dir> push (12.192708ms)
+  ✔ git -c key=value push (12.353959ms)
+  ✔ git --no-pager push (13.334958ms)
+  ✔ git --git-dir <dir> push (13.101666ms)
+  ✔ git --work-tree=<dir> -c k=v push (12.627917ms)
+  ✔ \git push (skips shell aliases) (12.000167ms)
+✔ blocks a push to main/master (272.392167ms)
+▶ known limits: these get through
+  ✔ branch in a variable (12.083ms)
+  ✔ subcommand in a variable (10.043292ms)
+  ✔ git alias for push (9.578625ms)
+  ✔ sh -c (10.9695ms)
+  ✔ bash -c (10.495583ms)
+  ✔ eval (9.727792ms)
+✔ known limits: these get through (63.050541ms)
+▶ lets everything else through
+  ✔ feature branch (12.242792ms)
+  ✔ feature branch with -u (12.358375ms)
+  ✔ force-with-lease to a feature branch (12.022333ms)
+  ✔ bare `git push` on a feature branch (21.030375ms)
+  ✔ `git push origin HEAD` on a feature branch (22.049125ms)
+  ✔ git pull from main is fine (9.411417ms)
+  ✔ git status (10.324625ms)
+  ✔ git -c key=value push to a feature branch (12.127416ms)
+  ✔ unrelated command mentioning main (9.662375ms)
+  ✔ npm test (9.558958ms)
+✔ lets everything else through (131.033708ms)
+▶ is robust to what Claude Code may send
+  ✔ empty stdin (4.088667ms)
+  ✔ not JSON (6.982167ms)
+  ✔ a tool without a command (6.874041ms)
+✔ is robust to what Claude Code may send (18.022417ms)
+▶ works without jq (node fallback) and without jq or node (sed fallback)
+  ✔ node fallback (314.733542ms)
+  ✔ sed fallback (82.326209ms)
+✔ works without jq (node fallback) and without jq or node (sed fallback) (397.144916ms)
+▶ the vault template
+  ✔ has the two notes the assistant reads first (0.344458ms)
+  ✔ has the five folders of the loop (0.150333ms)
+  ✖ every [[wikilink]] resolves to a note (Obsidian resolves by name across folders) (1.446208ms)
+  ✔ every note has frontmatter with a type (0.425584ms)
+  ✔ no note is an island: each one links out or is linked to (0.562625ms)
+✖ the vault template (3.512125ms)
+ℹ tests 45
+ℹ suites 6
+ℹ pass 44
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 988.338709
+
+✖ failing tests:
+
+test at tests/vault-links.test.mjs:38:3
+✖ every [[wikilink]] resolves to a note (Obsidian resolves by name across folders) (1.446208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '00 - READ FIRST.md → [[Test data - users]]',
+  +   '01 QA process/Test strategy.md → [[Test data - users]]',
+  +   '02 Workflows/Design scenarios with AI.md → [[Test data - users]]',
+  +   '03 Knowledge/DEF-001 self-grant role.md → [[Test data - users]]',
+  +   '03 Knowledge/DocFlow - golden flow.md → [[Test data - users]]',
+  +   '99 Templates/Flow note.md → [[Test data - users]]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private/tmp/qa-m05-p2.sx4i7V/war/experiments/03-second-brain/tests/vault-links.test.mjs:45:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '00 - READ FIRST.md → [[Test data - users]]', '01 QA process/Test strategy.md → [[Test data - users]]', '02 Workflows/Design scenarios with AI.md → [[Test data - users]]', '03 Knowledge/DEF-001 self-grant role.md → [[Test data - users]]', '03 Knowledge/DocFlow - golden flow.md → [[Test data - users]]', '99 Templates/Flow note.md → [[Test data - users]]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /private/tmp/qa-m05-p2.sx4i7V/war/experiments/03-second-brain
+npm error workspace @mutant-lab/03-second-brain@1.0.0
+npm error location /private/tmp/qa-m05-p2.sx4i7V/war/experiments/03-second-brain
+npm error command failed
+npm error command sh -c node --test tests/*.test.mjs
