@@ -27,8 +27,8 @@ La narración usa una voz sintética de ElevenLabs con acento colombiano, y los 
 | 03 | 3 | `03-m2-p1` | El límite de 80 que nadie probó | [▶ YouTube](https://youtu.be/_5Etfjl_1NM) |
 | 03 | 3.1 | `03-m2-p2` | Manos a la obra | [▶ YouTube](https://youtu.be/h9koygTTKQo) |
 | 04 | — | `04-m3` | Setup día 0: Node LTS, lockfile, npx y tu primer PR | guion fuente (antes de las dos partes) |
-| 04 | 4 | `04-m3-p1` | El entorno que sí viaja: Node, npm y Git | próximamente |
-| 04 | 4.1 | `04-m3-p2` | Tu entorno a prueba: lockfile, Git y comandos rotos | próximamente |
+| 04 | 4 | `04-m3-p1` | El entorno que sí viaja: Node, npm y Git | [▶ YouTube](https://youtu.be/jEsdzPf5rd4) |
+| 04 | 4.1 | `04-m3-p2` | Tu entorno a prueba: lockfile, Git y comandos rotos | [▶ YouTube](https://youtu.be/2yMLYYQfqpY) |
 | 05 | — | `05-m3b` | Obsidian para QA: el cuaderno que lee tu IA | guion listo |
 | 06 | — | `06-m4` | TypeScript para QA: lo que el compilador no ve | guion listo |
 | 07 | — | `07-m5` | Playwright + TypeScript E2E — framework desde cero | guion listo |

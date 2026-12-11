@@ -1,0 +1,253 @@
+[
+  {
+    "id": "E01",
+    "inicio": "00:00",
+    "fin": "00:54",
+    "tipo": "diagrama",
+    "visual": "De la explicación a las comprobaciones. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "De la explicación a las comprobaciones",
+      "en": "From explanation to checks"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E02",
+    "inicio": "00:54",
+    "fin": "01:39",
+    "tipo": "diagrama",
+    "visual": "Una receta con edición fija. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Una receta con edición fija",
+      "en": "A recipe with a pinned edition"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E03",
+    "inicio": "01:39",
+    "fin": "02:33",
+    "tipo": "diagrama",
+    "visual": "Leer las etiquetas de los utensilios. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Leer las etiquetas de los utensilios",
+      "en": "Reading the labels on the utensils"
+    },
+    "assets": [
+      "render/salidas/node.txt",
+      "render/salidas/npm.txt",
+      "render/salidas/git.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E04",
+    "inicio": "02:33",
+    "fin": "03:26",
+    "tipo": "diagrama",
+    "visual": "Preparar npm ci: seguir el recibo. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Preparar npm ci: seguir el recibo",
+      "en": "Setting up npm ci: follow the receipt"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E05",
+    "inicio": "03:26",
+    "fin": "04:12",
+    "tipo": "diagrama",
+    "visual": "Instalé las piezas; consulté la herramienta. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Instalé las piezas; consulté la herramienta",
+      "en": "I installed the pieces; I checked the tool"
+    },
+    "assets": [
+      "render/salidas/npm_ci.txt",
+      "render/salidas/tsc.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E06",
+    "inicio": "04:12",
+    "fin": "05:04",
+    "tipo": "diagrama",
+    "visual": "Una regla alcanza dos carpetas distintas. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Una regla alcanza dos carpetas distintas",
+      "en": "One rule catches two different folders"
+    },
+    "assets": [
+      "render/salidas/ignore_antes.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E07",
+    "inicio": "05:04",
+    "fin": "05:46",
+    "tipo": "terminal",
+    "visual": "El arreglo añade una barra inicial. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ git diff HEAD^ HEAD -- .gitignore\ndiff --git a/.gitignore b/.gitignore\nindex b3e5d97..5f15c15 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -1,8 +1,8 @@\n node_modules/\n-dist/\n+/dist/\n .env\n .env.*\n-report/\n+/report/\n demo/.results/\n test-results/\n playwright-report/",
+      "en": "$ git diff HEAD^ HEAD -- .gitignore\ndiff --git a/.gitignore b/.gitignore\nindex b3e5d97..5f15c15 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -1,8 +1,8 @@\n node_modules/\n-dist/\n+/dist/\n .env\n .env.*\n-report/\n+/report/\n demo/.results/\n test-results/\n playwright-report/"
+    },
+    "assets": [
+      "render/salidas/ignore.diff"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E08",
+    "inicio": "05:46",
+    "fin": "06:47",
+    "tipo": "diagrama",
+    "visual": "Revisar la puerta y abrir la maleta. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Revisar la puerta y abrir la maleta",
+      "en": "Checking the door and opening the backpack"
+    },
+    "assets": [
+      "render/salidas/ignore_despues.txt",
+      "render/salidas/report_rastreado.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E09",
+    "inicio": "06:47",
+    "fin": "07:41",
+    "tipo": "diagrama",
+    "visual": "La mutación: esconder el recibo. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "La mutación: esconder el recibo",
+      "en": "The mutation: hiding the receipt"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E10",
+    "inicio": "07:41",
+    "fin": "08:36",
+    "tipo": "terminal",
+    "visual": "Sin recibo, la instalación se detiene. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ npm ci --ignore-scripts --no-audit --no-fund\nnpm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.",
+      "en": "$ npm ci --ignore-scripts --no-audit --no-fund\nnpm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again."
+    },
+    "assets": [
+      "render/salidas/sin_lock.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E11",
+    "inicio": "08:36",
+    "fin": "09:34",
+    "tipo": "diagrama",
+    "visual": "Devolver la llave y probar de nuevo. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Devolver la llave y probar de nuevo",
+      "en": "Putting the key back and trying again"
+    },
+    "assets": [
+      "render/salidas/restaurado.txt",
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E12",
+    "inicio": "09:34",
+    "fin": "10:27",
+    "tipo": "diagrama",
+    "visual": "Otro repositorio: un botón sin destino. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Otro repositorio: un botón sin destino",
+      "en": "Another repository: a button that goes nowhere"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E13",
+    "inicio": "10:27",
+    "fin": "11:24",
+    "tipo": "terminal",
+    "visual": "El comando falla al buscar el archivo. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ node -p 'require(\"./package.json\").scripts[\"bench:history\"]'\ntsx bench/build-history.ts\n$ node -p 'require(\"node:fs\").existsSync(\"bench/build-history.ts\")'\nfalse\n$ npm run bench:history\n> jev-test-impact@0.1.0 bench:history\n> tsx bench/build-history.ts\n…\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///private/tmp/qa-m04-p2.5KO0Ku/impact/bench/build-history.ts'",
+      "en": "$ node -p 'require(\"./package.json\").scripts[\"bench:history\"]'\ntsx bench/build-history.ts\n$ node -p 'require(\"node:fs\").existsSync(\"bench/build-history.ts\")'\nfalse\n$ npm run bench:history\n> jev-test-impact@0.1.0 bench:history\n> tsx bench/build-history.ts\n…\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///private/tmp/qa-m04-p2.5KO0Ku/impact/bench/build-history.ts'"
+    },
+    "assets": [
+      "render/salidas/bench_script.txt",
+      "render/salidas/bench_existe.txt",
+      "render/salidas/bench_error.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E14",
+    "inicio": "11:24",
+    "fin": "12:18",
+    "tipo": "diagrama",
+    "visual": "Preparar una mejora que se pueda revisar. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Preparar una mejora que se pueda revisar",
+      "en": "Preparing an improvement someone can review"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E15",
+    "inicio": "12:18",
+    "fin": "13:21",
+    "tipo": "diagrama",
+    "visual": "Pausa y responde con evidencia. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Pausa y responde con evidencia",
+      "en": "Pause and answer with evidence"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E16",
+    "inicio": "13:21",
+    "fin": "14:13",
+    "tipo": "diagrama",
+    "visual": "Deja una receta que otra persona pueda seguir. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Deja una receta que otra persona pueda seguir",
+      "en": "Leave a recipe someone else can follow"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  }
+]

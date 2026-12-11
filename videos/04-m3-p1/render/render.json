@@ -1,0 +1,601 @@
+{
+  "etiqueta": "Módulo 04 · Parte 1 · Setup día cero",
+  "firma": "Cristian Guerra · QA · Medellín",
+  "laboratorio": "criguex/jev-ci-triage @ 1521ce5169481c75d2479a9d523917fb525394c9 y su padre a4ef6c2119a103299592c12d5a299c76b90f1766; criguex/jev-test-impact @ 163fb8fc6f6f629adf8d0b4e0a5fa756e2fbae7e. Capturas locales reproducibles con render/salidas/capturas.sh; Log histórico consultado del run 36275832117 (26-sep-2026, failure, a4ef6c2), conservado en ci_historico.txt; comparación local de reglas.",
+  "escenas": {
+    "E01": {
+      "titulo_terminal": "En mi máquina estaba. En CI, no.",
+      "capturas": [
+        {
+          "cmd": "gh run view 36275832117 --log-failed | grep -o \"error TS2307.*js'\" | sort -u",
+          "archivo": "salidas/ci_historico.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "error TS2307: Cannot find module './report/html.js'",
+        "antes": 12
+      },
+      "anotaciones": [
+        {
+          "busca": "error TS2307: Cannot find module './report/html.js'",
+          "estado": "falla",
+          "rotulo": "Falta código en la copia del CI"
+        }
+      ]
+    },
+    "E02": {
+      "pasos": [
+        {
+          "titulo": "La maleta compartida: qué viaja",
+          "bloques": [
+            {
+              "tipo": "tabla",
+              "cols": "1fr 1.4fr 1.4fr",
+              "filas": [
+                [
+                  "Tarea",
+                  "Código + instrucciones",
+                  "src/ · README · package*.json"
+                ],
+                [
+                  "Ingredientes",
+                  "Se vuelven a instalar",
+                  "node_modules/ queda fuera"
+                ],
+                [
+                  "Reportes",
+                  "Se vuelven a generar",
+                  "report/index.html queda fuera"
+                ],
+                [
+                  "Secretos",
+                  "No se comparten",
+                  "Contraseñas y claves fuera"
+                ]
+              ],
+              "dice": [
+                [
+                  "tarea"
+                ],
+                [
+                  "dependencias"
+                ],
+                [
+                  "reportes"
+                ],
+                [
+                  "secretos"
+                ]
+              ]
+            }
+          ],
+          "nota": "Git registra lo que elegimos guardar; tenerlo en casa no lo comparte."
+        },
+        {
+          "titulo": "La cocina del proyecto",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Editor",
+                  "texto": "Mesa para escribir y revisar código",
+                  "dice": [
+                    "editor"
+                  ]
+                },
+                {
+                  "titulo": "Terminal",
+                  "texto": "Ventana para dar instrucciones",
+                  "dice": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "titulo": "Dependencia",
+                  "texto": "Ingrediente: una pieza de otro programa",
+                  "dice": [
+                    "dependencia"
+                  ]
+                },
+                {
+                  "titulo": "Gestor de paquetes",
+                  "texto": "Hace el mercado e instala las piezas",
+                  "dice": [
+                    "gestor"
+                  ]
+                }
+              ],
+              "filas": [
+                2,
+                2
+              ]
+            }
+          ],
+          "dice": [
+            "cocina"
+          ]
+        }
+      ]
+    },
+    "E03": {
+      "pasos": [
+        {
+          "titulo": "Node y npm: estufa y mercado",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Node.js → ejecuta JavaScript fuera del navegador",
+                  "estado": "neutro",
+                  "rotulo": "Estufa",
+                  "dice": [
+                    "estufa"
+                  ]
+                },
+                {
+                  "si": "npm → consigue e instala paquetes",
+                  "estado": "neutro",
+                  "rotulo": "Mercado",
+                  "dice": [
+                    "mercado"
+                  ]
+                },
+                {
+                  "si": "Versión admitida por el proyecto",
+                  "estado": "ojo",
+                  "rotulo": "Compatibilidad",
+                  "dice": [
+                    "compatibilidad"
+                  ]
+                },
+                {
+                  "si": "LTS → soporte de largo plazo",
+                  "estado": "neutro",
+                  "rotulo": "Soporte",
+                  "dice": [
+                    "soporte"
+                  ]
+                },
+                {
+                  "si": "node --version · npm --version",
+                  "estado": "pasa",
+                  "rotulo": "Comprobación",
+                  "dice": [
+                    "comprobación"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E04": {
+      "pasos": [
+        {
+          "titulo": "La lista y el recibo",
+          "bloques": [
+            {
+              "tipo": "tabla",
+              "cols": "1fr 1.4fr 1.4fr",
+              "filas": [
+                [
+                  "Archivo",
+                  "package.json",
+                  "package-lock.json"
+                ],
+                [
+                  "Contenido",
+                  "Dependencias y scripts",
+                  "Árbol de dependencias resuelto"
+                ],
+                [
+                  "Precisión",
+                  "Puede admitir rangos",
+                  "Registra versiones resueltas"
+                ],
+                [
+                  "Entrega",
+                  "Qué pedí",
+                  "Qué quedó elegido"
+                ]
+              ],
+              "dice": [
+                [
+                  "lista"
+                ],
+                [
+                  "recibo"
+                ],
+                [
+                  "precisión"
+                ],
+                [
+                  "juntos"
+                ]
+              ]
+            }
+          ],
+          "nota": "Lista de compras frente a recibo detallado · ambos viajan con el proyecto."
+        }
+      ]
+    },
+    "E05": {
+      "pasos": [
+        {
+          "titulo": "npm install o npm ci: qué trabajo hago",
+          "bloques": [
+            {
+              "tipo": "matriz",
+              "dice": [
+                "decisión"
+              ],
+              "ejes": {
+                "x": "Lockfile obligatorio: NO → SÍ",
+                "y": "Puede actualizar el lockfile: NO → SÍ"
+              },
+              "puntos": [
+                {
+                  "x": 0.15,
+                  "y": 0.8,
+                  "texto": "npm install · cambia compra",
+                  "dice": [
+                    "diseñador"
+                  ],
+                  "estado": "neutro"
+                },
+                {
+                  "x": 0.85,
+                  "y": 0.2,
+                  "texto": "npm ci · repite compra",
+                  "izquierda": true,
+                  "dice": [
+                    "cocinero"
+                  ],
+                  "estado": "pasa"
+                }
+              ]
+            }
+          ],
+          "nota": "npm ci: falta el recibo o contradice la lista → se detiene."
+        }
+      ]
+    },
+    "E06": {
+      "pasos": [
+        {
+          "titulo": "npx: buscar en la caja de herramientas",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "Dependencias instaladas → la caja ya tiene herramientas",
+                  "dice": [
+                    "dependencias"
+                  ]
+                },
+                {
+                  "texto": "Ejecutable del proyecto → tsc, compilador de TypeScript",
+                  "dice": [
+                    "ejecutable"
+                  ]
+                },
+                {
+                  "texto": "Evitar descarga → npx --no-install",
+                  "dice": [
+                    "descarga"
+                  ]
+                },
+                {
+                  "texto": "Consultar versión → tsc --version; todavía no son pruebas",
+                  "dice": [
+                    "versión"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Caja del proyecto frente a instalación global · leer la etiqueta no prueba la mesa."
+        }
+      ]
+    },
+    "E07": {
+      "pasos": [
+        {
+          "titulo": "La puerta de la maleta",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": ".gitignore → filtra archivos nuevos",
+                  "estado": "neutro",
+                  "rotulo": "Puerta",
+                  "dice": [
+                    "puerta"
+                  ]
+                },
+                {
+                  "si": "Ya seguido por Git → la regla no lo retira",
+                  "estado": "ojo",
+                  "rotulo": "Historial",
+                  "dice": [
+                    "siguiendo"
+                  ]
+                },
+                {
+                  "si": "report/ → report/ y src/report/",
+                  "estado": "falla",
+                  "rotulo": "Demasiado amplia",
+                  "dice": [
+                    "amplia"
+                  ]
+                },
+                {
+                  "si": "/report/ → solo la carpeta de la raíz",
+                  "estado": "pasa",
+                  "rotulo": "Regla anclada",
+                  "dice": [
+                    "anclada"
+                  ]
+                },
+                {
+                  "si": "Guardar src/report/*.ts en Git",
+                  "estado": "pasa",
+                  "rotulo": "Meter la tarea",
+                  "dice": [
+                    "guardar"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Parte 2 → lo comprobamos en la terminal con git check-ignore y git ls-files."
+        }
+      ]
+    },
+    "E08": {
+      "pasos": [
+        {
+          "titulo": "Rama, diff y commit: preparar la foto",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Rama",
+                  "texto": "Una hoja aparte para preparar el cambio",
+                  "dice": [
+                    "rama"
+                  ]
+                },
+                {
+                  "titulo": "Diff",
+                  "texto": "Líneas agregadas y retiradas: reviso la foto",
+                  "dice": [
+                    "diff"
+                  ]
+                },
+                {
+                  "titulo": "Commit",
+                  "texto": "Registro los cambios que elegí guardar",
+                  "dice": [
+                    "commit"
+                  ]
+                },
+                {
+                  "titulo": "Mensaje",
+                  "texto": "docs: explica la instalación local",
+                  "dice": [
+                    "mensaje"
+                  ]
+                }
+              ],
+              "filas": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E09": {
+      "pasos": [
+        {
+          "titulo": "PR: una propuesta para la cartelera",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": false,
+              "items": [
+                {
+                  "texto": "Problema → qué le impedía trabajar a otra persona",
+                  "dice": [
+                    "problema"
+                  ]
+                },
+                {
+                  "texto": "Cambio → qué instrucciones añadí o corregí",
+                  "dice": [
+                    "cambio"
+                  ]
+                },
+                {
+                  "texto": "Evidencia → comando, esperado y resultado observado",
+                  "dice": [
+                    "evidencia"
+                  ]
+                },
+                {
+                  "texto": "Review → observaciones y correcciones",
+                  "dice": [
+                    "review"
+                  ]
+                },
+                {
+                  "texto": "Merge → incorporar a la rama de destino",
+                  "dice": [
+                    "merge"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Cartelera del salón: preparar la hoja, enseñarla y después integrarla."
+        }
+      ]
+    },
+    "E10": {
+      "pasos": [
+        {
+          "titulo": "README: el botón debe llevar a algún lugar",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Botón publicado",
+                  "texto": "bench:history → tsx bench/build-history.ts",
+                  "dice": [
+                    "botón"
+                  ],
+                  "ico": "mano",
+                  "archivos": [
+                    "package.json"
+                  ]
+                },
+                {
+                  "titulo": "Destino ausente",
+                  "texto": "bench/build-history.ts no existe en esta edición",
+                  "dice": [
+                    "destino"
+                  ],
+                  "ico": "lupa",
+                  "estado": "falla",
+                  "rotulo": "Piso que falta"
+                }
+              ]
+            }
+          ],
+          "nota": "README: las instrucciones deben funcionar para quien llega de visita."
+        }
+      ]
+    },
+    "E11": {
+      "pasos": [
+        {
+          "titulo": "CI: otra cocina con la misma receta",
+          "bloques": [
+            {
+              "tipo": "tiempo",
+              "fases": [
+                "Copiar",
+                "Preparar",
+                "Instalar",
+                "Probar"
+              ],
+              "sdlc": "Otra cocina: pasos del workflow",
+              "stlc": "QA desde el inicio",
+              "desde": [
+                3,
+                3
+              ],
+              "hasta": [
+                0,
+                3
+              ],
+              "dice": [
+                "recorrido"
+              ],
+              "dice_stlc": [
+                "adelanto"
+              ]
+            },
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Archivos → qué viaja en Git",
+                  "estado": "neutro",
+                  "rotulo": "Maleta",
+                  "dice": [
+                    "archivos",
+                    "viajan"
+                  ]
+                },
+                {
+                  "si": "Versiones → qué necesita el proyecto",
+                  "estado": "neutro",
+                  "rotulo": "Estufa",
+                  "dice": [
+                    "versiones",
+                    "necesita"
+                  ]
+                },
+                {
+                  "si": "Instalación → desde el recibo",
+                  "estado": "pasa",
+                  "rotulo": "Recibo",
+                  "dice": [
+                    "instala"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E12": {
+      "pasos": [
+        {
+          "titulo": "Tu reto: explicar qué viaja",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Cocina → Node, npm y versiones compatibles",
+                  "estado": "neutro",
+                  "rotulo": "Herramientas",
+                  "dice": [
+                    "cocina"
+                  ]
+                },
+                {
+                  "si": "Recibo → package.json + package-lock.json",
+                  "estado": "neutro",
+                  "rotulo": "Dependencias",
+                  "dice": [
+                    "recibo"
+                  ]
+                },
+                {
+                  "si": "Maleta → código dentro; reportes fuera",
+                  "estado": "neutro",
+                  "rotulo": "Archivos",
+                  "dice": [
+                    "maleta"
+                  ]
+                },
+                {
+                  "si": "Propuesta → rama, diff, commit y revisión",
+                  "estado": "pasa",
+                  "rotulo": "Compartir",
+                  "dice": [
+                    "propuesta"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

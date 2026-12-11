@@ -1,0 +1,182 @@
+[
+  {
+    "id": "E01",
+    "inicio": "00:00",
+    "fin": "01:05",
+    "tipo": "terminal",
+    "visual": "En mi máquina estaba. En CI, no.. Comandos y líneas literales de las capturas, con panel de explicación del resultado.",
+    "texto_pantalla": {
+      "es": "$ gh run view 36275832117 --log-failed | grep -o \"error TS2307.*js'\" | sort -u\nerror TS2307: Cannot find module './report/html.js'\nerror TS2307: Cannot find module './report/markdown.js'",
+      "en": "$ gh run view 36275832117 --log-failed | grep -o \"error TS2307.*js'\" | sort -u\nerror TS2307: Cannot find module './report/html.js'\nerror TS2307: Cannot find module './report/markdown.js'"
+    },
+    "assets": [
+      "render/salidas/ci_historico.txt"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E02",
+    "inicio": "01:05",
+    "fin": "02:05",
+    "tipo": "diagrama",
+    "visual": "De la maleta a la cocina. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "De la maleta a la cocina",
+      "en": "From the backpack to the kitchen"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E03",
+    "inicio": "02:05",
+    "fin": "03:05",
+    "tipo": "diagrama",
+    "visual": "Node y npm: estufa y mercado. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Node y npm: estufa y mercado",
+      "en": "Node and npm: the stove and the grocery run"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E04",
+    "inicio": "03:05",
+    "fin": "04:17",
+    "tipo": "diagrama",
+    "visual": "La lista y el recibo. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "La lista y el recibo",
+      "en": "The list and the receipt"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E05",
+    "inicio": "04:17",
+    "fin": "05:25",
+    "tipo": "diagrama",
+    "visual": "npm install o npm ci: qué trabajo hago. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "npm install o npm ci: qué trabajo hago",
+      "en": "npm install or npm ci: which job am I doing?"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E06",
+    "inicio": "05:25",
+    "fin": "06:33",
+    "tipo": "diagrama",
+    "visual": "npx: buscar en la caja de herramientas. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "npx: buscar en la caja de herramientas",
+      "en": "npx: looking in the toolbox"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E07",
+    "inicio": "06:33",
+    "fin": "07:53",
+    "tipo": "diagrama",
+    "visual": "La puerta de la maleta. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "La puerta de la maleta",
+      "en": "The backpack's door"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E08",
+    "inicio": "07:53",
+    "fin": "08:50",
+    "tipo": "diagrama",
+    "visual": "Rama, diff y commit: preparar la foto. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Rama, diff y commit: preparar la foto",
+      "en": "Branch, diff and commit: setting up the photo"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E09",
+    "inicio": "08:50",
+    "fin": "09:53",
+    "tipo": "diagrama",
+    "visual": "PR: una propuesta para la cartelera. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "PR: una propuesta para la cartelera",
+      "en": "PR: a proposal for the bulletin board"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E10",
+    "inicio": "09:53",
+    "fin": "10:56",
+    "tipo": "diagrama",
+    "visual": "README: el botón debe llevar a algún lugar. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "README: el botón debe llevar a algún lugar",
+      "en": "README: the button has to lead somewhere"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E11",
+    "inicio": "10:56",
+    "fin": "11:55",
+    "tipo": "diagrama",
+    "visual": "CI: otra cocina con la misma receta. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "CI: otra cocina con la misma receta",
+      "en": "CI: another kitchen, same recipe"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  },
+  {
+    "id": "E12",
+    "inicio": "11:55",
+    "fin": "12:58",
+    "tipo": "diagrama",
+    "visual": "Tu reto: explicar qué viaja. Datos del concepto y analogía; elementos sincronizados con la narración.",
+    "texto_pantalla": {
+      "es": "Tu reto: explicar qué viaja",
+      "en": "Your challenge: explain what travels"
+    },
+    "assets": [
+      "fuentes.md"
+    ],
+    "notas_animacion": "Resaltes al pronunciar claves literales; lectura en el orden de la narración."
+  }
+]

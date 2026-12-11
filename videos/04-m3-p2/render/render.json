@@ -1,0 +1,669 @@
+{
+  "etiqueta": "Módulo 04 · Parte 2 · Setup día cero",
+  "firma": "Cristian Guerra · QA · Medellín",
+  "laboratorio": "criguex/jev-ci-triage @ 1521ce5169481c75d2479a9d523917fb525394c9 y su padre a4ef6c2119a103299592c12d5a299c76b90f1766; criguex/jev-test-impact @ 163fb8fc6f6f629adf8d0b4e0a5fa756e2fbae7e. Capturas locales reproducibles con render/salidas/capturas.sh; no ejecución del CI histórico.",
+  "escenas": {
+    "E01": {
+      "pasos": [
+        {
+          "titulo": "De la explicación a las comprobaciones",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Cocina",
+                  "texto": "Node, npm y Git: herramientas compatibles",
+                  "dice": [
+                    "cocina"
+                  ],
+                  "ico": "grupos"
+                },
+                {
+                  "titulo": "Recibo",
+                  "texto": "package-lock.json: dependencias resueltas",
+                  "dice": [
+                    "recibo"
+                  ],
+                  "ico": "lapiz"
+                },
+                {
+                  "titulo": "Maleta",
+                  "texto": "Código guardado y compartido con Git",
+                  "dice": [
+                    "maleta"
+                  ],
+                  "ico": "grupos"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E02": {
+      "pasos": [
+        {
+          "titulo": "Una receta con edición fija",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "Clono → jev-ci-triage y jev-test-impact públicos",
+                  "dice": [
+                    "clono"
+                  ]
+                },
+                {
+                  "texto": "Edición → commit fijo, como una receta fechada",
+                  "dice": [
+                    "edición"
+                  ]
+                },
+                {
+                  "texto": "Experimento → solo dentro de la carpeta temporal",
+                  "dice": [
+                    "experimento"
+                  ]
+                },
+                {
+                  "texto": "Evidencia → salidas guardadas; clones eliminados al salir",
+                  "dice": [
+                    "elimina"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E03": {
+      "pasos": [
+        {
+          "titulo": "Leer las etiquetas de los utensilios",
+          "bloques": [
+            {
+              "tipo": "tabla",
+              "cols": "1fr 1.4fr 1.4fr",
+              "filas": [
+                [
+                  "Estufa",
+                  "node --version",
+                  "v25.9.0"
+                ],
+                [
+                  "Mercado",
+                  "npm --version",
+                  "11.12.1"
+                ],
+                [
+                  "Historial",
+                  "git --version",
+                  "2.50.1 · Apple Git-155"
+                ],
+                [
+                  "Compatibilidad",
+                  "Requisito del proyecto",
+                  "Consultar versiones con soporte"
+                ]
+              ],
+              "dice": [
+                [
+                  "estufa"
+                ],
+                [
+                  "mercado"
+                ],
+                [
+                  "historial"
+                ],
+                [
+                  "compatibilidad"
+                ]
+              ]
+            }
+          ],
+          "nota": "Versiones de la captura · para instalar, consulta el proyecto y el soporte vigente."
+        }
+      ]
+    },
+    "E04": {
+      "pasos": [
+        {
+          "titulo": "Preparar npm ci: seguir el recibo",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "package-lock.json existente",
+                  "estado": "pasa",
+                  "rotulo": "Recibo",
+                  "dice": [
+                    "recibo"
+                  ]
+                },
+                {
+                  "si": "package.json concuerda con el lockfile",
+                  "estado": "pasa",
+                  "rotulo": "Coherencia",
+                  "dice": [
+                    "coherencia"
+                  ]
+                },
+                {
+                  "si": "--ignore-scripts → omite scripts de instalación",
+                  "estado": "ojo",
+                  "rotulo": "Scripts",
+                  "dice": [
+                    "scripts"
+                  ]
+                },
+                {
+                  "si": "--no-audit → omite consulta de auditoría",
+                  "estado": "neutro",
+                  "rotulo": "Auditoría",
+                  "dice": [
+                    "audit"
+                  ]
+                },
+                {
+                  "si": "--no-fund → omite información de financiación",
+                  "estado": "neutro",
+                  "rotulo": "Financiación",
+                  "dice": [
+                    "fund"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E05": {
+      "pasos": [
+        {
+          "titulo": "Instalé las piezas; consulté la herramienta",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Instalación",
+                  "texto": "npm ci --ignore-scripts --no-audit --no-fund",
+                  "dice": [
+                    "instalación"
+                  ],
+                  "ico": "grupos",
+                  "archivos": [
+                    "added 60 packages in 679ms"
+                  ],
+                  "estado": "pasa",
+                  "rotulo": "Piezas instaladas"
+                },
+                {
+                  "titulo": "Consulta",
+                  "texto": "npx --no-install tsc --version",
+                  "dice": [
+                    "consulta"
+                  ],
+                  "ico": "lupa",
+                  "archivos": [
+                    "Version 5.9.3"
+                  ],
+                  "estado": "pasa",
+                  "rotulo": "Etiqueta de la herramienta"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E06": {
+      "pasos": [
+        {
+          "titulo": "Una regla alcanza dos carpetas distintas",
+          "bloques": [
+            {
+              "tipo": "tabla",
+              "cols": "1fr 1.4fr 1.4fr",
+              "filas": [
+                [
+                  "Pregunta",
+                  "git check-ignore --no-index -v",
+                  "Muestra regla + ruta"
+                ],
+                [
+                  "Código",
+                  "src/report/html.ts",
+                  ".gitignore:5:report/"
+                ],
+                [
+                  "Reporte",
+                  "report/index.html",
+                  ".gitignore:5:report/"
+                ],
+                [
+                  "Predicción",
+                  "Mantener report/ fuera",
+                  "Permitir src/report/"
+                ]
+              ],
+              "dice": [
+                [
+                  "patrón"
+                ],
+                [
+                  "código"
+                ],
+                [
+                  "reporte"
+                ],
+                [
+                  "predicción"
+                ]
+              ]
+            }
+          ],
+          "nota": "Puerta demasiado amplia: filtra el borrador y también la tarea."
+        }
+      ]
+    },
+    "E07": {
+      "titulo_terminal": "El arreglo añade una barra inicial",
+      "capturas": [
+        {
+          "cmd": "git diff HEAD^ HEAD -- .gitignore",
+          "archivo": "salidas/ignore.diff"
+        }
+      ],
+      "cierre": {
+        "busca": "+/report/",
+        "antes": 12
+      },
+      "anotaciones": [
+        {
+          "busca": "+/report/",
+          "estado": "ojo",
+          "rotulo": "Barra inicial: anclada en la raíz"
+        }
+      ]
+    },
+    "E08": {
+      "pasos": [
+        {
+          "titulo": "Revisar la puerta y abrir la maleta",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "Filtro → solo report/index.html coincide con /report/",
+                  "dice": [
+                    "filtro"
+                  ]
+                },
+                {
+                  "texto": "Contenido → git ls-files src/report",
+                  "dice": [
+                    "contenido"
+                  ]
+                },
+                {
+                  "texto": "Archivos seguidos → guidance.ts · html.ts · markdown.ts",
+                  "dice": [
+                    "Aparecen"
+                  ]
+                },
+                {
+                  "texto": "Comprobaciones distintas → permitir entrada y guardar archivo",
+                  "dice": [
+                    "distintas"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Puerta ajustada + tarea dentro · ambas respuestas están en las capturas reales."
+        }
+      ]
+    },
+    "E09": {
+      "pasos": [
+        {
+          "titulo": "La mutación: esconder el recibo",
+          "bloques": [
+            {
+              "tipo": "tarjetas",
+              "items": [
+                {
+                  "titulo": "Respaldo",
+                  "texto": "Mover package-lock.json fuera de la copia",
+                  "dice": [
+                    "respaldo"
+                  ],
+                  "ico": "grupos"
+                },
+                {
+                  "titulo": "Predicción",
+                  "texto": "Sin recibo → npm ci debe fallar",
+                  "dice": [
+                    "predicción"
+                  ],
+                  "ico": "lupa"
+                },
+                {
+                  "titulo": "Ejecución",
+                  "texto": "Mismo npm ci, mismas opciones",
+                  "dice": [
+                    "ejecuto"
+                  ],
+                  "ico": "play"
+                }
+              ],
+              "flujo": true
+            }
+          ],
+          "nota": "Mutación en una copia temporal: esconder la llave, probar, devolverla."
+        }
+      ]
+    },
+    "E10": {
+      "titulo_terminal": "Sin recibo, la instalación se detiene",
+      "capturas": [
+        {
+          "cmd": "npm ci --ignore-scripts --no-audit --no-fund",
+          "archivo": "salidas/sin_lock.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "npm error code EUSAGE",
+        "antes": 12
+      },
+      "anotaciones": [
+        {
+          "busca": "npm error code EUSAGE",
+          "estado": "falla",
+          "rotulo": "Esperado y observado: instalación rechazada"
+        }
+      ]
+    },
+    "E11": {
+      "pasos": [
+        {
+          "titulo": "Devolver la llave y probar de nuevo",
+          "bloques": [
+            {
+              "tipo": "tabla",
+              "cols": "1fr 1.4fr 1.4fr",
+              "filas": [
+                [
+                  "Restauro",
+                  "Devuelvo package-lock.json",
+                  "npm ci: added 60 packages in 441ms"
+                ],
+                [
+                  "Comparo",
+                  "git diff --exit-code",
+                  "package.json y lockfile sin diferencias"
+                ],
+                [
+                  "Ciclo",
+                  "Presente → ausente → restaurado",
+                  "Instala → falla → instala"
+                ]
+              ],
+              "dice": [
+                [
+                  "Devuelvo"
+                ],
+                [
+                  "cambios"
+                ],
+                [
+                  "ciclo"
+                ]
+              ]
+            }
+          ],
+          "nota": "Devolver la llave: recuperar el estado de partida antes de seguir."
+        }
+      ]
+    },
+    "E12": {
+      "pasos": [
+        {
+          "titulo": "Otro repositorio: un botón sin destino",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "package.json → bench:history apunta a tsx bench/build-history.ts",
+                  "estado": "neutro",
+                  "rotulo": "Nombre guardado",
+                  "dice": [
+                    "botón"
+                  ]
+                },
+                {
+                  "si": "existsSync(\"bench/build-history.ts\") → false",
+                  "estado": "falla",
+                  "rotulo": "Piso que falta",
+                  "dice": [
+                    "false"
+                  ]
+                },
+                {
+                  "si": "Aviso de compatibilidad → Vitest con este Node",
+                  "estado": "ojo",
+                  "rotulo": "Otra señal",
+                  "dice": [
+                    "vitest"
+                  ]
+                },
+                {
+                  "si": "Siguiente paso → npm run bench:history",
+                  "estado": "neutro",
+                  "rotulo": "Señales separadas",
+                  "dice": [
+                    "separadas"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Ascensor: compruebo el botón y el piso antes de interpretar el error."
+        }
+      ]
+    },
+    "E13": {
+      "titulo_terminal": "El comando falla al buscar el archivo",
+      "capturas": [
+        {
+          "cmd": "node -p 'require(\"./package.json\").scripts[\"bench:history\"]'",
+          "archivo": "salidas/bench_script.txt"
+        },
+        {
+          "cmd": "node -p 'require(\"node:fs\").existsSync(\"bench/build-history.ts\")'",
+          "archivo": "salidas/bench_existe.txt"
+        },
+        {
+          "cmd": "npm run bench:history",
+          "archivo": "salidas/bench_error.txt"
+        }
+      ],
+      "cierre": {
+        "busca": "code: 'ERR_MODULE_NOT_FOUND'",
+        "antes": 12
+      },
+      "anotaciones": [
+        {
+          "busca": "code: 'ERR_MODULE_NOT_FOUND'",
+          "estado": "ojo",
+          "rotulo": "El archivo anunciado no existe"
+        }
+      ]
+    },
+    "E14": {
+      "pasos": [
+        {
+          "titulo": "Preparar una mejora que se pueda revisar",
+          "bloques": [
+            {
+              "tipo": "tiempo",
+              "fases": [
+                "Rama",
+                "Diff",
+                "Commit",
+                "PR",
+                "Review",
+                "Merge"
+              ],
+              "sdlc": "Práctica propuesta: en el laboratorio solo creamos la rama local",
+              "stlc": "Leer y corregir",
+              "desde": [
+                4,
+                4
+              ],
+              "hasta": [
+                1,
+                4
+              ],
+              "dice": [
+                "recorrido"
+              ],
+              "dice_stlc": [
+                "inspección"
+              ]
+            },
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Problema → qué instrucción faltaba",
+                  "estado": "neutro",
+                  "rotulo": "Entrega 1 de 3",
+                  "dice": [
+                    "entrega",
+                    "problema"
+                  ]
+                },
+                {
+                  "si": "Cambio → qué corregiste",
+                  "estado": "neutro",
+                  "rotulo": "Entrega 2 de 3",
+                  "dice": [
+                    "cambio"
+                  ]
+                },
+                {
+                  "si": "Comando → cómo se comprueba",
+                  "estado": "pasa",
+                  "rotulo": "Entrega 3 de 3",
+                  "dice": [
+                    "comando",
+                    "comprueba"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E15": {
+      "pasos": [
+        {
+          "titulo": "Pausa y responde con evidencia",
+          "bloques": [
+            {
+              "tipo": "reglas",
+              "filas": [
+                {
+                  "si": "Archivo solo en mi máquina → ¿lo recibe otra persona?",
+                  "estado": "falla",
+                  "rotulo": "No: guardar y compartir",
+                  "dice": [
+                    "archivo"
+                  ],
+                  "revela": [
+                    "respuesta"
+                  ]
+                },
+                {
+                  "si": "Falta el lockfile → ¿npm ci inventa el recibo?",
+                  "estado": "falla",
+                  "rotulo": "No: EUSAGE, salida 1",
+                  "dice": [
+                    "lockfile"
+                  ],
+                  "revela": [
+                    "tampoco"
+                  ]
+                },
+                {
+                  "si": "Versión de tsc → ¿pasaron las pruebas?",
+                  "estado": "falla",
+                  "rotulo": "No: solo versión consultada",
+                  "dice": [
+                    "versión"
+                  ],
+                  "revela": [
+                    "solo"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E16": {
+      "pasos": [
+        {
+          "titulo": "Deja una receta que otra persona pueda seguir",
+          "bloques": [
+            {
+              "tipo": "lista",
+              "check": true,
+              "items": [
+                {
+                  "texto": "Entorno → edición del repositorio y versiones",
+                  "dice": [
+                    "entorno"
+                  ]
+                },
+                {
+                  "texto": "Comando → pasos que otra persona pueda repetir",
+                  "dice": [
+                    "comando"
+                  ]
+                },
+                {
+                  "texto": "Esperado → qué debería ocurrir y por qué",
+                  "dice": [
+                    "esperado"
+                  ]
+                },
+                {
+                  "texto": "Observado → salida real que respalda la conclusión",
+                  "dice": [
+                    "observado"
+                  ]
+                }
+              ]
+            }
+          ],
+          "nota": "Una receta repetible: contexto, pasos y evidencia para la siguiente persona."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+
+> jev-test-impact@0.1.0 bench:history
+> tsx bench/build-history.ts
+
+node:internal/modules/esm/resolve:271
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/private/tmp/qa-m04-p2.5KO0Ku/impact/bench/build-history.ts' imported from /private/tmp/qa-m04-p2.5KO0Ku/impact/
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///private/tmp/qa-m04-p2.5KO0Ku/impact/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+    at resolveDirectorySync (file:///private/tmp/qa-m04-p2.5KO0Ku/impact/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+    at resolveTsPathsSync (file:///private/tmp/qa-m04-p2.5KO0Ku/impact/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+    at resolve (file:///private/tmp/qa-m04-p2.5KO0Ku/impact/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///private/tmp/qa-m04-p2.5KO0Ku/impact/bench/build-history.ts'
+}
+
+Node.js v25.9.0
